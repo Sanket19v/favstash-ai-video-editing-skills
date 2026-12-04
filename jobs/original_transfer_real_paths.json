@@ -1,0 +1,142 @@
+{
+  "slug": "original_transfer_real_paths",
+  "title": "Transfer Files Between Windows PCs Without USB - Real PC Paths",
+  "fps": 30,
+  "voice": "narrator",
+  "hold_tail": 0.35,
+  "trim_thresh_db": -36.0,
+  "trim_pad_ms": 15,
+  "default_pause_ms": 20,
+  "cut_dead_air": true,
+  "voice_tempo": 1.24,
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "vo": "Stop hunting for a flash drive. You can move massive files between two Windows PCs over Wi-Fi in seconds.",
+      "keyword": "flash",
+      "visual": "TRANSFER_PC_PAIR",
+      "mid_visual": "REAL_EXPLORER_PATH",
+      "pose": "shock",
+      "mid_pose": "point_up",
+      "web_query": "laptop desk",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "hook-impact", "offset": 0.0, "db": -11}, {"id": "ui-pop", "offset": 0.12, "db": -10}]
+    },
+    {
+      "vo": "Step one: open File Explorer and make a clean share folder at C colon backslash SharedFiles.",
+      "keyword": "SharedFiles.",
+      "visual": "REAL_EXPLORER_PATH",
+      "mid_visual": "SHARE_PROPERTIES",
+      "pc_path": "C:\\SharedFiles",
+      "pose": "point_up",
+      "mid_pose": "count_two",
+      "web_query": "computer keyboard",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -10}, {"id": "ui-click", "offset": 1.1, "db": -9}]
+    },
+    {
+      "vo": "Right-click it, open Properties, Sharing, click Advanced Sharing, and check Share this folder.",
+      "keyword": "Sharing,",
+      "visual": "SHARE_PROPERTIES",
+      "mid_visual": "TRANSFER_PC_PAIR",
+      "pose": "count_two",
+      "mid_pose": "point_up",
+      "web_query": "laptop desk",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0, "db": -11}, {"id": "ui-click", "offset": 1.4, "db": -8}]
+    },
+    {
+      "vo": "Skip Settings menus. Press Windows plus R and run ms-settings colon network-advancedsettings directly.",
+      "keyword": "ms-settings",
+      "visual": "WIN_R_SETTINGS_URI",
+      "mid_visual": "NETWORK_DISCOVERY",
+      "run_cmd": "ms-settings:network-advancedsettings",
+      "pose": "point_up",
+      "mid_pose": "count_two",
+      "web_query": "wifi router",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "thock", "offset": 0.25, "db": -10}, {"id": "typing-tick", "offset": 0.7, "db": -11}]
+    },
+    {
+      "vo": "Under Private networks on both PCs, switch Network discovery and File and printer sharing to On.",
+      "keyword": "discovery",
+      "visual": "NETWORK_DISCOVERY",
+      "mid_visual": "CMD_REAL_PATHS",
+      "pose": "count_two",
+      "mid_pose": "point_up",
+      "web_query": "ethernet switch",
+      "mid_web_query": "computer terminal",
+      "sfx": [{"id": "ui-click", "offset": 0.55, "db": -9}, {"id": "ui-click", "offset": 1.25, "db": -9}]
+    },
+    {
+      "vo": "Next, find your real host address. Open CMD and run hostname alongside ipconfig.",
+      "keyword": "hostname",
+      "visual": "CMD_REAL_PATHS",
+      "mid_visual": "WIN_R_UNC",
+      "run_cmd": "\\\\DESKTOP-94K2P\\SharedFiles",
+      "pose": "point_up",
+      "mid_pose": "shock",
+      "web_query": "computer terminal",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "typing-tick", "offset": 0.35, "db": -10}, {"id": "clean-ding", "offset": 1.4, "db": -12}]
+    },
+    {
+      "vo": "Now grab PC two, hit Windows plus R, and open backslash backslash your PC name backslash SharedFiles.",
+      "keyword": "SharedFiles.",
+      "visual": "WIN_R_UNC",
+      "mid_visual": "UNC_EXPLORER_LIVE",
+      "run_cmd": "\\\\DESKTOP-94K2P\\SharedFiles",
+      "pc_path": "\\\\DESKTOP-94K2P\\SharedFiles",
+      "pose": "shock",
+      "mid_pose": "wave",
+      "web_query": "wifi router",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "thock", "offset": 0.2, "db": -10}, {"id": "typing-tick", "offset": 0.8, "db": -10}]
+    },
+    {
+      "vo": "Press Enter and Explorer opens your shared folder live over your local Wi-Fi or Ethernet network.",
+      "keyword": "Wi-Fi",
+      "visual": "UNC_EXPLORER_LIVE",
+      "mid_visual": "LAN_TRANSFER_DONE",
+      "pc_path": "\\\\DESKTOP-94K2P\\SharedFiles",
+      "pose": "wave",
+      "mid_pose": "thumbs_up",
+      "web_query": "ethernet switch",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "latch", "offset": 0.1, "db": -10}, {"id": "shimmer", "offset": 0.7, "db": -13}]
+    },
+    {
+      "vo": "Blocked by Windows? Run control slash name Microsoft dot WindowsFirewall and allow Private sharing.",
+      "keyword": "WindowsFirewall",
+      "visual": "FIREWALL_REAL_PATH",
+      "mid_visual": "PATHS_CHEATSHEET",
+      "pose": "point_up",
+      "mid_pose": "thumbs_up",
+      "web_query": "computer terminal",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}, {"id": "ui-click", "offset": 0.85, "db": -9}]
+    },
+    {
+      "vo": "Every path here is native Windows: zero USB drives, zero cloud caps, full speed on your network.",
+      "keyword": "native",
+      "visual": "PATHS_CHEATSHEET",
+      "mid_visual": "TRANSFER_PC_PAIR",
+      "pose": "thumbs_up",
+      "mid_pose": "point_up",
+      "web_query": "laptop desk",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "clean-ding", "offset": 0.15, "db": -10}]
+    },
+    {
+      "vo": "Screenshot these four paths so you can open any PC folder fast, and subscribe for real tech fixes.",
+      "keyword": "paths",
+      "visual": "PATHS_CHEATSHEET",
+      "mid_visual": "LAN_TRANSFER_DONE",
+      "pose": "thumbs_up",
+      "mid_pose": "wave",
+      "web_query": "wifi router",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "sparkle", "offset": 0.2, "db": -11}]
+    }
+  ]
+}

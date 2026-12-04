@@ -1,0 +1,127 @@
+{
+  "slug": "evidence_morris_worm_demo",
+  "title": "The Morris Worm (1988)",
+  "fps": 30,
+  "output_dir": "E:/Ez_peter/final_output",
+  "map_labels": [
+    {"text": "ITHACA, NY", "x": 1460, "y": 820},
+    {"text": "CAMBRIDGE, MA", "x": 2080, "y": 730},
+    {"text": "BERKELEY, CA", "x": 920, "y": 1150},
+    {"text": "ARPANET BACKBONE", "x": 1580, "y": 1340}
+  ],
+  "city_circle": {"pos": [2100, 760], "beat": 1, "offset": 0.4},
+  "pins": [
+    {"pos": [1520, 860], "tag": "CORNELL · NOV 2", "beat": 1, "offset": 0.1},
+    {"pos": [2100, 760], "tag": "MIT LAUNCH · 8:30 PM", "beat": 1, "offset": 0.7},
+    {"pos": [980, 1180], "tag": "UC BERKELEY", "beat": 1, "offset": 1.6},
+    {"pos": [1920, 1080], "tag": "", "beat": 5, "offset": 1.2}
+  ],
+  "routes": [
+    {"from": [2100, 760], "to": [1520, 860], "beat": 1, "offset": 0.8, "dur": 0.8, "dashed": true},
+    {"from": [2100, 760], "to": [980, 1180], "beat": 1, "offset": 1.7, "dur": 1.0, "dashed": true},
+    {"from": [2100, 760], "to": [1260, 1520], "beat": 3, "offset": 0.2, "dur": 0.8, "dashed": false},
+    {"from": [1520, 860], "to": [2660, 1460], "beat": 4, "offset": 0.2, "dur": 0.8, "dashed": false}
+  ],
+  "photos": [
+    {
+      "pos": [1260, 1520],
+      "rot": -3.2,
+      "exhibit": "EX. 01",
+      "tag": "ARPANET · ~6,000 MACHINES",
+      "beat": 3,
+      "offset": 0.0,
+      "chart_beat": 3,
+      "chart_offset": 1.2
+    }
+  ],
+  "memos": [
+    {
+      "pos": [2660, 1460],
+      "rot": 1.8,
+      "exhibit": "EX. 02",
+      "header": "CERT / INCIDENT DOSSIER — NOV 1988",
+      "sub": "EXPLOITED: SENDMAIL + FINGERD",
+      "lines": [
+        "> SELF-REPLICATING 99-LINE C CODE",
+        "> RE-INFECTED ALREADY RUNNING HOSTS",
+        "> ~10% OF INTERNET BROUGHT TO HALT",
+        "> CONVICTED UNDER CFAA (1990)"
+      ],
+      "beat": 4,
+      "offset": 0.0,
+      "type_beat": 4,
+      "type_offset": 0.2,
+      "underlineLine": 2,
+      "underline_beat": 4,
+      "underline_offset": 2.2,
+      "circleLine": 0,
+      "circle_beat": 4,
+      "circle_offset": 3.2,
+      "stamp": "CONVICTED",
+      "stamp_beat": 4,
+      "stamp_offset": 4.2
+    }
+  ],
+  "beats": [
+    {
+      "type": "YEAR_CARD",
+      "small": "NOVEMBER 2",
+      "from": 1984,
+      "to": 1988,
+      "cam": [1920, 1080, 1.0, 0],
+      "vo": "On the night of November 2, 1988, a ninety-nine-line program quietly slipped onto the early internet.",
+      "sfx": [{"id": "sub-impact", "offset": 0.1}]
+    },
+    {
+      "type": "CONNECT",
+      "cam": [1760, 940, 1.35, -0.5],
+      "move": "glide",
+      "vo": "Launched from MIT to hide its Cornell origin, the Morris worm jumped across campuses within hours.",
+      "sfx": [{"id": "zoom-swish", "offset": 0.2}, {"id": "tick", "offset": 1.4}]
+    },
+    {
+      "type": "VINTAGE_2D_INSERT",
+      "cam": [1760, 940, 1.35, 0],
+      "vo": "Because of a bug in its own spread check, infected machines kept copying the code over and over.",
+      "sfx": [{"id": "ratchet", "offset": 0.2}]
+    },
+    {
+      "type": "REVEAL_PHOTO",
+      "cam": [1260, 1520, 1.55, 0.4],
+      "move": "whip",
+      "vo": "Within twenty-four hours, roughly six thousand computers—ten percent of the entire network—ground to a halt.",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "ui-pop", "offset": 0.3}]
+    },
+    {
+      "type": "DOC_FOCUS",
+      "cam": [2660, 1460, 1.85, -0.4],
+      "move": "whip",
+      "stamp_at": 5.4,
+      "vo": "Investigators traced the exploit to sendmail and fingerd, leading to the first felony conviction under the Computer Fraud Act.",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "typing-tick", "offset": 0.6}, {"id": "hook-impact", "offset": 5.4, "db": -12}]
+    },
+    {
+      "type": "NETWORK_REVEAL",
+      "cam": [1920, 1140, 0.62, 0],
+      "move": "pullout",
+      "vo": "What started as an experiment to measure the internet became cybersecurity's first global wake-up call.",
+      "sfx": [{"id": "zoom-swish", "offset": 0.1}]
+    },
+    {
+      "type": "THESIS",
+      "cam": [1920, 1140, 0.62, 0],
+      "strike": "HARMLESS EXPERIMENT.",
+      "line": "INTERNET'S FIRST WAKE-UP CALL",
+      "duration": 2.4,
+      "sfx": [{"id": "thock", "offset": 0.4}]
+    },
+    {
+      "type": "TITLE_GLITCH",
+      "cam": [1920, 1140, 0.62, 0],
+      "title": "THE MORRIS WORM",
+      "sub": "NOVEMBER 2, 1988 · ARPANET",
+      "duration": 2.2,
+      "sfx": [{"id": "sub-impact", "offset": 0.0}]
+    }
+  ]
+}

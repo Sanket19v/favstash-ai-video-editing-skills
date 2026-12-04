@@ -1,0 +1,126 @@
+{
+  "slug": "peter_stewie_transfer_conv",
+  "title": "Peter & Stewie: Transfer Files Between PCs Without USB (Web-Verified Paths)",
+  "fps": 30,
+  "hold_tail": 0.9,
+  "trim_thresh_db": -40.0,
+  "trim_pad_ms": 45,
+  "default_pause_ms": 140,
+  "cut_dead_air": false,
+  "voice_tempo": 1.0,
+  "characters": {
+    "left": "E:/ez_peter_p1/assets/left.png",
+    "right": "E:/ez_peter_p1/assets/right.png"
+  },
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "speaker": "peter",
+      "vo": "Hey Stewie, I tried sharing a folder by PC name and Windows keeps saying the network path was not found!",
+      "keyword": "found!",
+      "visual": "TRANSFER_PC_PAIR",
+      "mid_visual": "REAL_EXPLORER_PATH",
+      "pc_path": "C:\\Users\\Public\\SharedFiles",
+      "web_query": "laptop desk",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "hook-impact", "offset": 0.0, "db": -12}, {"id": "ui-pop", "offset": 0.1, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Because fake names fail DNS, Peter. Use Microsoft's real sharing commands and connect directly by IP address.",
+      "keyword": "IP",
+      "visual": "TRANSFER_PC_PAIR",
+      "mid_visual": "SHARE_PROPERTIES",
+      "web_query": "wifi router",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0, "db": -12}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Ohhh, so what exact folder and sharing command actually work on both PCs?",
+      "keyword": "command",
+      "visual": "REAL_EXPLORER_PATH",
+      "mid_visual": "SHARE_PROPERTIES",
+      "pc_path": "C:\\Users\\Public\\SharedFiles",
+      "web_query": "computer keyboard",
+      "mid_web_query": "laptop desk",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Make C colon Users Public SharedFiles, open Properties, Sharing, Advanced Sharing, and check Share this folder.",
+      "keyword": "SharedFiles,",
+      "visual": "REAL_EXPLORER_PATH",
+      "mid_visual": "SHARE_PROPERTIES",
+      "pc_path": "C:\\Users\\Public\\SharedFiles",
+      "web_query": "laptop desk",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "ui-click", "offset": 1.1, "db": -9}, {"id": "ui-click", "offset": 3.0, "db": -9}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Got it. Now how do I jump straight to Advanced Sharing without clicking five menus?",
+      "keyword": "Advanced",
+      "visual": "WIN_R_SETTINGS_URI",
+      "mid_visual": "NETWORK_DISCOVERY",
+      "run_cmd": "control.exe /name Microsoft.NetworkAndSharingCenter /page Advanced",
+      "web_query": "wifi router",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "thock", "offset": 0.25, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Press Windows plus R, run Control Network and Sharing Center slash page Advanced, and turn Private sharing on.",
+      "keyword": "Advanced,",
+      "visual": "WIN_R_SETTINGS_URI",
+      "mid_visual": "NETWORK_DISCOVERY",
+      "run_cmd": "control.exe /name Microsoft.NetworkAndSharingCenter /page Advanced",
+      "web_query": "ethernet switch",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "typing-tick", "offset": 0.4, "db": -11}, {"id": "ui-click", "offset": 2.6, "db": -9}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Nice! What if typing my PC name still gives error 0x80070035?",
+      "keyword": "error",
+      "visual": "CMD_REAL_PATHS",
+      "mid_visual": "WIN_R_UNC",
+      "run_cmd": "\\\\192.168.1.50\\SharedFiles",
+      "web_query": "computer terminal",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "typing-tick", "offset": 0.3, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Open CMD, run ipconfig and net share, then open backslash backslash your host IPv4 backslash SharedFiles on PC two.",
+      "keyword": "ipconfig",
+      "visual": "CMD_REAL_PATHS",
+      "mid_visual": "WIN_R_UNC",
+      "run_cmd": "\\\\192.168.1.50\\SharedFiles",
+      "web_query": "computer terminal",
+      "mid_web_query": "ethernet switch",
+      "sfx": [{"id": "clean-ding", "offset": 1.2, "db": -12}, {"id": "latch", "offset": 3.4, "db": -10}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Whoa, using the real IP connected instantly! Anything else if a firewall blocks it?",
+      "keyword": "instantly!",
+      "visual": "UNC_EXPLORER_LIVE",
+      "mid_visual": "FIREWALL_REAL_PATH",
+      "pc_path": "\\\\192.168.1.50\\SharedFiles",
+      "web_query": "ethernet switch",
+      "mid_web_query": "computer terminal",
+      "sfx": [{"id": "shimmer", "offset": 0.2, "db": -13}, {"id": "ui-pop", "offset": 2.1, "db": -10}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Allow File Sharing in Windows Firewall, start Function Discovery in services dot m s c, and save these real paths.",
+      "keyword": "paths.",
+      "visual": "FIREWALL_REAL_PATH",
+      "mid_visual": "PATHS_CHEATSHEET",
+      "web_query": "laptop desk",
+      "mid_web_query": "wifi router",
+      "sfx": [{"id": "clean-ding", "offset": 0.3, "db": -11}, {"id": "sparkle", "offset": 2.6, "db": -11}]
+    }
+  ]
+}

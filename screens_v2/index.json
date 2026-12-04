@@ -1,0 +1,1294 @@
+{
+  "screens": [
+    {
+      "filename": "run__services-msc.png",
+      "source_frame": "crop_021.png",
+      "source_timestamp": 10.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Win + R > Run > services.msc",
+      "status": "CLEAN",
+      "notes": "Clean Run dialog with services.msc",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Run",
+          "x": 93,
+          "y": 189,
+          "w": 35,
+          "h": 17
+        },
+        {
+          "text": "Qpen:",
+          "x": 61,
+          "y": 370,
+          "w": 56,
+          "h": 20
+        },
+        {
+          "text": "x",
+          "x": 648,
+          "y": 188,
+          "w": 18,
+          "h": 18
+        },
+        {
+          "text": "Type the name of a program, folder, document, or",
+          "x": 144,
+          "y": 270,
+          "w": 472,
+          "h": 21
+        },
+        {
+          "text": "Internet resource, and Windows will open it for you.",
+          "x": 145,
+          "y": 298,
+          "w": 482,
+          "h": 22
+        },
+        {
+          "text": "services]",
+          "x": 156,
+          "y": 361,
+          "w": 79,
+          "h": 29
+        },
+        {
+          "text": "services.msc",
+          "x": 159,
+          "y": 402,
+          "w": 113,
+          "h": 17
+        },
+        {
+          "text": "0K",
+          "x": 275,
+          "y": 489,
+          "w": 29,
+          "h": 17
+        },
+        {
+          "text": "Cancel",
+          "x": 412,
+          "y": 489,
+          "w": 61,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-running.png",
+      "source_frame": "crop_029.png",
+      "source_timestamp": 14.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service (Running)",
+      "status": "CLEAN",
+      "notes": "Clean Services list showing Geolocation Service Running; cursor above inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "description.",
+          "x": 0,
+          "y": 53,
+          "w": 107,
+          "h": 22
+        },
+        {
+          "text": "Name",
+          "x": 141,
+          "y": 53,
+          "w": 55,
+          "h": 17
+        },
+        {
+          "text": "Distributed Transaction Coor\u2014",
+          "x": 170,
+          "y": 90,
+          "w": 273,
+          "h": 17
+        },
+        {
+          "text": "Q DNS Client",
+          "x": 137,
+          "y": 117,
+          "w": 132,
+          "h": 28
+        },
+        {
+          "text": "Downloaded Maps Manager",
+          "x": 170,
+          "y": 157,
+          "w": 263,
+          "h": 23
+        },
+        {
+          "text": "Embedded Mode",
+          "x": 170,
+          "y": 191,
+          "w": 160,
+          "h": 17
+        },
+        {
+          "text": "Encrypting File System (EFS)",
+          "x": 170,
+          "y": 224,
+          "w": 255,
+          "h": 23
+        },
+        {
+          "text": "Enterprise App Managemen\u2014",
+          "x": 170,
+          "y": 259,
+          "w": 268,
+          "h": 22
+        },
+        {
+          "text": "Extensible Authentication Pr\u2014",
+          "x": 170,
+          "y": 292,
+          "w": 268,
+          "h": 18
+        },
+        {
+          "text": "File History Service",
+          "x": 170,
+          "y": 326,
+          "w": 172,
+          "h": 23
+        },
+        {
+          "text": "Function Discovery Provider",
+          "x": 170,
+          "y": 360,
+          "w": 257,
+          "h": 22
+        },
+        {
+          "text": "Function Discovery Resourc",
+          "x": 170,
+          "y": 394,
+          "w": 265,
+          "h": 22
+        },
+        {
+          "text": "GameDVR and Broadcast",
+          "x": 169,
+          "y": 427,
+          "w": 229,
+          "h": 18
+        },
+        {
+          "text": "Gamelnput Service",
+          "x": 169,
+          "y": 462,
+          "w": 173,
+          "h": 21
+        },
+        {
+          "text": "Geolocation Service",
+          "x": 169,
+          "y": 495,
+          "w": 182,
+          "h": 17
+        },
+        {
+          "text": "Google Chrome Elevation Se\u2014",
+          "x": 169,
+          "y": 529,
+          "w": 274,
+          "h": 22
+        },
+        {
+          "text": "Google Updater Internal Ser\u2014",
+          "x": 169,
+          "y": 562,
+          "w": 269,
+          "h": 23
+        },
+        {
+          "text": "Google Updater Service (Go\u2014",
+          "x": 169,
+          "y": 596,
+          "w": 266,
+          "h": 23
+        },
+        {
+          "text": "GraphicsPerfSvc",
+          "x": 169,
+          "y": 630,
+          "w": 146,
+          "h": 22
+        },
+        {
+          "text": "Group Policy Client",
+          "x": 169,
+          "y": 664,
+          "w": 176,
+          "h": 22
+        },
+        {
+          "text": "Hotpatch Monitoring Service",
+          "x": 170,
+          "y": 697,
+          "w": 266,
+          "h": 23
+        },
+        {
+          "text": "Description",
+          "x": 461,
+          "y": 53,
+          "w": 104,
+          "h": 22
+        },
+        {
+          "text": "Coordinates",
+          "x": 460,
+          "y": 90,
+          "w": 112,
+          "h": 17
+        },
+        {
+          "text": "The DNS",
+          "x": 460,
+          "y": 123,
+          "w": 81,
+          "h": 18
+        },
+        {
+          "text": "Windows ser\u2014",
+          "x": 460,
+          "y": 157,
+          "w": 129,
+          "h": 18
+        },
+        {
+          "text": "The EmbedcL",
+          "x": 460,
+          "y": 191,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "Provides the\u2014",
+          "x": 461,
+          "y": 225,
+          "w": 125,
+          "h": 17
+        },
+        {
+          "text": "Enables ente\u2014",
+          "x": 461,
+          "y": 258,
+          "w": 128,
+          "h": 18
+        },
+        {
+          "text": "The Extensib\u2014",
+          "x": 460,
+          "y": 292,
+          "w": 127,
+          "h": 18
+        },
+        {
+          "text": "Protects user\u2014",
+          "x": 461,
+          "y": 327,
+          "w": 128,
+          "h": 17
+        },
+        {
+          "text": "The FDPHOS-",
+          "x": 460,
+          "y": 360,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "Publishes thie",
+          "x": 461,
+          "y": 394,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "This user ser\u2014",
+          "x": 460,
+          "y": 427,
+          "w": 126,
+          "h": 18
+        },
+        {
+          "text": "Enables key.",
+          "x": 461,
+          "y": 461,
+          "w": 119,
+          "h": 23
+        },
+        {
+          "text": "This service \u2014",
+          "x": 460,
+          "y": 495,
+          "w": 122,
+          "h": 17
+        },
+        {
+          "text": "Provides enc\u2014",
+          "x": 461,
+          "y": 529,
+          "w": 126,
+          "h": 17
+        },
+        {
+          "text": "Keeps your",
+          "x": 461,
+          "y": 563,
+          "w": 103,
+          "h": 22
+        },
+        {
+          "text": "Keeps your",
+          "x": 461,
+          "y": 597,
+          "w": 103,
+          "h": 22
+        },
+        {
+          "text": "Graphics per\u2014",
+          "x": 460,
+          "y": 630,
+          "w": 127,
+          "h": 22
+        },
+        {
+          "text": "The service i\u2014",
+          "x": 460,
+          "y": 664,
+          "w": 124,
+          "h": 17
+        },
+        {
+          "text": "Monitors Ho\u2014",
+          "x": 461,
+          "y": 698,
+          "w": 128,
+          "h": 17
+        },
+        {
+          "text": "Status",
+          "x": 614,
+          "y": 53,
+          "w": 56,
+          "h": 17
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 124,
+          "w": 78,
+          "h": 22
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 495,
+          "w": 79,
+          "h": 23
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 664,
+          "w": 78,
+          "h": 22
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-properties-stop.png",
+      "source_frame": "crop_039.png",
+      "source_timestamp": 19.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Geolocation Service Properties > Stop",
+      "status": "CLEAN",
+      "notes": "Clean Properties dialog (Running / Stop); cursor below Stop inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Geolocation Serv'ice Properties (Local Computer)",
+          "x": 62,
+          "y": 14,
+          "w": 402,
+          "h": 19
+        },
+        {
+          "text": "(>neral Log DependenOs",
+          "x": 70,
+          "y": 65,
+          "w": 351,
+          "h": 21
+        },
+        {
+          "text": "x",
+          "x": 650,
+          "y": 14,
+          "w": 17,
+          "h": 17
+        },
+        {
+          "text": "Di",
+          "x": 697,
+          "y": 91,
+          "w": 16,
+          "h": 15
+        },
+        {
+          "text": "aphi",
+          "x": 0,
+          "y": 216,
+          "w": 33,
+          "h": 19
+        },
+        {
+          "text": "nts).",
+          "x": 0,
+          "y": 240,
+          "w": 34,
+          "h": 17
+        },
+        {
+          "text": "licati",
+          "x": 0,
+          "y": 263,
+          "w": 38,
+          "h": 15
+        },
+        {
+          "text": "ServO nan.",
+          "x": 81,
+          "y": 119,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "D#by nart*:",
+          "x": 81,
+          "y": 156,
+          "w": 105,
+          "h": 19
+        },
+        {
+          "text": "Desa\u2022tbn\u2022",
+          "x": 81,
+          "y": 205,
+          "w": 86,
+          "h": 18
+        },
+        {
+          "text": "Path to exeanabk:",
+          "x": 81,
+          "y": 272,
+          "w": 143,
+          "h": 14
+        },
+        {
+          "text": "ServO",
+          "x": 316,
+          "y": 157,
+          "w": 54,
+          "h": 14
+        },
+        {
+          "text": "wrvo rmniors the current batbn of the",
+          "x": 259,
+          "y": 199,
+          "w": 311,
+          "h": 14
+        },
+        {
+          "text": "and nunages geofences (a geographOl",
+          "x": 281,
+          "y": 220,
+          "w": 304,
+          "h": 18
+        },
+        {
+          "text": "-k netsvsRedU\u2022edbnQjard -p",
+          "x": 342,
+          "y": 297,
+          "w": 222,
+          "h": 18
+        },
+        {
+          "text": "9artup type:",
+          "x": 81,
+          "y": 341,
+          "w": 94,
+          "h": 18
+        },
+        {
+          "text": "You \u00d8n",
+          "x": 80,
+          "y": 538,
+          "w": 64,
+          "h": 15
+        },
+        {
+          "text": "from hem.",
+          "x": 80,
+          "y": 559,
+          "w": 76,
+          "h": 14
+        },
+        {
+          "text": "Stan parameters",
+          "x": 82,
+          "y": 604,
+          "w": 120,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 229,
+          "y": 343,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Runnilg",
+          "x": 223,
+          "y": 447,
+          "w": 63,
+          "h": 18
+        },
+        {
+          "text": "Pause",
+          "x": 410,
+          "y": 493,
+          "w": 46,
+          "h": 14
+        },
+        {
+          "text": "Resurre",
+          "x": 547,
+          "y": 493,
+          "w": 62,
+          "h": 14
+        },
+        {
+          "text": "that apply when you the",
+          "x": 357,
+          "y": 539,
+          "w": 215,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-startup-disabled.png",
+      "source_frame": "crop_055.png",
+      "source_timestamp": 27.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Geolocation Service Properties > Startup type > Disabled",
+      "status": "CLEAN",
+      "notes": "Clean Startup type dropdown selecting Disabled; cursor below inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Geolocation Service Properties (Local Computer)",
+          "x": 62,
+          "y": 14,
+          "w": 402,
+          "h": 19
+        },
+        {
+          "text": "(>neral Log Remv\u2022ery DependenOs",
+          "x": 70,
+          "y": 65,
+          "w": 351,
+          "h": 21
+        },
+        {
+          "text": "Serv\u2022O nan.",
+          "x": 81,
+          "y": 119,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "D#by nart*:",
+          "x": 81,
+          "y": 156,
+          "w": 105,
+          "h": 19
+        },
+        {
+          "text": "\u2022phi",
+          "x": 0,
+          "y": 192,
+          "w": 33,
+          "h": 19
+        },
+        {
+          "text": "licati",
+          "x": 0,
+          "y": 240,
+          "w": 38,
+          "h": 14
+        },
+        {
+          "text": "Path to",
+          "x": 81,
+          "y": 272,
+          "w": 54,
+          "h": 14
+        },
+        {
+          "text": "9attup type:",
+          "x": 81,
+          "y": 341,
+          "w": 94,
+          "h": 18
+        },
+        {
+          "text": "rsvc",
+          "x": 223,
+          "y": 119,
+          "w": 32,
+          "h": 14
+        },
+        {
+          "text": "Geobc*tbn",
+          "x": 223,
+          "y": 157,
+          "w": 88,
+          "h": 14
+        },
+        {
+          "text": "wrvo the ament of the",
+          "x": 259,
+          "y": 199,
+          "w": 311,
+          "h": 14
+        },
+        {
+          "text": "and rr\u00f8nages geofences (a geographO",
+          "x": 281,
+          "y": 220,
+          "w": 304,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 229,
+          "y": 342,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Autornabc (Delayed Start)",
+          "x": 228,
+          "y": 372,
+          "w": 199,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 229,
+          "y": 413,
+          "w": 55,
+          "h": 14
+        },
+        {
+          "text": "Disabled",
+          "x": 229,
+          "y": 435,
+          "w": 65,
+          "h": 13
+        },
+        {
+          "text": "Pause",
+          "x": 410,
+          "y": 493,
+          "w": 46,
+          "h": 14
+        },
+        {
+          "text": "Resurre",
+          "x": 547,
+          "y": 493,
+          "w": 62,
+          "h": 14
+        },
+        {
+          "text": "You an the start pararr\u2022ters that apply when you the",
+          "x": 81,
+          "y": 538,
+          "w": 491,
+          "h": 19
+        },
+        {
+          "text": "from here.",
+          "x": 80,
+          "y": 559,
+          "w": 76,
+          "h": 14
+        },
+        {
+          "text": "Qatt parart.ters",
+          "x": 81,
+          "y": 605,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "Can\u00e6l",
+          "x": 462,
+          "y": 698,
+          "w": 53,
+          "h": 14
+        },
+        {
+          "text": "Apply",
+          "x": 595,
+          "y": 698,
+          "w": 42,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-disabled.png",
+      "source_frame": "crop_080.png",
+      "source_timestamp": 39.5,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service (Disabled)",
+      "status": "CLEAN",
+      "notes": "Clean Services list confirming Geolocation Service Disabled",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "'rs the current",
+          "x": 0,
+          "y": 163,
+          "w": 107,
+          "h": 14
+        },
+        {
+          "text": "em and manages",
+          "x": 0,
+          "y": 185,
+          "w": 133,
+          "h": 18
+        },
+        {
+          "text": "\u2022aphical location",
+          "x": 0,
+          "y": 206,
+          "w": 124,
+          "h": 18
+        },
+        {
+          "text": ">nts). If you turn",
+          "x": 0,
+          "y": 228,
+          "w": 126,
+          "h": 18
+        },
+        {
+          "text": "'lications will be",
+          "x": 0,
+          "y": 250,
+          "w": 122,
+          "h": 14
+        },
+        {
+          "text": "ceive notifications",
+          "x": 0,
+          "y": 271,
+          "w": 137,
+          "h": 15
+        },
+        {
+          "text": "geofences.",
+          "x": 0,
+          "y": 293,
+          "w": 80,
+          "h": 19
+        },
+        {
+          "text": "Narre",
+          "x": 165,
+          "y": 94,
+          "w": 45,
+          "h": 14
+        },
+        {
+          "text": "Transaction Coor\u2014",
+          "x": 276,
+          "y": 124,
+          "w": 135,
+          "h": 14
+        },
+        {
+          "text": "Q Client",
+          "x": 162,
+          "y": 146,
+          "w": 107,
+          "h": 23
+        },
+        {
+          "text": "Maps Manager",
+          "x": 288,
+          "y": 179,
+          "w": 115,
+          "h": 18
+        },
+        {
+          "text": "Mode",
+          "x": 274,
+          "y": 206,
+          "w": 45,
+          "h": 15
+        },
+        {
+          "text": "Qt Encrypting File Systern (EFS)",
+          "x": 161,
+          "y": 232,
+          "w": 236,
+          "h": 20
+        },
+        {
+          "text": "Enterprise App Managemen\u2014",
+          "x": 188,
+          "y": 262,
+          "w": 219,
+          "h": 18
+        },
+        {
+          "text": "Extensible Authentication Pr\u2014",
+          "x": 188,
+          "y": 288,
+          "w": 219,
+          "h": 15
+        },
+        {
+          "text": "File History Service",
+          "x": 189,
+          "y": 316,
+          "w": 140,
+          "h": 18
+        },
+        {
+          "text": "Q Function Discovery Provider \u2014",
+          "x": 162,
+          "y": 339,
+          "w": 249,
+          "h": 23
+        },
+        {
+          "text": "Function Discovery Resourc",
+          "x": 189,
+          "y": 371,
+          "w": 215,
+          "h": 18
+        },
+        {
+          "text": "GameDVR and Broadcast I-Js\u2014",
+          "x": 188,
+          "y": 399,
+          "w": 219,
+          "h": 14
+        },
+        {
+          "text": "Gamelnput Service",
+          "x": 188,
+          "y": 426,
+          "w": 141,
+          "h": 18
+        },
+        {
+          "text": "Geolocation Service",
+          "x": 188,
+          "y": 454,
+          "w": 147,
+          "h": 13
+        },
+        {
+          "text": "Google Chrome Elevation Se\u2014",
+          "x": 188,
+          "y": 481,
+          "w": 223,
+          "h": 19
+        },
+        {
+          "text": "Q Google Updater Internal Serw",
+          "x": 162,
+          "y": 506,
+          "w": 245,
+          "h": 21
+        },
+        {
+          "text": "Google Updater Service (Go.",
+          "x": 188,
+          "y": 536,
+          "w": 216,
+          "h": 18
+        },
+        {
+          "text": "Q GraphicsPerfSvc",
+          "x": 162,
+          "y": 559,
+          "w": 145,
+          "h": 22
+        },
+        {
+          "text": "Group Policy Client",
+          "x": 188,
+          "y": 591,
+          "w": 143,
+          "h": 18
+        },
+        {
+          "text": "Fbtpatch Monitoring Service",
+          "x": 188,
+          "y": 618,
+          "w": 218,
+          "h": 19
+        },
+        {
+          "text": "Interface Device Serv\u2014",
+          "x": 248,
+          "y": 646,
+          "w": 163,
+          "h": 14
+        },
+        {
+          "text": "HV Host Service",
+          "x": 188,
+          "y": 674,
+          "w": 118,
+          "h": 14
+        },
+        {
+          "text": "F9p\u00ab-V Data Exchange Serv\u2014",
+          "x": 189,
+          "y": 701,
+          "w": 221,
+          "h": 18
+        },
+        {
+          "text": "Coordinates \u2014",
+          "x": 425,
+          "y": 124,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "The DNS cli-",
+          "x": 425,
+          "y": 151,
+          "w": 97,
+          "h": 15
+        },
+        {
+          "text": "Windows ser\u2014",
+          "x": 425,
+          "y": 179,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "The Embedd\u2014",
+          "x": 425,
+          "y": 206,
+          "w": 103,
+          "h": 15
+        },
+        {
+          "text": "Provides the\u2014",
+          "x": 425,
+          "y": 234,
+          "w": 102,
+          "h": 14
+        },
+        {
+          "text": "Enables ente\u2014",
+          "x": 425,
+          "y": 261,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "The Extensib\u2014",
+          "x": 424,
+          "y": 289,
+          "w": 104,
+          "h": 14
+        },
+        {
+          "text": "Protects user\u2014",
+          "x": 425,
+          "y": 317,
+          "w": 105,
+          "h": 13
+        },
+        {
+          "text": "The FDPHOS-",
+          "x": 425,
+          "y": 344,
+          "w": 103,
+          "h": 14
+        },
+        {
+          "text": "Publishes thi\u2014",
+          "x": 425,
+          "y": 371,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "This user",
+          "x": 425,
+          "y": 398,
+          "w": 67,
+          "h": 15
+        },
+        {
+          "text": "Enables key\u2014",
+          "x": 425,
+          "y": 426,
+          "w": 97,
+          "h": 18
+        },
+        {
+          "text": "This servjce",
+          "x": 426,
+          "y": 454,
+          "w": 84,
+          "h": 13
+        },
+        {
+          "text": "Provid\u00e6 enc\u2014",
+          "x": 425,
+          "y": 482,
+          "w": 103,
+          "h": 13
+        },
+        {
+          "text": "Keqs your \u2014",
+          "x": 425,
+          "y": 509,
+          "w": 97,
+          "h": 18
+        },
+        {
+          "text": "Keeps your",
+          "x": 425,
+          "y": 536,
+          "w": 85,
+          "h": 18
+        },
+        {
+          "text": "Graphics per\u2014",
+          "x": 425,
+          "y": 564,
+          "w": 103,
+          "h": 17
+        },
+        {
+          "text": "The service i\u2014",
+          "x": 425,
+          "y": 591,
+          "w": 100,
+          "h": 14
+        },
+        {
+          "text": "Monitors",
+          "x": 425,
+          "y": 619,
+          "w": 69,
+          "h": 14
+        },
+        {
+          "text": "ktivates an\u2014",
+          "x": 425,
+          "y": 647,
+          "w": 99,
+          "h": 13
+        },
+        {
+          "text": "Provides an i\u2014",
+          "x": 425,
+          "y": 674,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Provides a m\u2014",
+          "x": 425,
+          "y": 701,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Status",
+          "x": 550,
+          "y": 94,
+          "w": 46,
+          "h": 14
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 152,
+          "w": 64,
+          "h": 18
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 591,
+          "w": 64,
+          "h": 19
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 646,
+          "w": 64,
+          "h": 19
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 674,
+          "w": 64,
+          "h": 18
+        },
+        {
+          "text": "Startup",
+          "x": 644,
+          "y": 94,
+          "w": 54,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 124,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Disabled",
+          "x": 644,
+          "y": 179,
+          "w": 64,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 206,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 234,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 288,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 316,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 371,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 426,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Disabled",
+          "x": 644,
+          "y": 454,
+          "w": 63,
+          "h": 13
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 481,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Automati",
+          "x": 643,
+          "y": 509,
+          "w": 69,
+          "h": 14
+        },
+        {
+          "text": "Automati",
+          "x": 643,
+          "y": 537,
+          "w": 69,
+          "h": 13
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 564,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Auto",
+          "x": 643,
+          "y": 592,
+          "w": 36,
+          "h": 13
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 646,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 673,
+          "w": 56,
+          "h": 15
+        }
+      ]
+    }
+  ]
+}

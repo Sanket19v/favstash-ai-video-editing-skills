@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Why 5 Chrome Tabs Freeze Your 16 GB PC</title>
+  <style>
+    @font-face {
+      font-family: 'RubikLocal';
+      src: url('file:///E:/Ez_peter/video-engine/assets/fonts/Rubik.ttf') format('truetype');
+      font-weight: 400 900;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; font-family: 'RubikLocal', 'Segoe UI', Inter, sans-serif; }
+    #stage {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background-color: #0B0C10;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    #failTint {
+      position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, rgba(239,68,68,0.22), rgba(127,29,29,0.34));
+      opacity: 0; pointer-events: none; z-index: 4;
+    }
+    #captionZone {
+      position: absolute; top: 270px; left: 70px; width: 940px; height: 155px;
+      display: flex; align-items: center; justify-content: center; text-align: center; z-index: 30;
+    }
+    #captionInner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px;
+      font-size: 48px; line-height: 66px; letter-spacing: -0.5px;
+    }
+    .cap-word { display: inline-block; color: #6E6E6E; font-weight: 500; position: relative; padding: 0 4px; }
+    .cap-word.is-current { color: #FFFFFF; font-weight: 800; }
+    .cap-word.is-boxed {
+      color: #FFFFFF; font-weight: 800;
+      border: 2px solid #3D77D1; background: rgba(61,119,209,0.14);
+      padding: 0 10px; border-radius: 2px;
+    }
+    .sel-handle {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: #3D77D1; border: 2px solid #FFFFFF; pointer-events: none;
+    }
+    .sel-tl { top: -8px; left: -8px; }
+    .sel-br { bottom: -8px; right: -8px; }
+
+    #threeStage { position: absolute; top: 430px; left: 0; width: 1080px; height: 920px; z-index: 10; }
+    #threeCanvas { width: 1080px; height: 920px; display: block; }
+    #hudLayer { position: absolute; top: 430px; left: 0; width: 1080px; height: 920px; pointer-events: none; z-index: 18; }
+    .leader-svg { position: absolute; inset: 0; width: 1080px; height: 920px; }
+    .hud-label {
+      position: absolute; font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 20px; font-weight: 700; letter-spacing: 1px; color: #E5E7EB;
+      background: rgba(15,23,42,0.78); padding: 6px 14px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .hud-label.gold { color: #E9B23A; border-color: rgba(233,178,58,0.55); }
+    .hud-label.red { color: #FCA5A5; border-color: rgba(239,68,68,0.65); background: rgba(127,29,29,0.72); }
+    .hud-source {
+      position: absolute; bottom: 26px; left: 0; width: 1080px; text-align: center;
+      font-size: 18px; font-weight: 500; color: #737373; letter-spacing: 0.4px;
+    }
+    .hero-ratio {
+      position: absolute; top: 24px; left: 0; width: 1080px; text-align: center;
+      font-size: 116px; font-weight: 900; color: #FFFFFF; letter-spacing: -3px;
+      text-shadow: 0 12px 45px rgba(233,178,58,0.35);
+    }
+    .ratio-sub {
+      position: absolute; top: 156px; left: 0; width: 1080px; text-align: center;
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 22px; color: #9CA3AF;
+    }
+    .cta-card {
+      position: absolute; top: 96px; left: 165px; width: 750px;
+      background: #141824; border: 2px solid #2A324B; border-radius: 28px;
+      padding: 36px; box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    }
+    .cta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-radius: 18px; margin-bottom: 16px;
+      background: #1B2133; border: 1.5px solid #2E3754;
+    }
+    .cta-btn {
+      margin-top: 14px; display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 34px; border-radius: 18px; font-size: 26px; font-weight: 800;
+      background: #3D77D1; color: #fff; box-shadow: 0 10px 30px rgba(61,119,209,0.45);
+    }
+    #mascotWrap {
+      position: absolute; bottom: -10px; left: 50%; width: 580px; height: 550px;
+      transform: translateX(-50%); pointer-events: none; z-index: 25;
+      filter: drop-shadow(0 18px 36px rgba(0,0,0,0.75));
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="failTint"></div>
+    <div id="captionZone"><div id="captionInner"></div></div>
+    <div id="threeStage"><canvas id="threeCanvas" width="1080" height="920"></canvas></div>
+    <div id="hudLayer"></div>
+    <div id="mascotWrap">
+      <svg id="mascotSvg" viewBox="0 0 420 400" width="580" height="550" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFD8B8"/>
+            <stop offset="100%" stop-color="#F2B88E"/>
+          </linearGradient>
+          <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#273449"/>
+            <stop offset="100%" stop-color="#131B29"/>
+          </linearGradient>
+          <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2E1F1B"/>
+            <stop offset="100%" stop-color="#1A110E"/>
+          </linearGradient>
+        </defs>
+        <!-- Shoulders & Hoodie -->
+        <path d="M90 400 C95 305, 130 272, 210 272 C290 272, 325 305, 330 400 Z" fill="url(#hoodieGrad)" stroke="#0B0F19" stroke-width="4"/>
+        <path d="M168 274 L210 318 L252 274" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="188" y1="296" x2="184" y2="352" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+        <line x1="232" y1="296" x2="236" y2="352" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Neck & Head -->
+        <rect x="188" y="238" width="44" height="46" rx="18" fill="#E8AE84"/>
+        <g id="headGroup" transform="translate(0,0)">
+          <!-- Ears -->
+          <circle cx="122" cy="176" r="18" fill="#F2B88E" stroke="#1E1B18" stroke-width="3"/>
+          <circle cx="298" cy="176" r="18" fill="#F2B88E" stroke="#1E1B18" stroke-width="3"/>
+          <!-- Head -->
+          <rect x="124" y="72" width="172" height="184" rx="76" fill="url(#skinGrad)" stroke="#1E1B18" stroke-width="4"/>
+          <!-- Hair (curly side-swept silhouette) -->
+          <path d="M122 145 C118 82, 162 46, 214 48 C270 50, 304 86, 298 145 C284 114, 246 98, 206 104 C166 110, 140 120, 122 145 Z" fill="url(#hairGrad)" stroke="#110B09" stroke-width="3"/>
+          <!-- Signature Headphones -->
+          <path d="M114 168 C112 72, 165 40, 210 40 C255 40, 308 72, 306 168" fill="none" stroke="#0F172A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M114 168 C112 72, 165 40, 210 40 C255 40, 308 72, 306 168" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+          <rect x="96" y="146" width="32" height="58" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="3.5"/>
+          <rect x="292" y="146" width="32" height="58" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="3.5"/>
+          <!-- Brows -->
+          <path id="browL" d="M156 142 Q174 134 190 142" fill="none" stroke="#1E1B18" stroke-width="5" stroke-linecap="round"/>
+          <path id="browR" d="M230 142 Q246 134 264 142" fill="none" stroke="#1E1B18" stroke-width="5" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <g id="eyesOpen">
+            <ellipse cx="174" cy="164" rx="13" ry="15" fill="#FFFFFF" stroke="#1E1B18" stroke-width="2.5"/>
+            <circle cx="176" cy="165" r="7" fill="#1E293B"/>
+            <circle cx="179" cy="161" r="2.5" fill="#FFFFFF"/>
+            <ellipse cx="246" cy="164" rx="13" ry="15" fill="#FFFFFF" stroke="#1E1B18" stroke-width="2.5"/>
+            <circle cx="244" cy="165" r="7" fill="#1E293B"/>
+            <circle cx="247" cy="161" r="2.5" fill="#FFFFFF"/>
+          </g>
+          <g id="eyesClosed" style="display:none">
+            <path d="M161 165 Q174 173 187 165" fill="none" stroke="#1E1B18" stroke-width="4" stroke-linecap="round"/>
+            <path d="M233 165 Q246 173 259 165" fill="none" stroke="#1E1B18" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Nose & Blush -->
+          <path d="M210 166 L204 190 L216 193" fill="none" stroke="#D18E62" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="152" cy="194" rx="12" ry="6" fill="#F87171" opacity="0.28"/>
+          <ellipse cx="268" cy="194" rx="12" ry="6" fill="#F87171" opacity="0.28"/>
+          <!-- Mouth Visemes -->
+          <g id="mouthRest"><path d="M190 218 Q210 230 230 218" fill="none" stroke="#1E1B18" stroke-width="4.5" stroke-linecap="round"/></g>
+          <g id="mouthOpen" style="display:none"><ellipse cx="210" cy="222" rx="16" ry="11" fill="#7F1D1D" stroke="#1E1B18" stroke-width="3.5"/><path d="M198 216 L222 216" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g>
+          <g id="mouthWide" style="display:none"><path d="M188 214 Q210 238 232 214 Z" fill="#7F1D1D" stroke="#1E1B18" stroke-width="3.5"/><path d="M194 216 L226 216" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g>
+          <g id="mouthO" style="display:none"><ellipse cx="210" cy="222" rx="10" ry="12" fill="#7F1D1D" stroke="#1E1B18" stroke-width="3.5"/></g>
+        </g>
+        <!-- Dynamic Pose Arms/Hands -->
+        <g id="pose_point_up" class="pose-group">
+          <path d="M292 365 L322 282" stroke="#273449" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="326" cy="264" r="18" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <rect x="320" y="218" width="12" height="36" rx="6" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <ellipse cx="337" cy="262" rx="7" ry="5" fill="#F2B88E" stroke="#1E1B18" stroke-width="2"/>
+          <ellipse cx="337" cy="271" rx="7" ry="5" fill="#F2B88E" stroke="#1E1B18" stroke-width="2"/>
+        </g>
+        <g id="pose_shock" class="pose-group" style="display:none">
+          <path d="M108 355 L118 242" stroke="#273449" stroke-width="30" stroke-linecap="round"/>
+          <path d="M312 355 L302 242" stroke="#273449" stroke-width="30" stroke-linecap="round"/>
+          <ellipse cx="122" cy="226" rx="16" ry="22" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <ellipse cx="298" cy="226" rx="16" ry="22" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+        </g>
+        <g id="pose_hold_ram" class="pose-group" style="display:none">
+          <path d="M114 358 L150 302" stroke="#273449" stroke-width="32" stroke-linecap="round"/>
+          <rect x="78" y="258" width="118" height="46" rx="5" fill="#15803D" stroke="#052E16" stroke-width="3"/>
+          <rect x="90" y="268" width="22" height="20" rx="2" fill="#1E293B"/>
+          <rect x="122" y="268" width="22" height="20" rx="2" fill="#1E293B"/>
+          <rect x="154" y="268" width="22" height="20" rx="2" fill="#1E293B"/>
+          <rect x="86" y="299" width="102" height="6" fill="#FACC15"/>
+          <circle cx="152" cy="296" r="16" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+        </g>
+        <g id="pose_count_two" class="pose-group" style="display:none">
+          <path d="M294 366 L326 290" stroke="#273449" stroke-width="32" stroke-linecap="round"/>
+          <circle cx="328" cy="272" r="18" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <rect x="315" y="226" width="11" height="36" rx="5" transform="rotate(-10 320 245)" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <rect x="331" y="226" width="11" height="36" rx="5" transform="rotate(10 336 245)" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+        </g>
+        <g id="pose_thumbs_up" class="pose-group" style="display:none">
+          <path d="M116 364 L96 294" stroke="#273449" stroke-width="32" stroke-linecap="round"/>
+          <rect x="76" y="262" width="38" height="34" rx="14" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <path d="M92 262 C92 232, 108 232, 108 262" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+          <line x1="80" y1="274" x2="96" y2="274" stroke="#D18E62" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="80" y1="284" x2="96" y2="284" stroke="#D18E62" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g id="pose_wave" class="pose-group" style="display:none">
+          <path d="M298 364 L344 282" stroke="#273449" stroke-width="32" stroke-linecap="round"/>
+          <ellipse cx="348" cy="260" rx="20" ry="24" fill="#FFD8B8" stroke="#1E1B18" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "file:///E:/Ez_peter/.favstash-studio/runtime/node_modules/three/build/three.module.min.js";
+
+    const BEATS = [{"vo": "You open one Chrome tab, all good. Five tabs and a video, your laptop freezes.", "keyword": "freezes.", "visual": "LAPTOP_OVERLOAD", "pose": "shock", "mascot_x": -35, "sfx": [{"id": "ui-pop", "offset": 0.1}, {"id": "sub-impact", "offset": 3.0}], "start": 0.0, "end": 5.073, "words": [{"text": "You", "start": 0.0, "end": 0.249}, {"text": "open", "start": 0.249, "end": 0.581}, {"text": "one", "start": 0.581, "end": 0.831}, {"text": "Chrome", "start": 0.831, "end": 1.329}, {"text": "tab,", "start": 1.329, "end": 1.578}, {"text": "all", "start": 1.578, "end": 1.827}, {"text": "good.", "start": 1.827, "end": 2.159}, {"text": "Five", "start": 2.159, "end": 2.491}, {"text": "tabs", "start": 2.491, "end": 2.824}, {"text": "and", "start": 2.824, "end": 3.073}, {"text": "a", "start": 3.073, "end": 3.156}, {"text": "video,", "start": 3.156, "end": 3.571}, {"text": "your", "start": 3.571, "end": 3.903}, {"text": "laptop", "start": 3.903, "end": 4.402}, {"text": "freezes.", "start": 4.402, "end": 4.983}]}, {"vo": "Why? Because your RAM is completely full.", "keyword": "RAM", "visual": "LAPTOP_OVERLOAD", "pose": "hold_ram", "mascot_x": 30, "sfx": [{"id": "clean-ding", "offset": 0.4}], "start": 5.073, "end": 7.603, "words": [{"text": "Why?", "start": 5.073, "end": 5.295}, {"text": "Because", "start": 5.295, "end": 5.812}, {"text": "your", "start": 5.812, "end": 6.108}, {"text": "RAM", "start": 6.108, "end": 6.33}, {"text": "is", "start": 6.33, "end": 6.478}, {"text": "completely", "start": 6.478, "end": 7.217}, {"text": "full.", "start": 7.217, "end": 7.513}]}, {"vo": "Think of RAM as your computer's desk. Every open app sits right on top.", "keyword": "desk.", "visual": "DESK_ANALOGY", "pose": "point_up", "mascot_x": -25, "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "ui-pop", "offset": 1.1}], "start": 7.603, "end": 11.785, "words": [{"text": "Think", "start": 7.603, "end": 7.975}, {"text": "of", "start": 7.975, "end": 8.124}, {"text": "RAM", "start": 8.124, "end": 8.347}, {"text": "as", "start": 8.347, "end": 8.496}, {"text": "your", "start": 8.496, "end": 8.793}, {"text": "computer's", "start": 8.793, "end": 9.463}, {"text": "desk.", "start": 9.463, "end": 9.761}, {"text": "Every", "start": 9.761, "end": 10.133}, {"text": "open", "start": 10.133, "end": 10.43}, {"text": "app", "start": 10.43, "end": 10.653}, {"text": "sits", "start": 10.653, "end": 10.951}, {"text": "right", "start": 10.951, "end": 11.323}, {"text": "on", "start": 11.323, "end": 11.472}, {"text": "top.", "start": 11.472, "end": 11.695}]}, {"vo": "When the desk fills up, Windows shoves old tabs down into a drawer, your disk.", "keyword": "drawer,", "visual": "DRAWER_SPILL", "pose": "count_two", "mascot_x": 25, "sfx": [{"id": "latch", "offset": 1.2}], "start": 11.785, "end": 16.326, "words": [{"text": "When", "start": 11.785, "end": 12.077}, {"text": "the", "start": 12.077, "end": 12.296}, {"text": "desk", "start": 12.296, "end": 12.588}, {"text": "fills", "start": 12.588, "end": 12.952}, {"text": "up,", "start": 12.952, "end": 13.098}, {"text": "Windows", "start": 13.098, "end": 13.609}, {"text": "shoves", "start": 13.609, "end": 14.047}, {"text": "old", "start": 14.047, "end": 14.266}, {"text": "tabs", "start": 14.266, "end": 14.558}, {"text": "down", "start": 14.558, "end": 14.85}, {"text": "into", "start": 14.85, "end": 15.141}, {"text": "a", "start": 15.141, "end": 15.214}, {"text": "drawer,", "start": 15.214, "end": 15.652}, {"text": "your", "start": 15.652, "end": 15.944}, {"text": "disk.", "start": 15.944, "end": 16.236}]}, {"vo": "Except your SSD drawer is four hundred fifty times slower than RAM.", "keyword": "slower", "visual": "SPEED_RATIO", "pose": "shock", "mascot_x": 0, "sfx": [{"id": "sub-impact", "offset": 0.8}], "start": 16.326, "end": 19.972, "words": [{"text": "Except", "start": 16.326, "end": 16.714}, {"text": "your", "start": 16.714, "end": 16.973}, {"text": "SSD", "start": 16.973, "end": 17.167}, {"text": "drawer", "start": 17.167, "end": 17.554}, {"text": "is", "start": 17.554, "end": 17.684}, {"text": "four", "start": 17.684, "end": 17.942}, {"text": "hundred", "start": 17.942, "end": 18.395}, {"text": "fifty", "start": 18.395, "end": 18.718}, {"text": "times", "start": 18.718, "end": 19.041}, {"text": "slower", "start": 19.041, "end": 19.429}, {"text": "than", "start": 19.429, "end": 19.688}, {"text": "RAM.", "start": 19.688, "end": 19.882}]}, {"vo": "Disable two background startup hogs in Task Manager and free three gigs instantly.", "keyword": "instantly.", "visual": "FIX_UI", "pose": "thumbs_up", "mascot_x": -20, "sfx": [{"id": "ui-click", "offset": 0.4}, {"id": "clean-ding", "offset": 1.2}], "start": 19.972, "end": 25.077, "words": [{"text": "Disable", "start": 19.972, "end": 20.481}, {"text": "two", "start": 20.481, "end": 20.699}, {"text": "background", "start": 20.699, "end": 21.426}, {"text": "startup", "start": 21.426, "end": 21.934}, {"text": "hogs", "start": 21.934, "end": 22.225}, {"text": "in", "start": 22.225, "end": 22.37}, {"text": "Task", "start": 22.37, "end": 22.661}, {"text": "Manager", "start": 22.661, "end": 23.17}, {"text": "and", "start": 23.17, "end": 23.388}, {"text": "free", "start": 23.388, "end": 23.679}, {"text": "three", "start": 23.679, "end": 24.042}, {"text": "gigs", "start": 24.042, "end": 24.333}, {"text": "instantly.", "start": 24.333, "end": 24.987}]}, {"vo": "Send this to the friend who keeps forty tabs open.", "keyword": "forty", "visual": "CTA_UI", "pose": "wave", "mascot_x": 0, "sfx": [{"id": "sparkle", "offset": 0.8}], "start": 25.077, "end": 29.764, "words": [{"text": "Send", "start": 25.077, "end": 25.337}, {"text": "this", "start": 25.337, "end": 25.596}, {"text": "to", "start": 25.596, "end": 25.726}, {"text": "the", "start": 25.726, "end": 25.921}, {"text": "friend", "start": 25.921, "end": 26.311}, {"text": "who", "start": 26.311, "end": 26.505}, {"text": "keeps", "start": 26.505, "end": 26.83}, {"text": "forty", "start": 26.83, "end": 27.155}, {"text": "tabs", "start": 27.155, "end": 27.414}, {"text": "open.", "start": 27.414, "end": 27.674}]}];
+    const PAGES = [{"start": 0.0, "end": 1.578, "keyword_index": 3, "words": [{"text": "You", "start": 0.0, "end": 0.249}, {"text": "open", "start": 0.249, "end": 0.581}, {"text": "one", "start": 0.581, "end": 0.831}, {"text": "Chrome", "start": 0.831, "end": 1.329}, {"text": "tab,", "start": 1.329, "end": 1.578}]}, {"start": 1.578, "end": 3.073, "keyword_index": 1, "words": [{"text": "all", "start": 1.578, "end": 1.827}, {"text": "good.", "start": 1.827, "end": 2.159}, {"text": "Five", "start": 2.159, "end": 2.491}, {"text": "tabs", "start": 2.491, "end": 2.824}, {"text": "and", "start": 2.824, "end": 3.073}]}, {"start": 3.073, "end": 5.073, "keyword_index": 4, "words": [{"text": "a", "start": 3.073, "end": 3.156}, {"text": "video,", "start": 3.156, "end": 3.571}, {"text": "your", "start": 3.571, "end": 3.903}, {"text": "laptop", "start": 3.903, "end": 4.402}, {"text": "freezes.", "start": 4.402, "end": 4.983}]}, {"start": 5.073, "end": 6.478, "keyword_index": 3, "words": [{"text": "Why?", "start": 5.073, "end": 5.295}, {"text": "Because", "start": 5.295, "end": 5.812}, {"text": "your", "start": 5.812, "end": 6.108}, {"text": "RAM", "start": 6.108, "end": 6.33}, {"text": "is", "start": 6.33, "end": 6.478}]}, {"start": 6.478, "end": 7.603, "keyword_index": 0, "words": [{"text": "completely", "start": 6.478, "end": 7.217}, {"text": "full.", "start": 7.217, "end": 7.513}]}, {"start": 7.603, "end": 8.793, "keyword_index": 0, "words": [{"text": "Think", "start": 7.603, "end": 7.975}, {"text": "of", "start": 7.975, "end": 8.124}, {"text": "RAM", "start": 8.124, "end": 8.347}, {"text": "as", "start": 8.347, "end": 8.496}, {"text": "your", "start": 8.496, "end": 8.793}]}, {"start": 8.793, "end": 10.653, "keyword_index": 1, "words": [{"text": "computer's", "start": 8.793, "end": 9.463}, {"text": "desk.", "start": 9.463, "end": 9.761}, {"text": "Every", "start": 9.761, "end": 10.133}, {"text": "open", "start": 10.133, "end": 10.43}, {"text": "app", "start": 10.43, "end": 10.653}]}, {"start": 10.653, "end": 11.785, "keyword_index": 1, "words": [{"text": "sits", "start": 10.653, "end": 10.951}, {"text": "right", "start": 10.951, "end": 11.323}, {"text": "on", "start": 11.323, "end": 11.472}, {"text": "top.", "start": 11.472, "end": 11.695}]}, {"start": 11.785, "end": 13.098, "keyword_index": 3, "words": [{"text": "When", "start": 11.785, "end": 12.077}, {"text": "the", "start": 12.077, "end": 12.296}, {"text": "desk", "start": 12.296, "end": 12.588}, {"text": "fills", "start": 12.588, "end": 12.952}, {"text": "up,", "start": 12.952, "end": 13.098}]}, {"start": 13.098, "end": 14.85, "keyword_index": 0, "words": [{"text": "Windows", "start": 13.098, "end": 13.609}, {"text": "shoves", "start": 13.609, "end": 14.047}, {"text": "old", "start": 14.047, "end": 14.266}, {"text": "tabs", "start": 14.266, "end": 14.558}, {"text": "down", "start": 14.558, "end": 14.85}]}, {"start": 14.85, "end": 16.326, "keyword_index": 2, "words": [{"text": "into", "start": 14.85, "end": 15.141}, {"text": "a", "start": 15.141, "end": 15.214}, {"text": "drawer,", "start": 15.214, "end": 15.652}, {"text": "your", "start": 15.652, "end": 15.944}, {"text": "disk.", "start": 15.944, "end": 16.236}]}, {"start": 16.326, "end": 17.684, "keyword_index": 0, "words": [{"text": "Except", "start": 16.326, "end": 16.714}, {"text": "your", "start": 16.714, "end": 16.973}, {"text": "SSD", "start": 16.973, "end": 17.167}, {"text": "drawer", "start": 17.167, "end": 17.554}, {"text": "is", "start": 17.554, "end": 17.684}]}, {"start": 17.684, "end": 19.429, "keyword_index": 4, "words": [{"text": "four", "start": 17.684, "end": 17.942}, {"text": "hundred", "start": 17.942, "end": 18.395}, {"text": "fifty", "start": 18.395, "end": 18.718}, {"text": "times", "start": 18.718, "end": 19.041}, {"text": "slower", "start": 19.041, "end": 19.429}]}, {"start": 19.429, "end": 19.972, "keyword_index": 0, "words": [{"text": "than", "start": 19.429, "end": 19.688}, {"text": "RAM.", "start": 19.688, "end": 19.882}]}, {"start": 19.972, "end": 22.225, "keyword_index": 2, "words": [{"text": "Disable", "start": 19.972, "end": 20.481}, {"text": "two", "start": 20.481, "end": 20.699}, {"text": "background", "start": 20.699, "end": 21.426}, {"text": "startup", "start": 21.426, "end": 21.934}, {"text": "hogs", "start": 21.934, "end": 22.225}]}, {"start": 22.225, "end": 23.679, "keyword_index": 2, "words": [{"text": "in", "start": 22.225, "end": 22.37}, {"text": "Task", "start": 22.37, "end": 22.661}, {"text": "Manager", "start": 22.661, "end": 23.17}, {"text": "and", "start": 23.17, "end": 23.388}, {"text": "free", "start": 23.388, "end": 23.679}]}, {"start": 23.679, "end": 25.077, "keyword_index": 2, "words": [{"text": "three", "start": 23.679, "end": 24.042}, {"text": "gigs", "start": 24.042, "end": 24.333}, {"text": "instantly.", "start": 24.333, "end": 24.987}]}, {"start": 25.077, "end": 26.311, "keyword_index": 4, "words": [{"text": "Send", "start": 25.077, "end": 25.337}, {"text": "this", "start": 25.337, "end": 25.596}, {"text": "to", "start": 25.596, "end": 25.726}, {"text": "the", "start": 25.726, "end": 25.921}, {"text": "friend", "start": 25.921, "end": 26.311}]}, {"start": 26.311, "end": 29.764, "keyword_index": 2, "words": [{"text": "who", "start": 26.311, "end": 26.505}, {"text": "keeps", "start": 26.505, "end": 26.83}, {"text": "forty", "start": 26.83, "end": 27.155}, {"text": "tabs", "start": 27.155, "end": 27.414}, {"text": "open.", "start": 27.414, "end": 27.674}]}];
+    const TOTAL_DURATION = 29.764;
+
+    function easeOutBack(x) {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return x <= 0 ? 0 : x >= 1 ? 1 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); }
+
+    // --- THREE.JS STUDIO STAGE ---
+    const canvas = document.getElementById('threeCanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(1080, 920, false);
+    renderer.setPixelRatio(1);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1080 / 920, 0.1, 100);
+    camera.position.set(0, 2.35, 7.6);
+    camera.lookAt(0, 0.25, 0);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.1);
+    keyLight.position.set(-4, 7, 5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.35);
+    rimLight.position.set(5, 3, -4);
+    scene.add(rimLight);
+    const goldLight = new THREE.PointLight(0xe9b23a, 1.4, 15);
+    goldLight.position.set(0, 3.5, 3);
+    scene.add(goldLight);
+
+    // 1) LAPTOP + RAM METER GROUP (Scenes 0-1)
+    const laptopGroup = new THREE.Group();
+    const metalDark = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.28 });
+    const metalBody = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.22 });
+    const lapBase = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 2.15), metalBody);
+    laptopGroup.add(lapBase);
+    const kbInset = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.03, 1.25), metalDark);
+    kbInset.position.set(0, 0.08, -0.15);
+    laptopGroup.add(kbInset);
+
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 640; screenCanvas.height = 400;
+    const sctx = screenCanvas.getContext('2d');
+    const screenTex = new THREE.CanvasTexture(screenCanvas);
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0, 0.07, -1.04);
+    lidPivot.rotation.x = -0.24;
+    const lidShell = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.05, 0.1), metalBody);
+    lidShell.position.set(0, 1.02, 0);
+    lidPivot.add(lidShell);
+    const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.96, 1.82), new THREE.MeshBasicMaterial({ map: screenTex }));
+    screenPlane.position.set(0, 1.02, 0.06);
+    lidPivot.add(screenPlane);
+    laptopGroup.add(lidPivot);
+
+    // Live vertical RAM meter next to laptop
+    const meterBg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.15, 0.22), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+    meterBg.position.set(2.25, 1.08, 0.1);
+    laptopGroup.add(meterBg);
+    const meterMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x166534, emissiveIntensity: 0.55, roughness: 0.2 });
+    const meterFill = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.0, 0.26), meterMat);
+    meterFill.position.set(2.25, 0.12, 0.1);
+    laptopGroup.add(meterFill);
+    scene.add(laptopGroup);
+
+    // 2) ANALOGY GROUP: WHITE LACQUERED DESK + SLIDING DRAWER (Scenes 2-3)
+    const deskGroup = new THREE.Group();
+    const deskTopMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.22, metalness: 0.05 });
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.28, 2.5), deskTopMat);
+    deskTop.position.set(0, 0.55, 0);
+    deskGroup.add(deskTop);
+    // 4x4 grid lines on desk top
+    const gridMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
+    for (let g = -1.4; g <= 1.45; g += 0.7) {
+      const lx = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.01, 2.3), gridMat);
+      lx.position.set(g, 0.70, 0); deskGroup.add(lx);
+    }
+    for (let g = -0.9; g <= 0.95; g += 0.6) {
+      const lz = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.01, 0.02), gridMat);
+      lz.position.set(0, 0.70, g); deskGroup.add(lz);
+    }
+    // Desk pedestal + legs
+    const legMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35 });
+    [[-1.65, -0.95], [1.65, -0.95], [-1.65, 0.95], [1.65, 0.95]].forEach(([x, z]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.35, 0.16), legMat);
+      leg.position.set(x, -0.15, z); deskGroup.add(leg);
+    });
+    // App tiles that pop onto desk
+    const appColors = [0x3b82f6, 0xeab308, 0xec4899, 0x22c55e, 0xa855f7, 0xef4444];
+    const appTiles = appColors.map((col, idx) => {
+      const tile = new THREE.Mesh(
+        new THREE.BoxGeometry(0.74, 0.16, 0.62),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.25, metalness: 0.1 })
+      );
+      const colIdx = idx % 3, rowIdx = Math.floor(idx / 3);
+      tile.position.set(-0.95 + colIdx * 0.95, 0.78, -0.42 + rowIdx * 0.84);
+      deskGroup.add(tile);
+      return tile;
+    });
+    // Sliding Drawer underneath (Disk = Drawer)
+    const drawerGroup = new THREE.Group();
+    const drawerBox = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.48, 1.9), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.55, roughness: 0.35 }));
+    drawerGroup.add(drawerBox);
+    const drawerHandle = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.14), new THREE.MeshStandardMaterial({ color: 0xe9b23a, metalness: 0.85, roughness: 0.2 }));
+    drawerHandle.position.set(0, 0, 1.02);
+    drawerGroup.add(drawerHandle);
+    drawerGroup.position.set(0, 0.05, 0.15);
+    deskGroup.add(drawerGroup);
+    scene.add(deskGroup);
+
+    // 3) SPEED RATIO GROUP (Scene 4: RAM gold bar vs Disk tiny bar)
+    const ratioGroup = new THREE.Group();
+    const ramPillar = new THREE.Mesh(
+      new THREE.BoxGeometry(1.15, 2.05, 0.95),
+      new THREE.MeshStandardMaterial({ color: 0xe9b23a, emissive: 0x854d0e, emissiveIntensity: 0.45, metalness: 0.7, roughness: 0.2 })
+    );
+    ramPillar.position.set(-1.15, -0.25, 0);
+    ratioGroup.add(ramPillar);
+    const diskPillar = new THREE.Mesh(
+      new THREE.BoxGeometry(1.15, 0.22, 0.95),
+      new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 })
+    );
+    diskPillar.position.set(1.15, -1.16, 0);
+    ratioGroup.add(diskPillar);
+    scene.add(ratioGroup);
+
+    // 4) STARTUP FIX / CTA UI GROUP (Scenes 5-6: clean 3D cards)
+    const fixGroup = new THREE.Group();
+    const greenChip = new THREE.Mesh(
+      new THREE.BoxGeometry(2.8, 0.35, 0.95),
+      new THREE.MeshStandardMaterial({ color: 0x16a34a, emissive: 0x14532d, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.25 })
+    );
+    for (let p = 0; p < 8; p++) {
+      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.12), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.9, roughness: 0.15 }));
+      pin.position.set(-1.05 + p * 0.30, -0.25, 0.32);
+      greenChip.add(pin);
+    }
+    greenChip.position.set(0, -1.05, 0.4);
+    fixGroup.add(greenChip);
+    scene.add(fixGroup);
+
+    function drawLaptopScreen(tabs, frozen) {
+      sctx.fillStyle = frozen ? '#2b0b0e' : '#0f172a';
+      sctx.fillRect(0, 0, 640, 400);
+      sctx.fillStyle = '#1e293b';
+      sctx.fillRect(0, 0, 640, 46);
+      for (let i = 0; i < tabs; i++) {
+        sctx.fillStyle = i === tabs - 1 ? '#3d77d1' : '#334155';
+        sctx.fillRect(14 + i * 98, 10, 90, 28);
+        sctx.fillStyle = '#fff';
+        sctx.font = 'bold 14px sans-serif';
+        sctx.fillText('Tab ' + (i + 1), 28 + i * 98, 29);
+      }
+      for (let r = 0; r < 3; r++) {
+        sctx.fillStyle = frozen ? 'rgba(239,68,68,0.28)' : 'rgba(56,189,248,0.16)';
+        sctx.fillRect(36, 76 + r * 86, 568, 62);
+      }
+      if (frozen) {
+        sctx.fillStyle = '#ef4444';
+        sctx.font = 'bold 34px sans-serif';
+        sctx.fillText('SYSTEM MEMORY FULL', 135, 225);
+      }
+      screenTex.needsUpdate = true;
+    }
+
+    function updateCaptions(t) {
+      let pg = null;
+      for (const p of PAGES) {
+        if (t >= p.start && t < p.end) { pg = p; break; }
+      }
+      if (!pg) { document.getElementById('captionInner').innerHTML = ''; return; }
+      const html = pg.words.map((w, idx) => {
+        if (t < w.start) return '';
+        const isCurr = (t >= w.start && t <= w.end);
+        const isBox = idx === pg.keyword_index;
+        const cls = ['cap-word', isCurr ? 'is-current' : '', isBox ? 'is-boxed' : ''].filter(Boolean).join(' ');
+        const handles = isBox ? '<span class="sel-handle sel-tl"></span><span class="sel-handle sel-br"></span>' : '';
+        return `<span class="${cls}">${w.text}${handles}</span>`;
+      }).join('');
+      document.getElementById('captionInner').innerHTML = html;
+    }
+
+    function updateMascot(t, beat, tRel) {
+      const activeWord = (beat.words || []).find(w => t >= w.start && t <= w.end);
+      const vIdx = activeWord ? (Math.floor(t * 14) % 4) : 0;
+      const mouths = ['mouthRest', 'mouthOpen', 'mouthWide', 'mouthO'];
+      mouths.forEach((id, i) => {
+        document.getElementById(id).style.display = (i === vIdx) ? 'block' : 'none';
+      });
+      const blinkCycle = t % 3.1;
+      const blinking = blinkCycle > 2.94;
+      document.getElementById('eyesOpen').style.display = blinking ? 'none' : 'block';
+      document.getElementById('eyesClosed').style.display = blinking ? 'block' : 'none';
+
+      const pose = beat.pose || 'point_up';
+      document.querySelectorAll('.pose-group').forEach(el => {
+        el.style.display = (el.id === 'pose_' + pose) ? 'block' : 'none';
+      });
+      const driftX = beat.mascot_x || 0;
+      const bob = Math.sin(t * 5.5) * 4;
+      const pop = easeOutCubic(Math.min(1, tRel / 0.14));
+      document.getElementById('mascotWrap').style.transform = `translateX(calc(-50% + ${driftX * pop}px)) translateY(${bob}px)`;
+      document.getElementById('headGroup').setAttribute('transform', `translate(0, ${activeWord ? Math.sin(t * 16) * 2.2 : 0})`);
+    }
+
+    window.renderAt = function(t) {
+      let beat = BEATS[0];
+      for (const b of BEATS) {
+        if (t >= b.start && t < b.end) { beat = b; break; }
+      }
+      if (t >= TOTAL_DURATION) beat = BEATS[BEATS.length - 1];
+      const tRel = Math.max(0, t - beat.start);
+      const sceneType = beat.visual;
+
+      updateCaptions(t);
+      updateMascot(t, beat, tRel);
+
+      laptopGroup.visible = false;
+      deskGroup.visible = false;
+      ratioGroup.visible = false;
+      fixGroup.visible = false;
+      document.getElementById('failTint').style.opacity = '0';
+      let hudHtml = '';
+
+      if (sceneType === 'LAPTOP_OVERLOAD') {
+        laptopGroup.visible = true;
+        const p = Math.min(1, tRel / 3.4);
+        const tabs = 1 + Math.min(5, Math.floor(p * 6));
+        const frozen = p > 0.72;
+        drawLaptopScreen(tabs, frozen);
+        const level = Math.min(1.0, 0.22 + 0.78 * p);
+        meterFill.scale.y = Math.max(0.15, level * 1.95);
+        meterFill.position.y = 0.08 + meterFill.scale.y * 0.5;
+        if (level < 0.55) { meterMat.color.setHex(0x22c55e); meterMat.emissive.setHex(0x166534); }
+        else if (level < 0.8) { meterMat.color.setHex(0xeab308); meterMat.emissive.setHex(0x854d0e); }
+        else { meterMat.color.setHex(0xef4444); meterMat.emissive.setHex(0x991b1b); }
+        laptopGroup.rotation.y = -0.25 + Math.sin(t * 0.7) * 0.14;
+        if (frozen) document.getElementById('failTint').style.opacity = '0.85';
+        hudHtml = `
+          <svg class="leader-svg"><line x1="780" y1="295" x2="845" y2="225" stroke="#9CA3AF" stroke-width="2"/><circle cx="780" cy="295" r="5" fill="#fff"/></svg>
+          <div class="hud-label ${frozen ? 'red' : 'gold'}" style="left:750px;top:170px;">RAM ${Math.round(level * 100)}%${frozen ? ' · FULL' : ''}</div>
+          <div class="hud-label" style="left:120px;top:210px;">${tabs} CHROME TABS</div>
+          <div class="hud-source">Simulated 16 GB Windows 11 memory pressure</div>`;
+      } else if (sceneType === 'DESK_ANALOGY' || sceneType === 'DRAWER_SPILL') {
+        deskGroup.visible = true;
+        const pop = easeOutBack(Math.min(1, tRel / 0.35));
+        deskGroup.scale.setScalar(0.6 + 0.4 * pop);
+        deskGroup.rotation.y = -0.32 + Math.sin(t * 0.55) * 0.12;
+        appTiles.forEach((tile, idx) => {
+          const ap = easeOutBack(Math.min(1, Math.max(0, (tRel - idx * 0.18) / 0.25)));
+          tile.scale.setScalar(Math.max(0.001, ap));
+        });
+        const drawerOpen = (sceneType === 'DRAWER_SPILL') ? easeOutCubic(Math.min(1, tRel / 0.55)) : 0;
+        drawerGroup.position.z = 0.15 + drawerOpen * 1.45;
+        hudHtml = `
+          <svg class="leader-svg">
+            <line x1="420" y1="325" x2="290" y2="175" stroke="#9CA3AF" stroke-width="2"/><circle cx="420" cy="325" r="5" fill="#fff"/>
+            ${drawerOpen > 0.2 ? '<line x1="590" y1="535" x2="720" y2="635" stroke="#E9B23A" stroke-width="2"/><circle cx="590" cy="535" r="5" fill="#E9B23A"/>' : ''}
+          </svg>
+          <div class="hud-label gold" style="left:165px;top:125px;">RAM = WORK DESK</div>
+          ${drawerOpen > 0.2 ? '<div class="hud-label red" style="left:660px;top:635px;">SSD / DISK = DRAWER</div>' : ''}
+          <div class="hud-source">1 grid tile = 256 MB active working memory</div>`;
+      } else if (sceneType === 'SPEED_RATIO') {
+        ratioGroup.visible = true;
+        const pop = easeOutBack(Math.min(1, tRel / 0.4));
+        ramPillar.scale.y = Math.max(0.05, pop);
+        ratioGroup.rotation.y = Math.sin(t * 0.8) * 0.18;
+        hudHtml = `
+          <div class="hero-ratio">×450</div>
+          <div class="ratio-sub">51,200 MB/s RAM  vs  110 MB/s PAGEFILE</div>
+          <div class="hud-label gold" style="left:285px;top:690px;">DDR5 RAM</div>
+          <div class="hud-label" style="left:650px;top:690px;">DISK DRAWER</div>
+          <div class="hud-source">Illustration: typical DDR5 dual-channel vs SATA random read</div>`;
+      } else if (sceneType === 'FIX_UI') {
+        fixGroup.visible = true;
+        fixGroup.rotation.y = Math.sin(t * 0.9) * 0.22;
+        const off1 = tRel >= 0.4, off2 = tRel >= 1.1;
+        hudHtml = `
+          <div class="cta-card">
+            <div style="font-size:24px;font-weight:800;color:#38BDF8;margin-bottom:20px;">⚡ STARTUP MEMORY HOGS</div>
+            <div class="cta-row"><span style="font-size:26px;font-weight:800;color:#fff;">Background Updaters</span><span style="padding:8px 18px;border-radius:10px;font-weight:800;font-size:20px;background:${off1 ? '#16A34A' : '#EF4444'};color:#fff;">${off1 ? 'OFF · SAVED 1.8 GB' : 'RUNNING'}</span></div>
+            <div class="cta-row"><span style="font-size:26px;font-weight:800;color:#fff;">Auto-Launch Chat Apps</span><span style="padding:8px 18px;border-radius:10px;font-weight:800;font-size:20px;background:${off2 ? '#16A34A' : '#EF4444'};color:#fff;">${off2 ? 'OFF · SAVED 1.4 GB' : 'RUNNING'}</span></div>
+          </div>
+          <div class="hud-source">Task Manager → Startup apps</div>`;
+      } else {
+        fixGroup.visible = true;
+        fixGroup.rotation.y = t * 0.35;
+        const tapped = tRel >= 0.9;
+        hudHtml = `
+          <div class="cta-card" style="text-align:center;">
+            <div style="font-size:32px;font-weight:900;color:#fff;margin-bottom:14px;">Know someone with 40 Chrome tabs?</div>
+            <div style="font-size:24px;color:#9CA3AF;margin-bottom:24px;">Send this before their laptop catches fire.</div>
+            <div class="cta-btn" style="transform:scale(${tapped ? 0.94 : 1});background:${tapped ? '#22C55E' : '#3D77D1'};">${tapped ? '✓ SENT TO FRIEND' : '➤ SHARE REEL'}</div>
+          </div>`;
+      }
+
+      document.getElementById('hudLayer').innerHTML = hudHtml;
+      renderer.render(scene, camera);
+    };
+  </script>
+</body>
+</html>

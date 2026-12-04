@@ -1,0 +1,801 @@
+{
+  "total_duration": 32.903,
+  "turn_ranges": [
+    {
+      "line_index": 0,
+      "scene_id": "hook_radar",
+      "speaker": "peter",
+      "start": 0.0,
+      "speech_end": 4.727,
+      "end": 4.847
+    },
+    {
+      "line_index": 1,
+      "scene_id": "stewie_threat",
+      "speaker": "stewie",
+      "start": 4.847,
+      "speech_end": 11.732,
+      "end": 11.852
+    },
+    {
+      "line_index": 2,
+      "scene_id": "peter_keycaps",
+      "speaker": "peter",
+      "start": 11.852,
+      "speech_end": 13.247,
+      "end": 13.367
+    },
+    {
+      "line_index": 3,
+      "scene_id": "stewie_run",
+      "speaker": "stewie",
+      "start": 13.367,
+      "speech_end": 17.708,
+      "end": 17.828
+    },
+    {
+      "line_index": 4,
+      "scene_id": "stewie_find",
+      "speaker": "stewie",
+      "start": 17.828,
+      "speech_end": 20.925,
+      "end": 21.045
+    },
+    {
+      "line_index": 5,
+      "scene_id": "stewie_stop",
+      "speaker": "stewie",
+      "start": 21.045,
+      "speech_end": 23.995,
+      "end": 24.115
+    },
+    {
+      "line_index": 6,
+      "scene_id": "stewie_disable",
+      "speaker": "stewie",
+      "start": 24.115,
+      "speech_end": 27.418,
+      "end": 27.538
+    },
+    {
+      "line_index": 7,
+      "scene_id": "outro_peter",
+      "speaker": "peter",
+      "start": 27.538,
+      "speech_end": 32.783,
+      "end": 32.903
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "turn_index": 0,
+      "speaker": "peter",
+      "start": 0.0,
+      "end": 1.699,
+      "display_end": 1.699,
+      "words": [
+        {
+          "text": "WAIT\u2014Windows",
+          "global_start": 0.0,
+          "global_end": 0.886
+        },
+        {
+          "text": "is",
+          "global_start": 0.886,
+          "global_end": 1.034
+        },
+        {
+          "text": "literally",
+          "global_start": 1.034,
+          "global_end": 1.699
+        }
+      ]
+    },
+    {
+      "chunk_index": 1,
+      "turn_index": 0,
+      "speaker": "peter",
+      "start": 1.699,
+      "end": 2.807,
+      "display_end": 2.807,
+      "words": [
+        {
+          "text": "tracking",
+          "global_start": 1.699,
+          "global_end": 2.29
+        },
+        {
+          "text": "your",
+          "global_start": 2.29,
+          "global_end": 2.585
+        },
+        {
+          "text": "GPS",
+          "global_start": 2.585,
+          "global_end": 2.807
+        }
+      ]
+    },
+    {
+      "chunk_index": 2,
+      "turn_index": 0,
+      "speaker": "peter",
+      "start": 2.807,
+      "end": 4.727,
+      "display_end": 4.847,
+      "words": [
+        {
+          "text": "location",
+          "global_start": 2.807,
+          "global_end": 3.398
+        },
+        {
+          "text": "twenty-four",
+          "global_start": 3.398,
+          "global_end": 4.21
+        },
+        {
+          "text": "seven?!",
+          "global_start": 4.21,
+          "global_end": 4.727
+        }
+      ]
+    },
+    {
+      "chunk_index": 3,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 4.847,
+      "end": 5.636,
+      "display_end": 5.636,
+      "words": [
+        {
+          "text": "Yes,",
+          "global_start": 4.847,
+          "global_end": 5.134
+        },
+        {
+          "text": "fat",
+          "global_start": 5.134,
+          "global_end": 5.349
+        },
+        {
+          "text": "man.",
+          "global_start": 5.349,
+          "global_end": 5.636
+        }
+      ]
+    },
+    {
+      "chunk_index": 4,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 5.636,
+      "end": 7.716,
+      "display_end": 7.716,
+      "words": [
+        {
+          "text": "Microsoft's",
+          "global_start": 5.636,
+          "global_end": 6.425
+        },
+        {
+          "text": "Geolocation",
+          "global_start": 6.425,
+          "global_end": 7.214
+        },
+        {
+          "text": "Service",
+          "global_start": 7.214,
+          "global_end": 7.716
+        }
+      ]
+    },
+    {
+      "chunk_index": 5,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 7.716,
+      "end": 8.72,
+      "display_end": 8.72,
+      "words": [
+        {
+          "text": "runs",
+          "global_start": 7.716,
+          "global_end": 8.003
+        },
+        {
+          "text": "silently",
+          "global_start": 8.003,
+          "global_end": 8.576
+        },
+        {
+          "text": "in",
+          "global_start": 8.576,
+          "global_end": 8.72
+        }
+      ]
+    },
+    {
+      "chunk_index": 6,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 8.72,
+      "end": 10.369,
+      "display_end": 10.369,
+      "words": [
+        {
+          "text": "the",
+          "global_start": 8.72,
+          "global_end": 8.935
+        },
+        {
+          "text": "background\u2014let's",
+          "global_start": 8.935,
+          "global_end": 10.082
+        },
+        {
+          "text": "shut",
+          "global_start": 10.082,
+          "global_end": 10.369
+        }
+      ]
+    },
+    {
+      "chunk_index": 7,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 10.369,
+      "end": 10.943,
+      "display_end": 10.943,
+      "words": [
+        {
+          "text": "it",
+          "global_start": 10.369,
+          "global_end": 10.513
+        },
+        {
+          "text": "down",
+          "global_start": 10.513,
+          "global_end": 10.8
+        },
+        {
+          "text": "in",
+          "global_start": 10.8,
+          "global_end": 10.943
+        }
+      ]
+    },
+    {
+      "chunk_index": 8,
+      "turn_index": 1,
+      "speaker": "stewie",
+      "start": 10.943,
+      "end": 11.732,
+      "display_end": 11.852,
+      "words": [
+        {
+          "text": "ten",
+          "global_start": 10.943,
+          "global_end": 11.158
+        },
+        {
+          "text": "seconds.",
+          "global_start": 11.158,
+          "global_end": 11.732
+        }
+      ]
+    },
+    {
+      "chunk_index": 9,
+      "turn_index": 2,
+      "speaker": "peter",
+      "start": 11.852,
+      "end": 12.433,
+      "display_end": 12.433,
+      "words": [
+        {
+          "text": "Wait,",
+          "global_start": 11.852,
+          "global_end": 12.143
+        },
+        {
+          "text": "how",
+          "global_start": 12.143,
+          "global_end": 12.317
+        },
+        {
+          "text": "do",
+          "global_start": 12.317,
+          "global_end": 12.433
+        }
+      ]
+    },
+    {
+      "chunk_index": 10,
+      "turn_index": 2,
+      "speaker": "peter",
+      "start": 12.433,
+      "end": 12.956,
+      "display_end": 12.956,
+      "words": [
+        {
+          "text": "I",
+          "global_start": 12.433,
+          "global_end": 12.491
+        },
+        {
+          "text": "even",
+          "global_start": 12.491,
+          "global_end": 12.724
+        },
+        {
+          "text": "open",
+          "global_start": 12.724,
+          "global_end": 12.956
+        }
+      ]
+    },
+    {
+      "chunk_index": 11,
+      "turn_index": 2,
+      "speaker": "peter",
+      "start": 12.956,
+      "end": 13.247,
+      "display_end": 13.367,
+      "words": [
+        {
+          "text": "that?",
+          "global_start": 12.956,
+          "global_end": 13.247
+        }
+      ]
+    },
+    {
+      "chunk_index": 12,
+      "turn_index": 3,
+      "speaker": "stewie",
+      "start": 13.367,
+      "end": 14.724,
+      "display_end": 14.724,
+      "words": [
+        {
+          "text": "Press",
+          "global_start": 13.367,
+          "global_end": 13.819
+        },
+        {
+          "text": "Windows",
+          "global_start": 13.819,
+          "global_end": 14.452
+        },
+        {
+          "text": "and",
+          "global_start": 14.452,
+          "global_end": 14.724
+        }
+      ]
+    },
+    {
+      "chunk_index": 13,
+      "turn_index": 3,
+      "speaker": "stewie",
+      "start": 14.724,
+      "end": 15.99,
+      "display_end": 15.99,
+      "words": [
+        {
+          "text": "R,",
+          "global_start": 14.724,
+          "global_end": 14.904
+        },
+        {
+          "text": "type",
+          "global_start": 14.904,
+          "global_end": 15.266
+        },
+        {
+          "text": "services",
+          "global_start": 15.266,
+          "global_end": 15.99
+        }
+      ]
+    },
+    {
+      "chunk_index": 14,
+      "turn_index": 3,
+      "speaker": "stewie",
+      "start": 15.99,
+      "end": 16.442,
+      "display_end": 16.442,
+      "words": [
+        {
+          "text": "dot",
+          "global_start": 15.99,
+          "global_end": 16.261
+        },
+        {
+          "text": "m",
+          "global_start": 16.261,
+          "global_end": 16.351
+        },
+        {
+          "text": "s",
+          "global_start": 16.351,
+          "global_end": 16.442
+        }
+      ]
+    },
+    {
+      "chunk_index": 15,
+      "turn_index": 3,
+      "speaker": "stewie",
+      "start": 16.442,
+      "end": 17.165,
+      "display_end": 17.165,
+      "words": [
+        {
+          "text": "c,",
+          "global_start": 16.442,
+          "global_end": 16.623
+        },
+        {
+          "text": "and",
+          "global_start": 16.623,
+          "global_end": 16.894
+        },
+        {
+          "text": "hit",
+          "global_start": 16.894,
+          "global_end": 17.165
+        }
+      ]
+    },
+    {
+      "chunk_index": 16,
+      "turn_index": 3,
+      "speaker": "stewie",
+      "start": 17.165,
+      "end": 17.708,
+      "display_end": 17.828,
+      "words": [
+        {
+          "text": "Enter.",
+          "global_start": 17.165,
+          "global_end": 17.708
+        }
+      ]
+    },
+    {
+      "chunk_index": 17,
+      "turn_index": 4,
+      "speaker": "stewie",
+      "start": 17.828,
+      "end": 18.602,
+      "display_end": 18.602,
+      "words": [
+        {
+          "text": "Scroll",
+          "global_start": 17.828,
+          "global_end": 18.215
+        },
+        {
+          "text": "down",
+          "global_start": 18.215,
+          "global_end": 18.473
+        },
+        {
+          "text": "to",
+          "global_start": 18.473,
+          "global_end": 18.602
+        }
+      ]
+    },
+    {
+      "chunk_index": 18,
+      "turn_index": 4,
+      "speaker": "stewie",
+      "start": 18.602,
+      "end": 19.957,
+      "display_end": 19.957,
+      "words": [
+        {
+          "text": "Geolocation",
+          "global_start": 18.602,
+          "global_end": 19.312
+        },
+        {
+          "text": "Service",
+          "global_start": 19.312,
+          "global_end": 19.764
+        },
+        {
+          "text": "and",
+          "global_start": 19.764,
+          "global_end": 19.957
+        }
+      ]
+    },
+    {
+      "chunk_index": 19,
+      "turn_index": 4,
+      "speaker": "stewie",
+      "start": 19.957,
+      "end": 20.925,
+      "display_end": 21.045,
+      "words": [
+        {
+          "text": "double-click",
+          "global_start": 19.957,
+          "global_end": 20.731
+        },
+        {
+          "text": "it.",
+          "global_start": 20.731,
+          "global_end": 20.925
+        }
+      ]
+    },
+    {
+      "chunk_index": 20,
+      "turn_index": 5,
+      "speaker": "stewie",
+      "start": 21.045,
+      "end": 21.967,
+      "display_end": 21.967,
+      "words": [
+        {
+          "text": "First,",
+          "global_start": 21.045,
+          "global_end": 21.414
+        },
+        {
+          "text": "click",
+          "global_start": 21.414,
+          "global_end": 21.721
+        },
+        {
+          "text": "Stop",
+          "global_start": 21.721,
+          "global_end": 21.967
+        }
+      ]
+    },
+    {
+      "chunk_index": 21,
+      "turn_index": 5,
+      "speaker": "stewie",
+      "start": 21.967,
+      "end": 22.704,
+      "display_end": 22.704,
+      "words": [
+        {
+          "text": "so",
+          "global_start": 21.967,
+          "global_end": 22.09
+        },
+        {
+          "text": "the",
+          "global_start": 22.09,
+          "global_end": 22.274
+        },
+        {
+          "text": "tracker",
+          "global_start": 22.274,
+          "global_end": 22.704
+        }
+      ]
+    },
+    {
+      "chunk_index": 22,
+      "turn_index": 5,
+      "speaker": "stewie",
+      "start": 22.704,
+      "end": 23.995,
+      "display_end": 24.115,
+      "words": [
+        {
+          "text": "shuts",
+          "global_start": 22.704,
+          "global_end": 23.012
+        },
+        {
+          "text": "down",
+          "global_start": 23.012,
+          "global_end": 23.258
+        },
+        {
+          "text": "immediately.",
+          "global_start": 23.258,
+          "global_end": 23.995
+        }
+      ]
+    },
+    {
+      "chunk_index": 23,
+      "turn_index": 6,
+      "speaker": "stewie",
+      "start": 24.115,
+      "end": 25.155,
+      "display_end": 25.155,
+      "words": [
+        {
+          "text": "Then",
+          "global_start": 24.115,
+          "global_end": 24.36
+        },
+        {
+          "text": "switch",
+          "global_start": 24.36,
+          "global_end": 24.727
+        },
+        {
+          "text": "Startup",
+          "global_start": 24.727,
+          "global_end": 25.155
+        }
+      ]
+    },
+    {
+      "chunk_index": 24,
+      "turn_index": 6,
+      "speaker": "stewie",
+      "start": 25.155,
+      "end": 26.011,
+      "display_end": 26.011,
+      "words": [
+        {
+          "text": "type",
+          "global_start": 25.155,
+          "global_end": 25.399
+        },
+        {
+          "text": "from",
+          "global_start": 25.399,
+          "global_end": 25.644
+        },
+        {
+          "text": "Manual",
+          "global_start": 25.644,
+          "global_end": 26.011
+        }
+      ]
+    },
+    {
+      "chunk_index": 25,
+      "turn_index": 6,
+      "speaker": "stewie",
+      "start": 26.011,
+      "end": 26.867,
+      "display_end": 26.867,
+      "words": [
+        {
+          "text": "to",
+          "global_start": 26.011,
+          "global_end": 26.134
+        },
+        {
+          "text": "Disabled,",
+          "global_start": 26.134,
+          "global_end": 26.684
+        },
+        {
+          "text": "and",
+          "global_start": 26.684,
+          "global_end": 26.867
+        }
+      ]
+    },
+    {
+      "chunk_index": 26,
+      "turn_index": 6,
+      "speaker": "stewie",
+      "start": 26.867,
+      "end": 27.418,
+      "display_end": 27.538,
+      "words": [
+        {
+          "text": "hit",
+          "global_start": 26.867,
+          "global_end": 27.051
+        },
+        {
+          "text": "Apply.",
+          "global_start": 27.051,
+          "global_end": 27.418
+        }
+      ]
+    },
+    {
+      "chunk_index": 27,
+      "turn_index": 7,
+      "speaker": "peter",
+      "start": 27.538,
+      "end": 29.516,
+      "display_end": 29.516,
+      "words": [
+        {
+          "text": "Boom\u2014location",
+          "global_start": 27.538,
+          "global_end": 28.656
+        },
+        {
+          "text": "tracking",
+          "global_start": 28.656,
+          "global_end": 29.344
+        },
+        {
+          "text": "is",
+          "global_start": 29.344,
+          "global_end": 29.516
+        }
+      ]
+    },
+    {
+      "chunk_index": 28,
+      "turn_index": 7,
+      "speaker": "peter",
+      "start": 29.516,
+      "end": 30.719,
+      "display_end": 30.719,
+      "words": [
+        {
+          "text": "dead!",
+          "global_start": 29.516,
+          "global_end": 29.946
+        },
+        {
+          "text": "Follow",
+          "global_start": 29.946,
+          "global_end": 30.461
+        },
+        {
+          "text": "for",
+          "global_start": 30.461,
+          "global_end": 30.719
+        }
+      ]
+    },
+    {
+      "chunk_index": 29,
+      "turn_index": 7,
+      "speaker": "peter",
+      "start": 30.719,
+      "end": 32.267,
+      "display_end": 32.267,
+      "words": [
+        {
+          "text": "more",
+          "global_start": 30.719,
+          "global_end": 31.063
+        },
+        {
+          "text": "Windows",
+          "global_start": 31.063,
+          "global_end": 31.665
+        },
+        {
+          "text": "privacy",
+          "global_start": 31.665,
+          "global_end": 32.267
+        }
+      ]
+    },
+    {
+      "chunk_index": 30,
+      "turn_index": 7,
+      "speaker": "peter",
+      "start": 32.267,
+      "end": 32.783,
+      "display_end": 32.903,
+      "words": [
+        {
+          "text": "hacks.",
+          "global_start": 32.267,
+          "global_end": 32.783
+        }
+      ]
+    }
+  ]
+}

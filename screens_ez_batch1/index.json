@@ -1,0 +1,1144 @@
+{
+  "screens": [
+    {
+      "filename": "vid1__cmd-admin.png",
+      "source_video": "vid1_dism",
+      "source_timestamp": 7.0,
+      "width": 492,
+      "height": 416,
+      "detected_path": "Start > Command Prompt > Run as admin",
+      "status": "DIRTY",
+      "notes": "Creator red highlight box around Run as administrator -> Use MOCK",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 26,
+          "w": 81,
+          "h": 14,
+          "text": "Best match",
+          "x": 75
+        },
+        {
+          "y": 75,
+          "w": 153,
+          "h": 19,
+          "text": "Command Prompt",
+          "x": 129
+        },
+        {
+          "y": 76,
+          "w": 38,
+          "h": 31,
+          "text": "a",
+          "x": 74
+        },
+        {
+          "y": 102,
+          "w": 90,
+          "h": 17,
+          "text": "Desktop app",
+          "x": 130
+        },
+        {
+          "y": 133,
+          "w": 171,
+          "h": 15,
+          "text": "Run as administrator",
+          "x": 253
+        },
+        {
+          "y": 173,
+          "w": 185,
+          "h": 15,
+          "text": "Run as a different user",
+          "x": 253
+        },
+        {
+          "y": 213,
+          "w": 147,
+          "h": 19,
+          "text": "Open file location",
+          "x": 252
+        },
+        {
+          "y": 253,
+          "w": 138,
+          "h": 19,
+          "text": "Unpin from Start",
+          "x": 253
+        },
+        {
+          "y": 294,
+          "w": 159,
+          "h": 18,
+          "text": "Unpin from taskbar",
+          "x": 253
+        }
+      ]
+    },
+    {
+      "filename": "vid1__dism-terminal.png",
+      "source_video": "vid1_dism",
+      "source_timestamp": 10.0,
+      "width": 492,
+      "height": 416,
+      "detected_path": "CMD > DISM /RestoreHealth",
+      "status": "DIRTY",
+      "notes": "Creator red boxes & caption overlap -> Use Terminal Typing MOCK",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 18,
+          "w": 140,
+          "h": 11,
+          "text": "/ Online 'Cleanup - Image /",
+          "x": 110
+        },
+        {
+          "y": 42,
+          "w": 232,
+          "h": 10,
+          "text": "tent Image Servicing and management tool",
+          "x": 0
+        },
+        {
+          "y": 77,
+          "w": 139,
+          "h": 9,
+          "text": "lersion: le.e.1g\u00f844.1526",
+          "x": 0
+        },
+        {
+          "y": 124,
+          "w": 81,
+          "h": 10,
+          "text": "Store (\"inSxS)",
+          "x": 21
+        },
+        {
+          "y": 148,
+          "w": 310,
+          "h": 10,
+          "text": "; Explorer Reported Size of Cc.onent Store : 7 6B",
+          "x": 0
+        },
+        {
+          "y": 171,
+          "w": 194,
+          "h": 11,
+          "text": "Size of Cc\u2014onent Store : 6.96 GB",
+          "x": 3
+        },
+        {
+          "y": 195,
+          "w": 82,
+          "h": 8,
+          "text": "\"indows S. 39",
+          "x": 56
+        },
+        {
+          "y": 207,
+          "w": 215,
+          "h": 10,
+          "text": ":kups and Disabled Features : 1.57 GB",
+          "x": 0
+        },
+        {
+          "y": 219,
+          "w": 116,
+          "h": 10,
+          "text": "and Tenporary Data :",
+          "x": 21
+        },
+        {
+          "y": 219,
+          "w": 40,
+          "h": 10,
+          "text": "e bytes",
+          "x": 151
+        },
+        {
+          "y": 242,
+          "w": 156,
+          "h": 10,
+          "text": ": Last cleanup : 2e22-a3-as",
+          "x": 0
+        },
+        {
+          "y": 266,
+          "w": 159,
+          "h": 10,
+          "text": "of Reclaiaable Packages : e",
+          "x": 3
+        },
+        {
+          "y": 278,
+          "w": 177,
+          "h": 10,
+          "text": "Store Cleanup Recom\u2022ended : No",
+          "x": 21
+        },
+        {
+          "y": 301,
+          "w": 74,
+          "h": 11,
+          "text": "Successfully.",
+          "x": 104
+        },
+        {
+          "y": 359,
+          "w": 393,
+          "h": 28,
+          "text": "DISM /Online /Cleanup-Image",
+          "x": 38
+        },
+        {
+          "y": 390,
+          "w": 199,
+          "h": 25,
+          "text": "/RestoreHealth",
+          "x": 133
+        }
+      ]
+    },
+    {
+      "filename": "vid2__taskmgr-cpu100.png",
+      "source_video": "vid2_cpu",
+      "source_timestamp": 3.0,
+      "width": 648,
+      "height": 402,
+      "detected_path": "Task Manager > Performance > CPU 100%",
+      "status": "CLEAN",
+      "notes": "Clean Task Manager CPU 100% graph",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 120,
+          "w": 21,
+          "h": 10,
+          "text": "Disk",
+          "x": 118
+        },
+        {
+          "y": 170,
+          "w": 30,
+          "h": 10,
+          "text": "Disk t",
+          "x": 116
+        },
+        {
+          "y": 219,
+          "w": 31,
+          "h": 10,
+          "text": "Disk 2",
+          "x": 115
+        },
+        {
+          "y": 268,
+          "w": 48,
+          "h": 12,
+          "text": "Disk 3 (Fj",
+          "x": 114
+        },
+        {
+          "y": 39,
+          "w": 37,
+          "h": 16,
+          "text": "CPU",
+          "x": 228
+        },
+        {
+          "y": 231,
+          "w": 34,
+          "h": 12,
+          "text": "100%",
+          "x": 226
+        },
+        {
+          "y": 267,
+          "w": 22,
+          "h": 12,
+          "text": "190",
+          "x": 225
+        },
+        {
+          "y": 48,
+          "w": 178,
+          "h": 15,
+          "text": "Intel(R) Core(TM) i9\u2022109\u00d8K CPU @",
+          "x": 355
+        },
+        {
+          "y": 232,
+          "w": 56,
+          "h": 12,
+          "text": "4.77 GHz",
+          "x": 277
+        },
+        {
+          "y": 268,
+          "w": 83,
+          "h": 14,
+          "text": "2456 84178",
+          "x": 275
+        }
+      ]
+    },
+    {
+      "filename": "vid2__msconfig-general.png",
+      "source_video": "vid2_cpu",
+      "source_timestamp": 11.5,
+      "width": 648,
+      "height": 402,
+      "detected_path": "System Configuration > General > Selective startup",
+      "status": "CLEAN",
+      "notes": "Clean msconfig General tab",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 19,
+          "w": 138,
+          "h": 15,
+          "text": "System Configuration",
+          "x": 31
+        },
+        {
+          "y": 57,
+          "w": 171,
+          "h": 13,
+          "text": "General Boot Services",
+          "x": 10
+        },
+        {
+          "y": 95,
+          "w": 102,
+          "h": 14,
+          "text": "Startup selection",
+          "x": 28
+        },
+        {
+          "y": 120,
+          "w": 118,
+          "h": 18,
+          "text": "C) Normal Startup",
+          "x": 32
+        },
+        {
+          "y": 59,
+          "w": 43,
+          "h": 13,
+          "text": "Startup",
+          "x": 198
+        },
+        {
+          "y": 59,
+          "w": 32,
+          "h": 11,
+          "text": "Tools",
+          "x": 258
+        },
+        {
+          "y": 144,
+          "w": 213,
+          "h": 11,
+          "text": "Load all device drivers and services",
+          "x": 56
+        },
+        {
+          "y": 171,
+          "w": 127,
+          "h": 17,
+          "text": "O Selective startup",
+          "x": 32
+        },
+        {
+          "y": 203,
+          "w": 128,
+          "h": 14,
+          "text": "Load System services",
+          "x": 97
+        },
+        {
+          "y": 229,
+          "w": 115,
+          "h": 13,
+          "text": "Load startup items",
+          "x": 97
+        },
+        {
+          "y": 255,
+          "w": 184,
+          "h": 14,
+          "text": "Use original boot configuration",
+          "x": 97
+        },
+        {
+          "y": 285,
+          "w": 124,
+          "h": 17,
+          "text": "C) Network startup",
+          "x": 32
+        },
+        {
+          "y": 310,
+          "w": 362,
+          "h": 14,
+          "text": "Load all device drivers and services, and Start up the network",
+          "x": 61
+        },
+        {
+          "y": 376,
+          "w": 18,
+          "h": 11,
+          "text": "0K",
+          "x": 300
+        },
+        {
+          "y": 376,
+          "w": 40,
+          "h": 11,
+          "text": "Cancel",
+          "x": 386
+        },
+        {
+          "y": 376,
+          "w": 36,
+          "h": 14,
+          "text": "Apply",
+          "x": 488
+        },
+        {
+          "y": 19,
+          "w": 13,
+          "h": 12,
+          "text": "x",
+          "x": 629
+        },
+        {
+          "y": 376,
+          "w": 27,
+          "h": 14,
+          "text": "Help",
+          "x": 591
+        }
+      ]
+    },
+    {
+      "filename": "vid2__msconfig-services.png",
+      "source_video": "vid2_cpu",
+      "source_timestamp": 16.0,
+      "width": 648,
+      "height": 402,
+      "detected_path": "System Configuration > Services > Hide Microsoft",
+      "status": "CLEAN",
+      "notes": "Clean msconfig Services tab",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 9,
+          "w": 133,
+          "h": 14,
+          "text": "System Configuration",
+          "x": 20
+        },
+        {
+          "y": 46,
+          "w": 222,
+          "h": 16,
+          "text": "General Boot Services Startup",
+          "x": 2
+        },
+        {
+          "y": 106,
+          "w": 126,
+          "h": 13,
+          "text": "AllJoyn Router Service",
+          "x": 34
+        },
+        {
+          "y": 126,
+          "w": 192,
+          "h": 12,
+          "text": "Application Layer Gateway Service",
+          "x": 35
+        },
+        {
+          "y": 145,
+          "w": 111,
+          "h": 12,
+          "text": "Application Identity",
+          "x": 34
+        },
+        {
+          "y": 164,
+          "w": 81,
+          "h": 12,
+          "text": "App Readiness",
+          "x": 34
+        },
+        {
+          "y": 182,
+          "w": 206,
+          "h": 13,
+          "text": "Appx Deployrnent Service (AppXSVC)",
+          "x": 34
+        },
+        {
+          "y": 202,
+          "w": 178,
+          "h": 13,
+          "text": "AssignedAccessManager Service",
+          "x": 35
+        },
+        {
+          "y": 221,
+          "w": 179,
+          "h": 13,
+          "text": "Windows Audio Endpoint Builder",
+          "x": 35
+        },
+        {
+          "y": 240,
+          "w": 85,
+          "h": 10,
+          "text": "Windows Audio",
+          "x": 35
+        },
+        {
+          "y": 259,
+          "w": 71,
+          "h": 11,
+          "text": "cellular Time",
+          "x": 35
+        },
+        {
+          "y": 278,
+          "w": 153,
+          "h": 13,
+          "text": "ActiveX Installer (AxlnstSV)",
+          "x": 34
+        },
+        {
+          "y": 48,
+          "w": 30,
+          "h": 11,
+          "text": "Tools",
+          "x": 241
+        },
+        {
+          "y": 84,
+          "w": 73,
+          "h": 11,
+          "text": "Manufacturer",
+          "x": 253
+        },
+        {
+          "y": 106,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 125,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 144,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 164,
+          "w": 118,
+          "h": 12,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 182,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 202,
+          "w": 118,
+          "h": 12,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 221,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corp\u2022ration",
+          "x": 254
+        },
+        {
+          "y": 240,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Coqx\u00bbration",
+          "x": 254
+        },
+        {
+          "y": 259,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 278,
+          "w": 118,
+          "h": 13,
+          "text": "Microsoft Corporation",
+          "x": 254
+        },
+        {
+          "y": 308,
+          "w": 293,
+          "h": 13,
+          "text": "Note that sorne secure Microsoft services may not be",
+          "x": 6
+        },
+        {
+          "y": 335,
+          "w": 142,
+          "h": 11,
+          "text": "Hide all Microsoft services",
+          "x": 26
+        },
+        {
+          "y": 84,
+          "w": 26,
+          "h": 11,
+          "text": "Date",
+          "x": 501
+        },
+        {
+          "y": 164,
+          "w": 45,
+          "h": 13,
+          "text": "Running",
+          "x": 425
+        },
+        {
+          "y": 183,
+          "w": 45,
+          "h": 12,
+          "text": "Running",
+          "x": 425
+        },
+        {
+          "y": 221,
+          "w": 45,
+          "h": 13,
+          "text": "Running",
+          "x": 425
+        },
+        {
+          "y": 240,
+          "w": 45,
+          "h": 13,
+          "text": "Running",
+          "x": 425
+        },
+        {
+          "y": 312,
+          "w": 52,
+          "h": 11,
+          "text": "Enable all",
+          "x": 460
+        },
+        {
+          "y": 376,
+          "w": 31,
+          "h": 12,
+          "text": "Apply",
+          "x": 494
+        },
+        {
+          "y": 375,
+          "w": 25,
+          "h": 13,
+          "text": "Hup",
+          "x": 598
+        }
+      ]
+    },
+    {
+      "filename": "vid2__devmgr-hpet.png",
+      "source_video": "vid2_cpu",
+      "source_timestamp": 44.5,
+      "width": 648,
+      "height": 402,
+      "detected_path": "Device Manager > System devices > HPET > Disable",
+      "status": "CLEAN",
+      "notes": "Clean Device Manager HPET Disable menu",
+      "pii_warnings": [
+        "PC name 'DESKTOP-7Q4F8PL' visible"
+      ],
+      "ui_elements": [
+        {
+          "y": 17,
+          "w": 140,
+          "h": 11,
+          "text": "File Action Help",
+          "x": 8
+        },
+        {
+          "y": 63,
+          "w": 89,
+          "h": 9,
+          "text": "DESKTOP.7Q48PL",
+          "x": 40
+        },
+        {
+          "y": 78,
+          "w": 57,
+          "h": 11,
+          "text": "and outputs",
+          "x": 121
+        },
+        {
+          "y": 109,
+          "w": 28,
+          "h": 8,
+          "text": "drives",
+          "x": 81
+        },
+        {
+          "y": 123,
+          "w": 76,
+          "h": 12,
+          "text": "Display adapters",
+          "x": 59
+        },
+        {
+          "y": 167,
+          "w": 119,
+          "h": 10,
+          "text": "IDE ATA'ATAPI controllers",
+          "x": 59
+        },
+        {
+          "y": 182,
+          "w": 48,
+          "h": 12,
+          "text": "Keyboards",
+          "x": 59
+        },
+        {
+          "y": 197,
+          "w": 151,
+          "h": 9,
+          "text": "Mice and Other devices",
+          "x": 59
+        },
+        {
+          "y": 212,
+          "w": 42,
+          "h": 8,
+          "text": "Mon itors",
+          "x": 59
+        },
+        {
+          "y": 226,
+          "w": 83,
+          "h": 12,
+          "text": "Network adapters",
+          "x": 59
+        },
+        {
+          "y": 241,
+          "w": 55,
+          "h": 11,
+          "text": "System devi",
+          "x": 59
+        },
+        {
+          "y": 255,
+          "w": 87,
+          "h": 9,
+          "text": "ACP' Feature",
+          "x": 78
+        },
+        {
+          "y": 270,
+          "w": 38,
+          "h": 8,
+          "text": "Acm Lid",
+          "x": 78
+        },
+        {
+          "y": 284,
+          "w": 87,
+          "h": 9,
+          "text": "ACP' Power Button",
+          "x": 78
+        },
+        {
+          "y": 314,
+          "w": 89,
+          "h": 9,
+          "text": "Acm zone",
+          "x": 78
+        },
+        {
+          "y": 329,
+          "w": 70,
+          "h": 11,
+          "text": "Conynsite Bus",
+          "x": 78
+        },
+        {
+          "y": 343,
+          "w": 152,
+          "h": 12,
+          "text": "High Ckfinition Audio Controller",
+          "x": 78
+        },
+        {
+          "y": 360,
+          "w": 96,
+          "h": 12,
+          "text": "High Event",
+          "x": 78
+        },
+        {
+          "y": 377,
+          "w": 165,
+          "h": 11,
+          "text": "Intel(RJ Engine Interu",
+          "x": 78
+        },
+        {
+          "y": 307,
+          "w": 32,
+          "h": 10,
+          "text": "Update",
+          "x": 272
+        },
+        {
+          "y": 343,
+          "w": 28,
+          "h": 8,
+          "text": "deuce",
+          "x": 314
+        },
+        {
+          "y": 367,
+          "w": 81,
+          "h": 9,
+          "text": "Scan hardware",
+          "x": 272
+        }
+      ]
+    },
+    {
+      "filename": "vid3__mouse-keys.png",
+      "source_video": "vid3_keyboard",
+      "source_timestamp": 5.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Settings > Accessibility > Mouse keys",
+      "status": "CLEAN",
+      "notes": "Clean Mouse keys toggle screen",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 72,
+          "w": 206,
+          "h": 22,
+          "text": "Accessibility Mouse",
+          "x": 48
+        },
+        {
+          "y": 130,
+          "w": 16,
+          "h": 10,
+          "text": "Off",
+          "x": 558
+        },
+        {
+          "y": 229,
+          "w": 16,
+          "h": 16,
+          "text": "a",
+          "x": 64
+        },
+        {
+          "y": 124,
+          "w": 59,
+          "h": 12,
+          "text": "Mouse keys",
+          "x": 93
+        },
+        {
+          "y": 139,
+          "w": 237,
+          "h": 10,
+          "text": "Use your numeric keypad to your mouse pointer",
+          "x": 92
+        },
+        {
+          "y": 182,
+          "w": 219,
+          "h": 12,
+          "text": "Only use mouse keys when Num Lock is on",
+          "x": 92
+        },
+        {
+          "y": 233,
+          "w": 92,
+          "h": 12,
+          "text": "Mouse keys speed",
+          "x": 93
+        },
+        {
+          "y": 284,
+          "w": 95,
+          "h": 12,
+          "text": "e keys acceleration",
+          "x": 121
+        }
+      ]
+    },
+    {
+      "filename": "vid3__shift-f10-menu.png",
+      "source_video": "vid3_keyboard",
+      "source_timestamp": 11.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Desktop > Shift + F10 Context Menu",
+      "status": "CLEAN",
+      "notes": "Clean Desktop context menu",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 142,
+          "w": 38,
+          "h": 12,
+          "text": "Sort by",
+          "x": 337
+        },
+        {
+          "y": 170,
+          "w": 39,
+          "h": 10,
+          "text": "Refresh",
+          "x": 337
+        },
+        {
+          "y": 208,
+          "w": 24,
+          "h": 10,
+          "text": "New",
+          "x": 337
+        },
+        {
+          "y": 246,
+          "w": 83,
+          "h": 12,
+          "text": "Display settings",
+          "x": 337
+        },
+        {
+          "y": 275,
+          "w": 59,
+          "h": 9,
+          "text": "Personalize",
+          "x": 337
+        },
+        {
+          "y": 313,
+          "w": 104,
+          "h": 12,
+          "text": "Show more options",
+          "x": 337
+        }
+      ]
+    },
+    {
+      "filename": "vid3__win-a-quicksettings.png",
+      "source_video": "vid3_keyboard",
+      "source_timestamp": 17.0,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Quick Settings > Wi-Fi & Volume",
+      "status": "CLEAN",
+      "notes": "Clean Quick Settings flyout",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 138,
+          "w": 27,
+          "h": 10,
+          "text": "Wi-Fi",
+          "x": 332
+        },
+        {
+          "y": 138,
+          "w": 50,
+          "h": 10,
+          "text": "Bluetooth",
+          "x": 433
+        },
+        {
+          "y": 138,
+          "w": 77,
+          "h": 12,
+          "text": "Airplane mode",
+          "x": 531
+        },
+        {
+          "y": 374,
+          "w": 39,
+          "h": 8,
+          "text": "9:41 AM",
+          "x": 600
+        },
+        {
+          "y": 390,
+          "w": 56,
+          "h": 10,
+          "text": "10/22/2026",
+          "x": 584
+        }
+      ]
+    },
+    {
+      "filename": "vid3__win-x-shutdown.png",
+      "source_video": "vid3_keyboard",
+      "source_timestamp": 21.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Win + X > Shut down or sign out",
+      "status": "CLEAN",
+      "notes": "Clean Win+X power menu",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "y": 4,
+          "w": 92,
+          "h": 13,
+          "text": "Device Manager",
+          "x": 24
+        },
+        {
+          "y": 30,
+          "w": 122,
+          "h": 10,
+          "text": "Network Connections",
+          "x": 24
+        },
+        {
+          "y": 56,
+          "w": 103,
+          "h": 13,
+          "text": "Disk Management",
+          "x": 24
+        },
+        {
+          "y": 83,
+          "w": 137,
+          "h": 12,
+          "text": "Computer Management",
+          "x": 23
+        },
+        {
+          "y": 108,
+          "w": 47,
+          "h": 10,
+          "text": "Terminal",
+          "x": 23
+        },
+        {
+          "y": 134,
+          "w": 97,
+          "h": 12,
+          "text": "Terminal (Admin)",
+          "x": 23
+        },
+        {
+          "y": 169,
+          "w": 78,
+          "h": 13,
+          "text": "Task Manager",
+          "x": 23
+        },
+        {
+          "y": 195,
+          "w": 46,
+          "h": 13,
+          "text": "Settings",
+          "x": 23
+        },
+        {
+          "y": 220,
+          "w": 69,
+          "h": 13,
+          "text": "File Explorer",
+          "x": 24
+        },
+        {
+          "y": 246,
+          "w": 37,
+          "h": 10,
+          "text": "Search",
+          "x": 23
+        },
+        {
+          "y": 307,
+          "w": 127,
+          "h": 13,
+          "text": "Shut down or sign out",
+          "x": 23
+        },
+        {
+          "y": 333,
+          "w": 46,
+          "h": 13,
+          "text": "Desktop",
+          "x": 24
+        },
+        {
+          "y": 234,
+          "w": 48,
+          "h": 12,
+          "text": "Sign out",
+          "x": 252
+        },
+        {
+          "y": 260,
+          "w": 30,
+          "h": 12,
+          "text": "Sleep",
+          "x": 253
+        },
+        {
+          "y": 286,
+          "w": 61,
+          "h": 12,
+          "text": "Shut down",
+          "x": 252
+        },
+        {
+          "y": 312,
+          "w": 39,
+          "h": 9,
+          "text": "Restart",
+          "x": 253
+        }
+      ]
+    }
+  ]
+}

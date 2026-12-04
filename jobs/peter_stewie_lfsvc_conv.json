@@ -1,0 +1,104 @@
+{
+  "slug": "peter_stewie_lfsvc_conv",
+  "title": "Peter & Stewie: Disable Windows Geolocation Service (Zero Repeat HD)",
+  "fps": 30,
+  "hold_tail": 0.9,
+  "trim_thresh_db": -40.0,
+  "trim_pad_ms": 45,
+  "default_pause_ms": 140,
+  "cut_dead_air": false,
+  "voice_tempo": 1.0,
+  "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay Background(1080P_60FPS).mp4",
+  "gameplay_start_sec": 4.0,
+  "characters": {
+    "left": "E:/ez_peter_p1/assets/left.png",
+    "right": "E:/ez_peter_p1/assets/right.png"
+  },
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "speaker": "peter",
+      "vo": "Hey Stewie, why is my PC constantly tracking my location in the background when I'm on a desktop?",
+      "keyword": "tracking",
+      "visual": "GPS_GLOBE_3D",
+      "mid_visual": "WEB_PHOTO_CARD",
+      "mid_fg_query": "data center server rack",
+      "mid_card_title": "BACKGROUND TELEMETRY PING",
+      "mid_card_sub": "Geolocation Service (lfsvc)",
+      "sfx": [{"id": "hook-impact", "offset": 0.0, "db": -12}, {"id": "ui-pop", "offset": 0.12, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "It's Windows Geolocation Service, Peter. Inside svchost it runs lfsvc in the background unless you shut it off.",
+      "keyword": "lfsvc",
+      "visual": "WEB_PHOTO_CARD",
+      "fg_query": "computer motherboard macro",
+      "card_title": "SYSTEM PROCESS: SVCHOST.EXE",
+      "card_sub": "C:\\WINDOWS\\system32\\svchost.exe",
+      "mid_visual": "SERVICES_LFSVC",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0, "db": -12}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Okay, how do I turn that off without downloading sketchy registry cleaner apps?",
+      "keyword": "sketchy",
+      "visual": "WEB_PHOTO_CARD",
+      "fg_query": "padlock cyber security",
+      "card_title": "ZERO SKETCHY APPS NEEDED",
+      "card_sub": "100% Built into Windows 10 & 11",
+      "mid_visual": "PRIVACY_LOCK_3D",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Press Windows plus R, type services dot m s c, and scroll straight down to Geolocation Service.",
+      "keyword": "services",
+      "visual": "WIN_R_SETTINGS_URI",
+      "run_cmd": "services.msc",
+      "mid_visual": "HD_SERVICES_PANEL",
+      "sfx": [{"id": "typing-tick", "offset": 0.4, "db": -11}, {"id": "ui-click", "offset": 2.4, "db": -9}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Found it! It says Running right now. Do I just hit Stop?",
+      "keyword": "Stop?",
+      "visual": "WEB_PHOTO_CARD",
+      "fg_query": "fiber optic light",
+      "card_title": "CUT BACKGROUND SIGNAL",
+      "card_sub": "Stop lfsvc Service Safely",
+      "mid_visual": "HD_PROPS_TOGGLE",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Hit Stop, switch Startup type to Disabled, click Apply, then confirm with OK. Keep it enabled only if apps need GPS.",
+      "keyword": "Disabled,",
+      "visual": "WEB_PHOTO_CARD",
+      "fg_query": "computer keyboard",
+      "card_title": "SET STARTUP: DISABLED",
+      "card_sub": "Apply -> OK in Properties",
+      "mid_visual": "LOCATION_PRIVACY_PATHS",
+      "sfx": [{"id": "ui-click", "offset": 0.9, "db": -9}, {"id": "latch", "offset": 2.5, "db": -10}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Wait, is there also a fast Command Prompt or privacy shortcut I can save?",
+      "keyword": "Command",
+      "visual": "HD_CLI_CONSOLE",
+      "mid_visual": "WEB_PHOTO_CARD",
+      "mid_fg_query": "ethernet switch",
+      "mid_card_title": "NETWORK & PRIVACY CHECK",
+      "mid_card_sub": "Zero Background Location Pings",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Yes. Open ms-settings colon privacy-location or run s c config lfsvc start equals disabled, and subscribe for more tweaks.",
+      "keyword": "tweaks.",
+      "visual": "WIN_R_UNC",
+      "run_cmd": "ms-settings:privacy-location",
+      "mid_visual": "LFSVC_CHEATSHEET",
+      "sfx": [{"id": "clean-ding", "offset": 0.3, "db": -11}, {"id": "sparkle", "offset": 2.4, "db": -11}]
+    }
+  ]
+}

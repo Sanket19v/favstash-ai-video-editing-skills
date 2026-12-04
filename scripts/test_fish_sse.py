@@ -2,7 +2,20 @@ import requests
 import json
 import base64
 
-API_KEY = "sk-fish-PJ2OwPuOjXeKCRmc4Bpzvzl4dAbrUZUig08hfnbgFNg"
+def _load_fish_key() -> str:
+    import os as _os
+    from pathlib import Path as _Path
+    if _os.environ.get("FISH_API_KEY"):
+        return _os.environ["FISH_API_KEY"].strip()
+    for _base in (_Path(__file__).resolve().parent, _Path(__file__).resolve().parent.parent):
+        _env = _base / ".env"
+        if _env.exists():
+            for _ln in _env.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if _ln.strip().startswith("FISH_API_KEY="):
+                    return _ln.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
+
+API_KEY = _load_fish_key()
 headers = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json",

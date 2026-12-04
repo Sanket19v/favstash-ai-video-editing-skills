@@ -1,0 +1,51 @@
+{
+  "slug": "mascot_peter_stewie_gameplay",
+  "title": "Why 5 Chrome Tabs Freeze Your 16 GB PC - Peter & Stewie 3D",
+  "fps": 30,
+  "hold_tail": 2.0,
+  "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay No Copyright (Vertical)(1080P_60FPS)_3.mp4",
+  "gameplay_start_sec": 140.0,
+  "characters": {
+    "left": "E:/ez_peter_p1/assets/left.png",
+    "right": "E:/ez_peter_p1/assets/right.png"
+  },
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "speaker": "peter",
+      "vo": "You open one Chrome tab, all good. Five tabs and a video, your laptop freezes.",
+      "keyword": "freezes.",
+      "visual": "LAPTOP_OVERLOAD"
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Why? Because your RAM is completely full.",
+      "keyword": "RAM",
+      "visual": "LAPTOP_OVERLOAD"
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Think of RAM as your computer's desk. Every open app sits right on top.",
+      "keyword": "desk.",
+      "visual": "DESK_ANALOGY"
+    },
+    {
+      "speaker": "peter",
+      "vo": "When the desk fills up, Windows shoves old tabs down into a drawer, your disk.",
+      "keyword": "drawer,",
+      "visual": "DRAWER_SPILL"
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Except your SSD drawer is four hundred fifty times slower than RAM.",
+      "keyword": "slower",
+      "visual": "SPEED_RATIO"
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Disable two background startup hogs in Task Manager and free three gigs instantly.",
+      "keyword": "instantly.",
+      "visual": "FIX_UI"
+    }
+  ]
+}

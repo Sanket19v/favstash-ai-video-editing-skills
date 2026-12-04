@@ -1,0 +1,192 @@
+[
+  {
+    "scene_id": 1,
+    "start_time": "0.00s",
+    "end_time": "5.40s",
+    "speaker": "Stewie Griffin",
+    "line": "Stop blaming your graphics card for game stutters! Windows has been secretly holding twelve gigabytes of your RAM hostage.",
+    "on_screen_text": "STOP BLAMING YOUR GPU! \ud83d\uded1\ud83c\udfae",
+    "visual_description": "Red alert glitching gaming PC icon with 100% GPU strain warning and 12GB RAM lock graphic",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 2,
+    "start_time": "5.49s",
+    "end_time": "10.17s",
+    "speaker": "Peter Griffin",
+    "line": "Hostage?! Should I call the FBI or sell a kidney for sixty-four gigs of DDR5?!",
+    "on_screen_text": "SHOULD I CALL THE FBI?! \ud83d\udea8\ud83d\udcb8",
+    "visual_description": "Peter panicking meme face popping in with emergency sirens and flashing FBI badge graphic",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 3,
+    "start_time": "10.26s",
+    "end_time": "15.86s",
+    "speaker": "Stewie Griffin",
+    "line": "Calm down, you giant potato. You don't need new hardware. Windows just refuses to let go of closed programs.",
+    "on_screen_text": "NO NEW RAM NEEDED \ud83e\udd54\u274c",
+    "visual_description": "Giant cartoon potato graphic shaking with a red X stamped over expensive $200 RAM sticks",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 4,
+    "start_time": "15.95s",
+    "end_time": "19.23s",
+    "speaker": "Peter Griffin",
+    "line": "Closed programs? You mean like that game I rage-quit three hours ago?",
+    "on_screen_text": "RAGE-QUIT 3 HOURS AGO? \ud83e\udd2c\ud83d\udd79\ufe0f",
+    "visual_description": "Cracked game controller smoking with rage-quit icon and 3-hour clock spinning backward",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 5,
+    "start_time": "19.32s",
+    "end_time": "24.22s",
+    "speaker": "Stewie Griffin",
+    "line": "Precisely. Windows dumps dead apps into a phantom memory pool called the Standby List and locks it away.",
+    "on_screen_text": "THE PHANTOM STANDBY LIST \ud83d\udc7b\ud83d\udd12",
+    "visual_description": "Spooky purple phantom graveyard full of dead process tombstones labeled 'Standby Memory'",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 6,
+    "start_time": "24.31s",
+    "end_time": "26.53s",
+    "speaker": "Peter Griffin",
+    "line": "Can't I just smash End Task in Task Manager?",
+    "on_screen_text": "WHAT ABOUT TASK MANAGER? \ud83d\udcca\u274c",
+    "visual_description": "Task Manager window shaking violently with a red X stamp slamming onto 'End Task' button",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 7,
+    "start_time": "26.62s",
+    "end_time": "30.64s",
+    "speaker": "Stewie Griffin",
+    "line": "Task Manager is completely blind to it. Go to your browser and look up Microsoft RAMMap.",
+    "on_screen_text": "SEARCH: MICROSOFT RAMMAP \ud83d\udd0d\ud83d\udcbb",
+    "visual_description": "Chrome browser search bar typing 'Microsoft RAMMap' with pulsing search glow and blue arrow",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 8,
+    "start_time": "30.73s",
+    "end_time": "35.51s",
+    "speaker": "Peter Griffin",
+    "line": "Hold on... is this some sketchy third-party junk that's gonna mine crypto on my PC?",
+    "on_screen_text": "IS THIS A CRYPTO VIRUS?! \u26a0\ufe0f\u26cf\ufe0f",
+    "visual_description": "Bitcoin miner malware warning cartoon with a skull and crossbones crossed out by a green check",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 9,
+    "start_time": "35.60s",
+    "end_time": "40.99s",
+    "speaker": "Stewie Griffin",
+    "line": "It's from Microsoft Sysinternals, you paranoid baboon. Built by Microsoft engineers. Completely safe.",
+    "on_screen_text": "OFFICIAL MICROSOFT TOOL \ud83d\udee1\ufe0f\u2705",
+    "visual_description": "Official Microsoft Sysinternals verified badge with gold shield and genuine engineer signature",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 10,
+    "start_time": "41.08s",
+    "end_time": "43.77s",
+    "speaker": "Peter Griffin",
+    "line": "Alright, downloaded the zip! Do I just click it?",
+    "on_screen_text": "ZIP FILE DOWNLOADED! \ud83d\udce6\ud83d\udcc2",
+    "visual_description": "Zip archive folder popping open with 3D bounce effect revealing RAMMap.exe installation file",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 11,
+    "start_time": "43.86s",
+    "end_time": "48.03s",
+    "speaker": "Stewie Griffin",
+    "line": "Extract it and run RAMMap as administrator so it gets kernel-level permissions to flush memory.",
+    "on_screen_text": "RUN AS ADMINISTRATOR \u26a1\ud83d\udee1\ufe0f",
+    "visual_description": "Glowing Windows UAC Shield prompt pulsing with golden lightning bolt on 'Run as Administrator'",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 12,
+    "start_time": "48.12s",
+    "end_time": "52.36s",
+    "speaker": "Peter Griffin",
+    "line": "Whoa, look at all these colorful bars! Why is half of my memory bar completely purple?",
+    "on_screen_text": "WHY IS MY RAM PURPLE?! \ud83d\udfe3\ud83d\udcca",
+    "visual_description": "RAMMap main dashboard expanding with vibrant neon memory breakdown bars showing 92% usage",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 13,
+    "start_time": "52.45s",
+    "end_time": "56.37s",
+    "speaker": "Stewie Griffin",
+    "line": "That giant purple chunk is trapped zombie cache. Click the Empty menu at the top.",
+    "on_screen_text": "CLICK EMPTY MENU \ud83d\udd1d\ud83d\udc46",
+    "visual_description": "Giant purple Standby List chunk highlighted with pulsing red callout bracket and arrow",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 14,
+    "start_time": "56.46s",
+    "end_time": "59.66s",
+    "speaker": "Peter Griffin",
+    "line": "Okay, I see five different options. Which one nukes it?",
+    "on_screen_text": "5 OPTIONS... WHICH ONE? \ud83e\udd14\ud83d\udca5",
+    "visual_description": "Top menu bar sliding down with 'Empty' dropdown expanding into view with pop animation",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 15,
+    "start_time": "59.75s",
+    "end_time": "63.26s",
+    "speaker": "Stewie Griffin",
+    "line": "Select Empty Standby List first. Now watch your available memory gauge.",
+    "on_screen_text": "SELECT EMPTY STANDBY LIST \ud83e\uddf9\u26a1",
+    "visual_description": "Glowing blue cursor clicking 'Empty Standby List' with dynamic neon ripple wave",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 16,
+    "start_time": "63.35s",
+    "end_time": "66.90s",
+    "speaker": "Peter Griffin",
+    "line": "Holy crap! It just dumped eight point two gigs of junk in half a second!",
+    "on_screen_text": "8.2 GB FREED INSTANTLY! \ud83e\udd2f\ud83d\ude80",
+    "visual_description": "Massive digital counter showing 8.2 GB dropped into green 'FREE MEMORY' pool in 0.5s",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 17,
+    "start_time": "66.99s",
+    "end_time": "70.81s",
+    "speaker": "Stewie Griffin",
+    "line": "Now click Empty Working Sets to squeeze the bloat out of idle background processes.",
+    "on_screen_text": "EMPTY WORKING SETS \ud83e\uddfc\ud83d\udcc9",
+    "visual_description": "Highlighted 'Empty Working Sets' button with fresh mint green squeegee wiping away bloat",
+    "sound_effect": "woosh.mp3"
+  },
+  {
+    "scene_id": 18,
+    "start_time": "70.91s",
+    "end_time": "77.43s",
+    "speaker": "Peter Griffin",
+    "line": "My RAM usage just dropped from ninety-two percent down to nineteen percent! Games are locked at smooth frames!",
+    "on_screen_text": "92% DROPPED TO 19%! \ud83c\udfae\ud83d\udd25",
+    "visual_description": "Memory bar plunging from 92% deep red to 19% cool ice blue, lock-on 144 FPS gamer badge",
+    "sound_effect": "swish.mp3"
+  },
+  {
+    "scene_id": 19,
+    "start_time": "77.52s",
+    "end_time": "82.10s",
+    "speaker": "Stewie Griffin",
+    "line": "And you didn't waste two hundred dollars on new RAM. Hit that follow button before Windows bloats your memory again.",
+    "on_screen_text": "SAVED $200! FOLLOW FOR MORE \ud83d\udd14\ud83d\udc99",
+    "visual_description": "Cartoon piggy bank stuffed with $200 cash, followed by vibrating gold follow & subscribe bell",
+    "sound_effect": "woosh.mp3"
+  }
+]

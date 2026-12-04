@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windows Tips - Peter & Stewie 60FPS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background: #000;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, system-ui, sans-serif;
+      overflow: hidden;
+    }
+    #stage {
+      position: relative; width: 1080px; height: 1920px;
+      background: #000; overflow: hidden;
+    }
+    #minecraftBg {
+      position: absolute; top: 0; left: 0; width: 1080px; height: 1920px;
+      object-fit: cover; z-index: 1; filter: brightness(0.86);
+    }
+
+    /* TOP AREA */
+    #topArea {
+      position: absolute; top: 40px; left: 40px; width: 1000px;
+      display: flex; flex-direction: column; align-items: center; z-index: 20;
+    }
+    #progressBar {
+      width: 100%; height: 9px; display: flex; gap: 4px; margin-bottom: 16px;
+    }
+    .prog-seg {
+      flex: 1; height: 100%; background: rgba(255, 255, 255, 0.25);
+      border-radius: 4px; overflow: hidden;
+    }
+    .prog-fill {
+      width: 0%; height: 100%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8;
+    }
+    #pillTag {
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(14px);
+      color: #fff; font-size: 18px; font-weight: 800; letter-spacing: 2px;
+      padding: 5px 22px; border-radius: 20px; margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #stepLabel {
+      color: #38bdf8; font-size: 24px; font-weight: 900; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+    #sceneTitle {
+      font-size: 46px; font-weight: 900; text-align: center; line-height: 1.1;
+      margin-bottom: 10px; color: #fff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+    }
+    #breadcrumb {
+      font-size: 20px; font-weight: 800; color: #f1f5f9;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
+      padding: 6px 20px; border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .path-token {
+      background: rgba(255, 255, 255, 0.18); color: #fff;
+      padding: 2px 12px; border-radius: 8px; font-size: 18px; font-weight: 800;
+    }
+    .path-arrow { color: #38bdf8; font-size: 18px; }
+    .path-action {
+      background: #4f46e5; color: #fff; padding: 2px 14px; border-radius: 8px;
+      font-size: 18px; font-weight: 800; box-shadow: 0 2px 12px rgba(79, 70, 229, 0.7);
+    }
+
+    /* HUGE CENTER SHOWCASE (1000 x 700) */
+    #showcaseContainer {
+      position: absolute; top: 245px; left: 40px; width: 1000px; height: 700px;
+      z-index: 10; display: flex; align-items: center; justify-content: center;
+    }
+    .showcase-card {
+      width: 100%; height: 100%;
+      background: rgba(248, 250, 252, 0.95);
+      border-radius: 30px;
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(79, 70, 229, 0.25);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-header {
+      height: 52px; background: #ffffff; border-bottom: 1.5px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .card-dots { display: flex; gap: 9px; }
+    .card-dot { width: 13px; height: 13px; border-radius: 50%; }
+    .card-title-text {
+      color: #475569; font-size: 16px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    .card-badge {
+      padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .badge-clean { background: #dcfce7; color: #15803d; }
+    .badge-mock { background: #e0e7ff; color: #4338ca; }
+
+    .card-body {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 30%, #ffffff 0%, #edf2f7 100%);
+    }
+
+    /* SCREENSHOT BASE & OVERLAYS */
+    .ss-wrap {
+      position: relative; width: 940px; height: 586px;
+      display: flex; align-items: center; justify-content: center;
+      transform-origin: center center;
+    }
+    .ss-img {
+      width: 940px; height: 586px; object-fit: contain;
+      border-radius: 16px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+    .hl-ring {
+      position: absolute; border: 4px solid #4f46e5; border-radius: 14px;
+      background: rgba(79, 70, 229, 0.14);
+      box-shadow: 0 0 28px rgba(79, 70, 229, 0.55);
+      pointer-events: none;
+    }
+    .alert-pill {
+      position: absolute; top: 24px; right: 24px;
+      background: #ef4444; color: #fff; font-size: 22px; font-weight: 900;
+      padding: 10px 22px; border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.5);
+      border: 2px solid #fff; z-index: 30;
+    }
+    .toggle-pill {
+      position: absolute; display: flex; align-items: center; gap: 10px;
+      background: #fff; padding: 8px 16px; border-radius: 999px;
+      border: 2px solid #818cf8; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      z-index: 30;
+    }
+    .t-track {
+      width: 60px; height: 32px; border-radius: 16px; background: #cbd5e1; position: relative;
+    }
+    .t-track.on { background: #4f46e5; }
+    .t-knob {
+      width: 24px; height: 24px; border-radius: 50%; background: #fff;
+      position: absolute; top: 4px; left: 4px;
+    }
+    .t-track.on .t-knob { left: 32px; }
+
+    /* ANIMATED CURSOR */
+    .ui-cursor {
+      position: absolute; width: 40px; height: 40px; z-index: 50; pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+    .ui-ripple {
+      position: absolute; width: 64px; height: 64px; border-radius: 50%;
+      border: 4px solid #4f46e5; background: rgba(79, 70, 229, 0.25);
+      z-index: 49; pointer-events: none; transform: translate(-50%, -50%) scale(0); opacity: 0;
+    }
+
+    /* MOCK GRAPHICS */
+    .mock-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 880px;
+    }
+    .mock-tile {
+      background: #fff; border-radius: 22px; padding: 28px;
+      border: 2px solid #e2e8f0; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      display: flex; align-items: center; gap: 18px;
+    }
+    .mock-tile.active { border-color: #4f46e5; background: #eef2ff; transform: scale(1.03); }
+    .mock-icon {
+      width: 64px; height: 64px; border-radius: 18px; background: #4f46e5; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900;
+    }
+    .keycap-3d {
+      width: 170px; height: 170px; background: #fff; border-radius: 28px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 900; color: #0f172a;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 16px 0 #cbd5e1, 0 26px 40px rgba(15, 23, 42, 0.16);
+    }
+    .keycap-3d.pressed {
+      transform: translateY(12px);
+      box-shadow: 0 4px 0 #94a3b8, 0 10px 24px rgba(79, 70, 229, 0.4);
+      background: #eef2ff; border-color: #6366f1; color: #4f46e5;
+    }
+
+    /* MOTION BADGE */
+    #motionBadge {
+      position: absolute; top: 960px; left: 50%; transform: translateX(-50%);
+      z-index: 25; padding: 8px 28px; border-radius: 32px;
+      font-size: 22px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+      background: #4f46e5; color: #fff; border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65); white-space: nowrap;
+    }
+
+    /* CAPTIONS */
+    #captions {
+      position: absolute; top: 1020px; left: 40px; width: 1000px; height: 160px;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 12px 16px; text-align: center; z-index: 30;
+    }
+    .caption-word {
+      font-size: 58px; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1.1;
+      padding: 6px 18px; border-radius: 20px; display: inline-block;
+      background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .caption-word.word-active {
+      background: #1a6cf0 !important; color: #fff !important;
+      transform: scale(1.08); border: 2px solid #60a5fa !important;
+      box-shadow: 0 10px 30px rgba(26, 108, 240, 0.65);
+    }
+
+    /* CHARACTERS */
+    .char-layer {
+      position: absolute; bottom: -150px; left: 0; width: 1080px; height: 1920px;
+      pointer-events: none; z-index: 15;
+    }
+    #peterImg, #stewieImg {
+      position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px;
+      object-fit: contain; transform-origin: bottom center;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.5));
+    }
+    #peterImg { transform: translateX(-1200px); }
+    #stewieImg { transform: translateX(1200px); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <img id="minecraftBg" src="assets/bg_frames_ps_win/frame_00001.jpg" alt="Minecraft">
+
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">PC TIPS BY EZ_PETER</div>
+      <div id="stepLabel">WINDOWS 11</div>
+      <div id="sceneTitle">New Windows PC?</div>
+      <div id="breadcrumb"></div>
+    </div>
+
+    <div id="showcaseContainer">
+      <div class="showcase-card">
+        <div class="card-header">
+          <div class="card-dots">
+            <div class="card-dot" style="background:#ff5f56"></div>
+            <div class="card-dot" style="background:#ffbd2e"></div>
+            <div class="card-dot" style="background:#27c93f"></div>
+          </div>
+          <div class="card-title-text" id="cardHeaderTitle">WINDOWS UI</div>
+          <div class="card-badge badge-clean" id="cardSourceBadge">CLEAN SCREEN</div>
+        </div>
+        <div class="card-body" id="cardBody"></div>
+      </div>
+    </div>
+
+    <div id="motionBadge">⚡ WINDOWS TIPS</div>
+    <div id="captions"></div>
+
+    <div class="char-layer">
+      <img id="peterImg" src="../assets/peter.png" alt="Peter">
+      <img id="stewieImg" src="../assets/stewie.png" alt="Stewie">
+    </div>
+  </div>
+
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 53.682, "turn_ranges": [{"line_index": 0, "scene_id": "hook_peter", "speaker": "peter", "start": 0.0, "speech_end": 4.872, "end": 4.992}, {"line_index": 1, "scene_id": "hook_stewie", "speaker": "stewie", "start": 4.992, "speech_end": 8.915, "end": 9.035}, {"line_index": 2, "scene_id": "tip1_peter", "speaker": "peter", "start": 9.035, "speech_end": 11.589, "end": 11.709}, {"line_index": 3, "scene_id": "tip1_stewie_menu", "speaker": "stewie", "start": 11.709, "speech_end": 16.749, "end": 16.869}, {"line_index": 4, "scene_id": "tip1_stewie_reveal", "speaker": "stewie", "start": 16.869, "speech_end": 20.737, "end": 20.857}, {"line_index": 5, "scene_id": "tip2_peter", "speaker": "peter", "start": 20.857, "speech_end": 25.081, "end": 25.201}, {"line_index": 6, "scene_id": "tip2_stewie_keys", "speaker": "stewie", "start": 25.201, "speech_end": 27.012, "end": 27.132}, {"line_index": 7, "scene_id": "tip2_stewie_history", "speaker": "stewie", "start": 27.132, "speech_end": 31.859, "end": 31.979}, {"line_index": 8, "scene_id": "tip3_peter", "speaker": "peter", "start": 31.979, "speech_end": 35.066, "end": 35.186}, {"line_index": 9, "scene_id": "tip3_stewie_settings", "speaker": "stewie", "start": 35.186, "speech_end": 40.586, "end": 40.706}, {"line_index": 10, "scene_id": "tip4_peter", "speaker": "peter", "start": 40.706, "speech_end": 42.983, "end": 43.103}, {"line_index": 11, "scene_id": "tip4_stewie_dev", "speaker": "stewie", "start": 43.103, "speech_end": 45.655, "end": 45.775}, {"line_index": 12, "scene_id": "tip4_stewie_kill", "speaker": "stewie", "start": 45.775, "speech_end": 49.111, "end": 49.231}, {"line_index": 13, "scene_id": "outro_peter", "speaker": "peter", "start": 49.231, "speech_end": 53.562, "end": 53.682}], "chunks": [{"chunk_index": 0, "turn_index": 0, "speaker": "peter", "start": 0.0, "end": 0.824, "display_end": 0.824, "words": [{"text": "Bro,", "global_start": 0.0, "global_end": 0.3}, {"text": "my", "global_start": 0.3, "global_end": 0.45}, {"text": "brand", "global_start": 0.45, "global_end": 0.824}]}, {"chunk_index": 1, "turn_index": 0, "speaker": "peter", "start": 0.824, "end": 2.024, "display_end": 2.024, "words": [{"text": "new", "global_start": 0.824, "global_end": 1.049}, {"text": "Windows", "global_start": 1.049, "global_end": 1.574}, {"text": "laptop", "global_start": 1.574, "global_end": 2.024}]}, {"chunk_index": 2, "turn_index": 0, "speaker": "peter", "start": 2.024, "end": 3.373, "display_end": 3.373, "words": [{"text": "already", "global_start": 2.024, "global_end": 2.548}, {"text": "feels", "global_start": 2.548, "global_end": 2.923}, {"text": "slower", "global_start": 2.923, "global_end": 3.373}]}, {"chunk_index": 3, "turn_index": 0, "speaker": "peter", "start": 3.373, "end": 4.272, "display_end": 4.272, "words": [{"text": "than", "global_start": 3.373, "global_end": 3.673}, {"text": "a", "global_start": 3.673, "global_end": 3.748}, {"text": "dial-up", "global_start": 3.748, "global_end": 4.272}]}, {"chunk_index": 4, "turn_index": 0, "speaker": "peter", "start": 4.272, "end": 4.872, "display_end": 4.992, "words": [{"text": "toaster!", "global_start": 4.272, "global_end": 4.872}]}, {"chunk_index": 5, "turn_index": 1, "speaker": "stewie", "start": 4.992, "end": 5.852, "display_end": 5.852, "words": [{"text": "Because", "global_start": 4.992, "global_end": 5.368}, {"text": "you", "global_start": 5.368, "global_end": 5.529}, {"text": "didn't", "global_start": 5.529, "global_end": 5.852}]}, {"chunk_index": 6, "turn_index": 1, "speaker": "stewie", "start": 5.852, "end": 6.55, "display_end": 6.55, "words": [{"text": "change", "global_start": 5.852, "global_end": 6.174}, {"text": "the", "global_start": 6.174, "global_end": 6.335}, {"text": "four", "global_start": 6.335, "global_end": 6.55}]}, {"chunk_index": 7, "turn_index": 1, "speaker": "stewie", "start": 6.55, "end": 7.84, "display_end": 7.84, "words": [{"text": "default", "global_start": 6.55, "global_end": 6.927}, {"text": "settings", "global_start": 6.927, "global_end": 7.357}, {"text": "Microsoft", "global_start": 7.357, "global_end": 7.84}]}, {"chunk_index": 8, "turn_index": 1, "speaker": "stewie", "start": 7.84, "end": 8.539, "display_end": 8.539, "words": [{"text": "hides", "global_start": 7.84, "global_end": 8.109}, {"text": "from", "global_start": 8.109, "global_end": 8.324}, {"text": "you,", "global_start": 8.324, "global_end": 8.539}]}, {"chunk_index": 9, "turn_index": 1, "speaker": "stewie", "start": 8.539, "end": 8.915, "display_end": 9.035, "words": [{"text": "fat", "global_start": 8.539, "global_end": 8.7}, {"text": "man.", "global_start": 8.7, "global_end": 8.915}]}, {"chunk_index": 10, "turn_index": 2, "speaker": "peter", "start": 9.035, "end": 9.909, "display_end": 9.909, "words": [{"text": "Wait,", "global_start": 9.035, "global_end": 9.371}, {"text": "why", "global_start": 9.371, "global_end": 9.573}, {"text": "would", "global_start": 9.573, "global_end": 9.909}]}, {"chunk_index": 11, "turn_index": 2, "speaker": "peter", "start": 9.909, "end": 10.581, "display_end": 10.581, "words": [{"text": "I", "global_start": 9.909, "global_end": 9.976}, {"text": "care", "global_start": 9.976, "global_end": 10.245}, {"text": "about", "global_start": 10.245, "global_end": 10.581}]}, {"chunk_index": 12, "turn_index": 2, "speaker": "peter", "start": 10.581, "end": 11.589, "display_end": 11.709, "words": [{"text": "file", "global_start": 10.581, "global_end": 10.85}, {"text": "extensions?", "global_start": 10.85, "global_end": 11.589}]}, {"chunk_index": 13, "turn_index": 3, "speaker": "stewie", "start": 11.709, "end": 13.048, "display_end": 13.048, "words": [{"text": "Open", "global_start": 11.709, "global_end": 12.024}, {"text": "File", "global_start": 12.024, "global_end": 12.339}, {"text": "Explorer,", "global_start": 12.339, "global_end": 13.048}]}, {"chunk_index": 14, "turn_index": 3, "speaker": "stewie", "start": 13.048, "end": 14.15, "display_end": 14.15, "words": [{"text": "click", "global_start": 13.048, "global_end": 13.441}, {"text": "View,", "global_start": 13.441, "global_end": 13.835}, {"text": "then", "global_start": 13.835, "global_end": 14.15}]}, {"chunk_index": 15, "turn_index": 3, "speaker": "stewie", "start": 14.15, "end": 15.095, "display_end": 15.095, "words": [{"text": "Show,", "global_start": 14.15, "global_end": 14.544}, {"text": "and", "global_start": 14.544, "global_end": 14.78}, {"text": "turn", "global_start": 14.78, "global_end": 15.095}]}, {"chunk_index": 16, "turn_index": 3, "speaker": "stewie", "start": 15.095, "end": 15.883, "display_end": 15.883, "words": [{"text": "on", "global_start": 15.095, "global_end": 15.253}, {"text": "File", "global_start": 15.253, "global_end": 15.568}, {"text": "name", "global_start": 15.568, "global_end": 15.883}]}, {"chunk_index": 17, "turn_index": 3, "speaker": "stewie", "start": 15.883, "end": 16.749, "display_end": 16.869, "words": [{"text": "extensions.", "global_start": 15.883, "global_end": 16.749}]}, {"chunk_index": 18, "turn_index": 4, "speaker": "stewie", "start": 16.869, "end": 18.18, "display_end": 18.18, "words": [{"text": "Otherwise", "global_start": 16.869, "global_end": 17.459}, {"text": "that", "global_start": 17.459, "global_end": 17.721}, {"text": "Invoice", "global_start": 17.721, "global_end": 18.18}]}, {"chunk_index": 19, "turn_index": 4, "speaker": "stewie", "start": 18.18, "end": 18.901, "display_end": 18.901, "words": [{"text": "dot", "global_start": 18.18, "global_end": 18.377}, {"text": "PDF", "global_start": 18.377, "global_end": 18.574}, {"text": "could", "global_start": 18.574, "global_end": 18.901}]}, {"chunk_index": 20, "turn_index": 4, "speaker": "stewie", "start": 18.901, "end": 19.688, "display_end": 19.688, "words": [{"text": "actually", "global_start": 18.901, "global_end": 19.426}, {"text": "be", "global_start": 19.426, "global_end": 19.557}, {"text": "an", "global_start": 19.557, "global_end": 19.688}]}, {"chunk_index": 21, "turn_index": 4, "speaker": "stewie", "start": 19.688, "end": 20.737, "display_end": 20.857, "words": [{"text": "executable", "global_start": 19.688, "global_end": 20.344}, {"text": "virus!", "global_start": 20.344, "global_end": 20.737}]}, {"chunk_index": 22, "turn_index": 5, "speaker": "peter", "start": 20.857, "end": 21.561, "display_end": 21.561, "words": [{"text": "Ugh,", "global_start": 20.857, "global_end": 21.17}, {"text": "I", "global_start": 21.17, "global_end": 21.248}, {"text": "just", "global_start": 21.248, "global_end": 21.561}]}, {"chunk_index": 23, "turn_index": 5, "speaker": "peter", "start": 21.561, "end": 22.5, "display_end": 22.5, "words": [{"text": "copied", "global_start": 21.561, "global_end": 22.03}, {"text": "over", "global_start": 22.03, "global_end": 22.343}, {"text": "my", "global_start": 22.343, "global_end": 22.5}]}, {"chunk_index": 24, "turn_index": 5, "speaker": "peter", "start": 22.5, "end": 23.829, "display_end": 23.829, "words": [{"text": "password", "global_start": 22.5, "global_end": 23.125}, {"text": "again.", "global_start": 23.125, "global_end": 23.595}, {"text": "Now", "global_start": 23.595, "global_end": 23.829}]}, {"chunk_index": 25, "turn_index": 5, "speaker": "peter", "start": 23.829, "end": 25.081, "display_end": 25.201, "words": [{"text": "it's", "global_start": 23.829, "global_end": 24.142}, {"text": "gone", "global_start": 24.142, "global_end": 24.455}, {"text": "forever!", "global_start": 24.455, "global_end": 25.081}]}, {"chunk_index": 26, "turn_index": 6, "speaker": "stewie", "start": 25.201, "end": 26.288, "display_end": 26.288, "words": [{"text": "Press", "global_start": 25.201, "global_end": 25.563}, {"text": "Windows", "global_start": 25.563, "global_end": 26.07}, {"text": "and", "global_start": 26.07, "global_end": 26.288}]}, {"chunk_index": 27, "turn_index": 6, "speaker": "stewie", "start": 26.288, "end": 27.012, "display_end": 27.132, "words": [{"text": "V", "global_start": 26.288, "global_end": 26.36}, {"text": "right", "global_start": 26.36, "global_end": 26.722}, {"text": "now.", "global_start": 26.722, "global_end": 27.012}]}, {"chunk_index": 28, "turn_index": 7, "speaker": "stewie", "start": 27.132, "end": 28.09, "display_end": 28.09, "words": [{"text": "Turn", "global_start": 27.132, "global_end": 27.388}, {"text": "on", "global_start": 27.388, "global_end": 27.515}, {"text": "Clipboard", "global_start": 27.515, "global_end": 28.09}]}, {"chunk_index": 29, "turn_index": 7, "speaker": "stewie", "start": 28.09, "end": 29.048, "display_end": 29.048, "words": [{"text": "History", "global_start": 28.09, "global_end": 28.537}, {"text": "and", "global_start": 28.537, "global_end": 28.729}, {"text": "every", "global_start": 28.729, "global_end": 29.048}]}, {"chunk_index": 30, "turn_index": 7, "speaker": "stewie", "start": 29.048, "end": 29.879, "display_end": 29.879, "words": [{"text": "link,", "global_start": 29.048, "global_end": 29.368}, {"text": "code,", "global_start": 29.368, "global_end": 29.687}, {"text": "and", "global_start": 29.687, "global_end": 29.879}]}, {"chunk_index": 31, "turn_index": 7, "speaker": "stewie", "start": 29.879, "end": 31.156, "display_end": 31.156, "words": [{"text": "screenshot", "global_start": 29.879, "global_end": 30.518}, {"text": "stays", "global_start": 30.518, "global_end": 30.837}, {"text": "saved", "global_start": 30.837, "global_end": 31.156}]}, {"chunk_index": 32, "turn_index": 7, "speaker": "stewie", "start": 31.156, "end": 31.859, "display_end": 31.979, "words": [{"text": "in", "global_start": 31.156, "global_end": 31.284}, {"text": "one", "global_start": 31.284, "global_end": 31.476}, {"text": "stack.", "global_start": 31.476, "global_end": 31.859}]}, {"chunk_index": 33, "turn_index": 8, "speaker": "peter", "start": 31.979, "end": 32.609, "display_end": 32.609, "words": [{"text": "Also,", "global_start": 31.979, "global_end": 32.294}, {"text": "why", "global_start": 32.294, "global_end": 32.483}, {"text": "is", "global_start": 32.483, "global_end": 32.609}]}, {"chunk_index": 34, "turn_index": 8, "speaker": "peter", "start": 32.609, "end": 33.302, "display_end": 33.302, "words": [{"text": "my", "global_start": 32.609, "global_end": 32.735}, {"text": "Start", "global_start": 32.735, "global_end": 33.05}, {"text": "Menu", "global_start": 33.05, "global_end": 33.302}]}, {"chunk_index": 35, "turn_index": 8, "speaker": "peter", "start": 33.302, "end": 34.058, "display_end": 34.058, "words": [{"text": "trying", "global_start": 33.302, "global_end": 33.68}, {"text": "to", "global_start": 33.68, "global_end": 33.806}, {"text": "sell", "global_start": 33.806, "global_end": 34.058}]}, {"chunk_index": 36, "turn_index": 8, "speaker": "peter", "start": 34.058, "end": 35.066, "display_end": 35.186, "words": [{"text": "me", "global_start": 34.058, "global_end": 34.184}, {"text": "Puzzle", "global_start": 34.184, "global_end": 34.562}, {"text": "Kingdom?", "global_start": 34.562, "global_end": 35.066}]}, {"chunk_index": 37, "turn_index": 9, "speaker": "stewie", "start": 35.186, "end": 36.186, "display_end": 36.186, "words": [{"text": "Open", "global_start": 35.186, "global_end": 35.453}, {"text": "Settings,", "global_start": 35.453, "global_end": 36.053}, {"text": "go", "global_start": 36.053, "global_end": 36.186}]}, {"chunk_index": 38, "turn_index": 9, "speaker": "stewie", "start": 36.186, "end": 37.719, "display_end": 37.719, "words": [{"text": "to", "global_start": 36.186, "global_end": 36.319}, {"text": "Personalization,", "global_start": 36.319, "global_end": 37.386}, {"text": "click", "global_start": 37.386, "global_end": 37.719}]}, {"chunk_index": 39, "turn_index": 9, "speaker": "stewie", "start": 37.719, "end": 38.586, "display_end": 38.586, "words": [{"text": "Start,", "global_start": 37.719, "global_end": 38.119}, {"text": "and", "global_start": 38.119, "global_end": 38.319}, {"text": "flip", "global_start": 38.319, "global_end": 38.586}]}, {"chunk_index": 40, "turn_index": 9, "speaker": "stewie", "start": 38.586, "end": 39.519, "display_end": 39.519, "words": [{"text": "off", "global_start": 38.586, "global_end": 38.786}, {"text": "those", "global_start": 38.786, "global_end": 39.119}, {"text": "sneaky", "global_start": 39.119, "global_end": 39.519}]}, {"chunk_index": 41, "turn_index": 9, "speaker": "stewie", "start": 39.519, "end": 40.586, "display_end": 40.706, "words": [{"text": "recommendations.", "global_start": 39.519, "global_end": 40.586}]}, {"chunk_index": 42, "turn_index": 10, "speaker": "peter", "start": 40.706, "end": 41.465, "display_end": 41.465, "words": [{"text": "And", "global_start": 40.706, "global_end": 40.959}, {"text": "what", "global_start": 40.959, "global_end": 41.296}, {"text": "if", "global_start": 41.296, "global_end": 41.465}]}, {"chunk_index": 43, "turn_index": 10, "speaker": "peter", "start": 41.465, "end": 42.477, "display_end": 42.477, "words": [{"text": "an", "global_start": 41.465, "global_end": 41.634}, {"text": "app", "global_start": 41.634, "global_end": 41.887}, {"text": "freezes", "global_start": 41.887, "global_end": 42.477}]}, {"chunk_index": 44, "turn_index": 10, "speaker": "peter", "start": 42.477, "end": 42.983, "display_end": 43.103, "words": [{"text": "solid?", "global_start": 42.477, "global_end": 42.983}]}, {"chunk_index": 45, "turn_index": 11, "speaker": "stewie", "start": 43.103, "end": 44.051, "display_end": 44.051, "words": [{"text": "Search", "global_start": 43.103, "global_end": 43.54}, {"text": "End", "global_start": 43.54, "global_end": 43.759}, {"text": "task", "global_start": 43.759, "global_end": 44.051}]}, {"chunk_index": 46, "turn_index": 11, "speaker": "stewie", "start": 44.051, "end": 45.29, "display_end": 45.29, "words": [{"text": "in", "global_start": 44.051, "global_end": 44.197}, {"text": "Settings,", "global_start": 44.197, "global_end": 44.853}, {"text": "switch", "global_start": 44.853, "global_end": 45.29}]}, {"chunk_index": 47, "turn_index": 11, "speaker": "stewie", "start": 45.29, "end": 45.655, "display_end": 45.775, "words": [{"text": "it", "global_start": 45.29, "global_end": 45.436}, {"text": "on,", "global_start": 45.436, "global_end": 45.655}]}, {"chunk_index": 48, "turn_index": 12, "speaker": "stewie", "start": 45.775, "end": 46.408, "display_end": 46.408, "words": [{"text": "and", "global_start": 45.775, "global_end": 45.948}, {"text": "next", "global_start": 45.948, "global_end": 46.178}, {"text": "time", "global_start": 46.178, "global_end": 46.408}]}, {"chunk_index": 49, "turn_index": 12, "speaker": "stewie", "start": 46.408, "end": 47.443, "display_end": 47.443, "words": [{"text": "just", "global_start": 46.408, "global_end": 46.638}, {"text": "right-click", "global_start": 46.638, "global_end": 47.27}, {"text": "the", "global_start": 47.27, "global_end": 47.443}]}, {"chunk_index": 50, "turn_index": 12, "speaker": "stewie", "start": 47.443, "end": 48.191, "display_end": 48.191, "words": [{"text": "taskbar", "global_start": 47.443, "global_end": 47.846}, {"text": "icon", "global_start": 47.846, "global_end": 48.076}, {"text": "to", "global_start": 48.076, "global_end": 48.191}]}, {"chunk_index": 51, "turn_index": 12, "speaker": "stewie", "start": 48.191, "end": 49.111, "display_end": 49.231, "words": [{"text": "kill", "global_start": 48.191, "global_end": 48.421}, {"text": "it", "global_start": 48.421, "global_end": 48.536}, {"text": "instantly.", "global_start": 48.536, "global_end": 49.111}]}, {"chunk_index": 52, "turn_index": 13, "speaker": "peter", "start": 49.231, "end": 50.347, "display_end": 50.347, "words": [{"text": "Whoa,", "global_start": 49.231, "global_end": 49.559}, {"text": "that", "global_start": 49.559, "global_end": 49.822}, {"text": "actually", "global_start": 49.822, "global_end": 50.347}]}, {"chunk_index": 53, "turn_index": 13, "speaker": "peter", "start": 50.347, "end": 51.397, "display_end": 51.397, "words": [{"text": "worked!", "global_start": 50.347, "global_end": 50.806}, {"text": "Follow", "global_start": 50.806, "global_end": 51.2}, {"text": "for", "global_start": 51.2, "global_end": 51.397}]}, {"chunk_index": 54, "turn_index": 13, "speaker": "peter", "start": 51.397, "end": 52.25, "display_end": 52.25, "words": [{"text": "part", "global_start": 51.397, "global_end": 51.659}, {"text": "two", "global_start": 51.659, "global_end": 51.856}, {"text": "before", "global_start": 51.856, "global_end": 52.25}]}, {"chunk_index": 55, "turn_index": 13, "speaker": "peter", "start": 52.25, "end": 53.234, "display_end": 53.234, "words": [{"text": "I", "global_start": 52.25, "global_end": 52.315}, {"text": "break", "global_start": 52.315, "global_end": 52.643}, {"text": "something", "global_start": 52.643, "global_end": 53.234}]}, {"chunk_index": 56, "turn_index": 13, "speaker": "peter", "start": 53.234, "end": 53.562, "display_end": 53.682, "words": [{"text": "else.", "global_start": 53.234, "global_end": 53.562}]}]};
+    const SCENES = [{"id": "hook_peter", "index": 0, "speaker": "peter", "start": 0.0, "speech_end": 4.872, "end": 4.992, "step_label": "NEW WINDOWS PC?", "scene_title": "Why Is My New PC Slow?", "breadcrumbs": ["Windows 11", "Default Settings", "Slowdown"], "motion_graphic": "\u26a1 4 HIDDEN SETTINGS", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "windows__desktop.png", "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "hook_stewie", "index": 1, "speaker": "stewie", "start": 4.992, "speech_end": 8.915, "end": 9.035, "step_label": "4 MUST-CHANGE SETTINGS", "scene_title": "Fix These 4 Defaults First", "breadcrumbs": ["1. Extensions", "2. Clipboard", "3. Ads", "4. End Task"], "motion_graphic": "\ud83d\udee0\ufe0f SYSTEM TWEAK CARD", "mode": "mock", "mock_kind": "checklist", "screen_file": null, "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip1_peter", "index": 2, "speaker": "peter", "start": 9.035, "speech_end": 11.589, "end": 11.709, "step_label": "TIP 01 \u00b7 SECURITY", "scene_title": "Show File Extensions", "breadcrumbs": ["File Explorer", "Documents", "Hidden Extensions"], "motion_graphic": "\ud83d\udcc4 FAKE PDF RISK", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "file-explorer__documents.png", "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip1_stewie_menu", "index": 3, "speaker": "stewie", "start": 11.709, "speech_end": 16.749, "end": 16.869, "step_label": "TIP 01 \u00b7 SECURITY", "scene_title": "File Explorer > View > Show", "breadcrumbs": ["File Explorer", "View", "Show", "File name extensions"], "motion_graphic": "\u2611\ufe0f MENU DROPDOWN MOCK", "mode": "mock", "mock_kind": "explorer_menu", "screen_file": null, "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip1_stewie_reveal", "index": 4, "speaker": "stewie", "start": 16.869, "speech_end": 20.737, "end": 20.857, "step_label": "TIP 01 \u00b7 SECURITY", "scene_title": "Spot Fake .EXE Traps", "breadcrumbs": ["File Explorer", "Invoice.pdf.exe", "Malware Blocked"], "motion_graphic": "\ud83d\udea8 NOT A PDF \u2014 .EXE TRAP!", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "file-explorer__documents__extensions.png", "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": "NOT A PDF"}, {"id": "tip2_peter", "index": 5, "speaker": "peter", "start": 20.857, "speech_end": 25.081, "end": 25.201, "step_label": "TIP 02 \u00b7 PRODUCTIVITY", "scene_title": "Lost Your Copied Text?", "breadcrumbs": ["Copy", "Overwrite", "Lost Text"], "motion_graphic": "\ud83d\udccb CLIPBOARD OVERWRITTEN", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "notepad__grocery-list.png", "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip2_stewie_keys", "index": 6, "speaker": "stewie", "start": 25.201, "speech_end": 27.012, "end": 27.132, "step_label": "TIP 02 \u00b7 PRODUCTIVITY", "scene_title": "Press Win + V", "breadcrumbs": ["Win + V", "Clipboard History", "Turn On"], "motion_graphic": "\u2328\ufe0f 3D KEYCAP PRESS: WIN + V", "mode": "mock", "mock_kind": "win_v_keycaps", "screen_file": null, "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip2_stewie_history", "index": 7, "speaker": "stewie", "start": 27.132, "speech_end": 31.859, "end": 31.979, "step_label": "TIP 02 \u00b7 PRODUCTIVITY", "scene_title": "Keep Everything You Copy", "breadcrumbs": ["Win + V", "History Stack", "Pinned Clips"], "motion_graphic": "\ud83d\udcda MULTI-CLIP STACK", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "clipboard__history.png", "target_rect": {"x": 166, "y": 76, "w": 118, "h": 16}, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip3_peter", "index": 8, "speaker": "peter", "start": 31.979, "speech_end": 35.066, "end": 35.186, "step_label": "TIP 03 \u00b7 CLEAN UI", "scene_title": "Ads in Your Start Menu?", "breadcrumbs": ["Start Menu", "Recommended", "Promoted Ads"], "motion_graphic": "\ud83d\udeab START MENU AD BLOCKER", "mode": "mock", "mock_kind": "start_ads", "screen_file": null, "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip3_stewie_settings", "index": 9, "speaker": "stewie", "start": 35.186, "speech_end": 40.586, "end": 40.706, "step_label": "TIP 03 \u00b7 CLEAN UI", "scene_title": "Settings > Personalization > Start", "breadcrumbs": ["Settings", "Personalization", "Start", "Recommendations OFF"], "motion_graphic": "\ud83c\udf9a\ufe0f TOGGLE RECOMMENDATIONS OFF", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "settings__personalization__start.png", "target_rect": {"x": 64, "y": 300, "w": 344, "h": 12}, "has_toggle": true, "toggle_target_off": true, "alert_banner": null}, {"id": "tip4_peter", "index": 10, "speaker": "peter", "start": 40.706, "speech_end": 42.983, "end": 43.103, "step_label": "TIP 04 \u00b7 POWER USER", "scene_title": "App Frozen Solid?", "breadcrumbs": ["Frozen App", "Task Manager", "Too Slow"], "motion_graphic": "\u2744\ufe0f APP FROZEN FREEZE", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "settings__home.png", "target_rect": {"x": 73, "y": 74, "w": 125, "h": 12}, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}, {"id": "tip4_stewie_dev", "index": 11, "speaker": "stewie", "start": 43.103, "speech_end": 45.655, "end": 45.775, "step_label": "TIP 04 \u00b7 POWER USER", "scene_title": "Enable End Task Toggle", "breadcrumbs": ["Settings", "System", "For developers", "End task ON"], "motion_graphic": "\ud83c\udf9a\ufe0f TOGGLE END TASK: OFF \u2192 ON", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "settings__system__for-developers.png", "target_rect": {"x": 71, "y": 183, "w": 45, "h": 10}, "has_toggle": true, "toggle_target_off": false, "alert_banner": null}, {"id": "tip4_stewie_kill", "index": 12, "speaker": "stewie", "start": 45.775, "speech_end": 49.111, "end": 49.231, "step_label": "TIP 04 \u00b7 POWER USER", "scene_title": "Right-Click Taskbar to Kill", "breadcrumbs": ["Taskbar", "Right-Click", "End task"], "motion_graphic": "\u26a1 INSTANT TASK KILL", "mode": "screenshot", "mock_kind": "checklist", "screen_file": "taskbar__end-task.png", "target_rect": {"x": 294, "y": 300, "w": 47, "h": 10}, "has_toggle": false, "toggle_target_off": false, "alert_banner": "TASK KILLED!"}, {"id": "outro_peter", "index": 13, "speaker": "peter", "start": 49.231, "speech_end": 53.562, "end": 53.682, "step_label": "NEW PC CHECKLIST", "scene_title": "Follow for Part 2!", "breadcrumbs": ["\u2713 Extensions", "\u2713 Win + V", "\u2713 No Ads", "\u2713 End Task"], "motion_graphic": "\u2705 4/4 COMPLETE \u00b7 FOLLOW", "mode": "mock", "mock_kind": "outro", "screen_file": null, "target_rect": null, "has_toggle": false, "toggle_target_off": false, "alert_banner": null}];
+    const TOTAL_DURATION = 53.682;
+    const TOTAL_BG_FRAMES = Math.ceil(53.682 * 60);
+
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }
+
+    // Build progress bar segments
+    const progBar = document.getElementById('progressBar');
+    progBar.innerHTML = SCENES.map(() => `<div class="prog-seg"><div class="prog-fill"></div></div>`).join('');
+
+    function renderMockBody(sc, tRel) {
+      if (sc.mock_kind === 'checklist') {
+        const activeIdx = Math.floor(tRel) % 4;
+        const items = [
+          ['01', 'File Extensions', 'Spot fake .exe traps'],
+          ['02', 'Clipboard Win + V', 'Save every copy'],
+          ['03', 'Block Start Ads', 'Clean up Start Menu'],
+          ['04', 'Taskbar End Task', 'Kill frozen apps']
+        ];
+        return `<div class="mock-grid">` + items.map((it, i) => `
+          <div class="mock-tile ${i === activeIdx ? 'active' : ''}">
+            <div class="mock-icon">${it[0]}</div>
+            <div>
+              <div style="font-size:24px;font-weight:900;color:#0f172a;">${it[1]}</div>
+              <div style="font-size:17px;color:#64748b;font-weight:600;">${it[2]}</div>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+
+      if (sc.mock_kind === 'explorer_menu') {
+        const checked = tRel >= 2.0;
+        return `
+          <div style="width:760px;background:#fff;border-radius:22px;padding:28px;border:2px solid #cbd5e1;box-shadow:0 20px 45px rgba(0,0,0,0.12);">
+            <div style="font-size:22px;font-weight:800;color:#4f46e5;margin-bottom:16px;">File Explorer › View › Show</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:14px 20px;border-radius:12px;background:#f8fafc;font-size:22px;font-weight:600;color:#475569;">✓ Navigation pane</div>
+              <div style="padding:14px 20px;border-radius:12px;background:#f8fafc;font-size:22px;font-weight:600;color:#475569;">Item check boxes</div>
+              <div style="padding:16px 20px;border-radius:12px;background:${checked ? '#eef2ff' : '#f1f5f9'};border:2px solid ${checked ? '#4f46e5' : '#cbd5e1'};font-size:24px;font-weight:900;color:#0f172a;display:flex;justify-content:space-between;">
+                <span>File name extensions</span>
+                <span style="color:#4f46e5;">${checked ? '☑ ON' : '☐ OFF'}</span>
+              </div>
+              <div style="padding:14px 20px;border-radius:12px;background:#f8fafc;font-size:22px;font-weight:600;color:#475569;">Hidden items</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (sc.mock_kind === 'win_v_keycaps') {
+        const pressed = (tRel >= 0.5 && tRel <= 1.6);
+        return `
+          <div style="display:flex;align-items:center;gap:36px;">
+            <div class="keycap-3d ${pressed ? 'pressed' : ''}">⊞<span style="font-size:18px;color:#64748b;margin-top:6px;">WIN</span></div>
+            <div style="font-size:48px;font-weight:900;color:#94a3b8;">+</div>
+            <div class="keycap-3d ${pressed ? 'pressed' : ''}">V<span style="font-size:18px;color:#64748b;margin-top:6px;">CLIPBOARD</span></div>
+          </div>
+        `;
+      }
+
+      if (sc.mock_kind === 'start_ads') {
+        const blocked = tRel >= 1.5;
+        return `
+          <div style="width:760px;background:#fff;border-radius:24px;padding:30px;border:2px solid ${blocked ? '#10b981' : '#ef4444'};box-shadow:0 20px 45px rgba(0,0,0,0.12);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <span style="font-size:26px;font-weight:900;color:#0f172a;">Start Menu › Recommended</span>
+              <span style="padding:6px 16px;border-radius:12px;font-size:16px;font-weight:900;color:#fff;background:${blocked ? '#10b981' : '#ef4444'};">
+                ${blocked ? '🛡️ ADS BLOCKED' : '⚠️ PROMOTED ADS'}
+              </span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;opacity:${blocked ? 0.35 : 1};">
+              <div style="padding:18px;border-radius:14px;background:#fef2f2;border:1.5px solid #fecaca;font-size:20px;font-weight:800;color:#b91c1c;">🎮 Puzzle Kingdom (Ad)</div>
+              <div style="padding:18px;border-radius:14px;background:#fef2f2;border:1.5px solid #fecaca;font-size:20px;font-weight:800;color:#b91c1c;">🎵 Streamline Music (Ad)</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // outro
+      return `
+        <div style="width:820px;background:#fff;border-radius:26px;padding:34px;border:3px solid #10b981;box-shadow:0 24px 50px rgba(16,185,129,0.2);text-align:center;">
+          <div style="font-size:34px;font-weight:900;color:#0f172a;margin-bottom:22px;">✅ ALL 4 SETTINGS FIXED!</div>
+          <div class="mock-grid" style="width:100%;gap:14px;">
+            <div class="mock-tile" style="padding:18px;"><span style="font-size:26px;">✅</span><span style="font-size:21px;font-weight:800;">File Extensions</span></div>
+            <div class="mock-tile" style="padding:18px;"><span style="font-size:26px;">✅</span><span style="font-size:21px;font-weight:800;">Win + V History</span></div>
+            <div class="mock-tile" style="padding:18px;"><span style="font-size:26px;">✅</span><span style="font-size:21px;font-weight:800;">Start Ads OFF</span></div>
+            <div class="mock-tile" style="padding:18px;"><span style="font-size:26px;">✅</span><span style="font-size:21px;font-weight:800;">Taskbar End Task</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreenshotBody(sc, tRel) {
+      // Source screenshots are 651x406; display container .ss-wrap is 940x586 (scale ~ 1.4439)
+      const scaleF = 940.0 / 651.0;
+      const zoomProg = easeInOut(Math.min(1, Math.max(0, (tRel - 0.25) / 1.0)));
+      const zoomScale = sc.target_rect ? (1.0 + 0.42 * zoomProg) : (1.0 + 0.08 * zoomProg);
+
+      let panX = 0, panY = 0;
+      let overlayHtml = '';
+      let cursorHtml = '';
+
+      if (sc.target_rect) {
+        const tx = sc.target_rect.x * scaleF;
+        const ty = sc.target_rect.y * scaleF;
+        const tw = sc.target_rect.w * scaleF;
+        const th = sc.target_rect.h * scaleF;
+        const cx = tx + tw / 2;
+        const cy = ty + th / 2;
+
+        panX = (470 - cx) * 0.45 * zoomProg;
+        panY = (293 - cy) * 0.45 * zoomProg;
+
+        const ringOp = Math.min(1, Math.max(0, (tRel - 0.4) * 2.5));
+        overlayHtml += `<div class="hl-ring" style="left:${tx-8}px;top:${ty-8}px;width:${tw+16}px;height:${th+16}px;opacity:${ringOp};"></div>`;
+
+        if (sc.has_toggle) {
+          const flipped = tRel >= 1.4;
+          const isOn = sc.toggle_target_off ? !flipped : flipped;
+          overlayHtml += `
+            <div class="toggle-pill" style="left:${Math.min(720, tx + tw + 14)}px;top:${Math.max(12, ty - 6)}px;opacity:${ringOp};">
+              <div class="t-track ${isOn ? 'on' : ''}"><div class="t-knob"></div></div>
+              <span style="font-size:17px;font-weight:900;color:${isOn ? '#4f46e5' : '#64748b'};">${isOn ? 'ON' : 'OFF'}</span>
+            </div>
+          `;
+        }
+
+        const moveP = easeInOut(Math.min(1, Math.max(0, tRel / 1.1)));
+        const curX = 120 + (cx - 120) * moveP;
+        const curY = 480 + (cy - 480) * moveP;
+        const clicking = (tRel >= 1.15 && tRel <= 1.55);
+        cursorHtml = `
+          <svg class="ui-cursor" style="left:${curX}px;top:${curY}px;" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <div class="ui-ripple" style="left:${curX}px;top:${curY}px;transform:translate(-50%,-50%) scale(${clicking ? 1.4 : 0});opacity:${clicking ? 1 : 0};"></div>
+        `;
+      }
+
+      const alertHtml = sc.alert_banner ? `<div class="alert-pill">${sc.alert_banner}</div>` : '';
+
+      return `
+        <div class="ss-wrap" style="transform: translate(${panX}px, ${panY}px) scale(${zoomScale});">
+          <img class="ss-img" src="../screens/${sc.screen_file}" />
+          ${overlayHtml}
+          ${cursorHtml}
+        </div>
+        ${alertHtml}
+      `;
+    }
+
+    window.renderAt = function(t) {
+      // 1. Update Minecraft 60 FPS background frame
+      const bgIdx = (Math.floor(t * 60) % TOTAL_BG_FRAMES) + 1;
+      document.getElementById('minecraftBg').src = `assets/bg_frames_ps_win/frame_${String(bgIdx).padStart(5, '0')}.jpg`;
+
+      // 2. Active scene
+      let sc = SCENES[0];
+      for (const s of SCENES) {
+        if (t >= s.start && t < s.end) { sc = s; break; }
+      }
+      if (t >= TOTAL_DURATION) sc = SCENES[SCENES.length - 1];
+      const tRel = Math.max(0, t - sc.start);
+
+      // 3. Progress bar
+      const segs = document.querySelectorAll('.prog-fill');
+      SCENES.forEach((s, i) => {
+        if (t >= s.end) segs[i].style.width = '100%';
+        else if (t <= s.start) segs[i].style.width = '0%';
+        else segs[i].style.width = `${((t - s.start) / (s.end - s.start)) * 100}%`;
+      });
+
+      // 4. Headers & Breadcrumbs
+      document.getElementById('stepLabel').innerText = sc.step_label;
+      document.getElementById('sceneTitle').innerText = sc.scene_title;
+      document.getElementById('motionBadge').innerText = sc.motion_graphic;
+
+      const bcHtml = sc.breadcrumbs.map((b, i) => {
+        const last = i === sc.breadcrumbs.length - 1;
+        return `<span class="${last ? 'path-action' : 'path-token'}">${b}</span>` + (!last ? `<span class="path-arrow">›</span>` : '');
+      }).join('');
+      document.getElementById('breadcrumb').innerHTML = bcHtml;
+
+      // 5. Card Header & Body
+      const badge = document.getElementById('cardSourceBadge');
+      if (sc.mode === 'screenshot') {
+        document.getElementById('cardHeaderTitle').innerText = sc.screen_file;
+        badge.innerText = 'CLEAN SCREENSHOT';
+        badge.className = 'card-badge badge-clean';
+        document.getElementById('cardBody').innerHTML = renderScreenshotBody(sc, tRel);
+      } else {
+        document.getElementById('cardHeaderTitle').innerText = 'UI MOTION MOCK';
+        badge.innerText = 'MOCK GRAPHIC';
+        badge.className = 'card-badge badge-mock';
+        document.getElementById('cardBody').innerHTML = renderMockBody(sc, tRel);
+      }
+
+      // 6. Captions (word-by-word highlight)
+      let activeChunk = null;
+      for (const ch of CAPTIONS_DATA.chunks) {
+        if (t >= ch.start && t <= ch.display_end) { activeChunk = ch; break; }
+      }
+      const capEl = document.getElementById('captions');
+      if (activeChunk) {
+        capEl.innerHTML = activeChunk.words.map(w => {
+          const act = (t >= w.global_start && t <= w.global_end);
+          return `<span class="caption-word ${act ? 'word-active' : ''}">${w.text}</span>`;
+        }).join('');
+      } else {
+        capEl.innerHTML = '';
+      }
+
+      // 7. Peter & Stewie (ONE character on screen at a time)
+      const peterEl = document.getElementById('peterImg');
+      const stewieEl = document.getElementById('stewieImg');
+      const slideIn = easeOutCubic(Math.min(1, tRel / 0.25));
+      const bob = Math.sin(t * 7) * 8;
+
+      if (sc.speaker === 'peter') {
+        peterEl.style.transform = `translateX(${-1200 * (1 - slideIn)}px) translateY(${bob}px)`;
+        stewieEl.style.transform = `translateX(1200px)`;
+      } else {
+        stewieEl.style.transform = `translateX(${1200 * (1 - slideIn)}px) translateY(${bob}px)`;
+        peterEl.style.transform = `translateX(-1200px)`;
+      }
+    };
+  </script>
+</body>
+</html>

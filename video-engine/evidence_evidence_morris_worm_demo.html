@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Morris Worm (1988)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+    canvas { width: 1920px; height: 1080px; display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <script>
+    const DOC = {"slug": "evidence_morris_worm_demo", "title": "The Morris Worm (1988)", "fps": 30, "output_dir": "E:/Ez_peter/final_output", "map_labels": [{"text": "ITHACA, NY", "x": 1460, "y": 820}, {"text": "CAMBRIDGE, MA", "x": 2080, "y": 730}, {"text": "BERKELEY, CA", "x": 920, "y": 1150}, {"text": "ARPANET BACKBONE", "x": 1580, "y": 1340}], "city_circle": {"pos": [2100, 760], "beat": 1, "offset": 0.4, "at": 6.949}, "pins": [{"pos": [1520, 860], "tag": "CORNELL \u00b7 NOV 2", "beat": 1, "offset": 0.1, "at": 6.649}, {"pos": [2100, 760], "tag": "MIT LAUNCH \u00b7 8:30 PM", "beat": 1, "offset": 0.7, "at": 7.249}, {"pos": [980, 1180], "tag": "UC BERKELEY", "beat": 1, "offset": 1.6, "at": 8.149}, {"pos": [1920, 1080], "tag": "", "beat": 5, "offset": 1.2, "at": 31.154}], "routes": [{"from": [2100, 760], "to": [1520, 860], "beat": 1, "offset": 0.8, "dur": 0.8, "dashed": true, "at": 7.349}, {"from": [2100, 760], "to": [980, 1180], "beat": 1, "offset": 1.7, "dur": 1.0, "dashed": true, "at": 8.249}, {"from": [2100, 760], "to": [1260, 1520], "beat": 3, "offset": 0.2, "dur": 0.8, "dashed": false, "at": 17.721}, {"from": [1520, 860], "to": [2660, 1460], "beat": 4, "offset": 0.2, "dur": 0.8, "dashed": false, "at": 24.055}], "photos": [{"pos": [1260, 1520], "rot": -3.2, "exhibit": "EX. 01", "tag": "ARPANET \u00b7 ~6,000 MACHINES", "beat": 3, "offset": 0.0, "chart_beat": 3, "chart_offset": 1.2, "at": 17.521, "chart_at": 18.721}], "memos": [{"pos": [2660, 1460], "rot": 1.8, "exhibit": "EX. 02", "header": "CERT / INCIDENT DOSSIER \u2014 NOV 1988", "sub": "EXPLOITED: SENDMAIL + FINGERD", "lines": ["> SELF-REPLICATING 99-LINE C CODE", "> RE-INFECTED ALREADY RUNNING HOSTS", "> ~10% OF INTERNET BROUGHT TO HALT", "> CONVICTED UNDER CFAA (1990)"], "beat": 4, "offset": 0.0, "type_beat": 4, "type_offset": 0.2, "underlineLine": 2, "underline_beat": 4, "underline_offset": 2.2, "circleLine": 0, "circle_beat": 4, "circle_offset": 3.2, "stamp": "CONVICTED", "stamp_beat": 4, "stamp_offset": 4.2, "at": 23.855, "type_at": 24.055, "underline_at": 26.055, "circle_at": 27.055, "stamp_at": 28.055}], "beats": [{"type": "YEAR_CARD", "small": "NOVEMBER 2", "from": 1984, "to": 1988, "cam": [1920, 1080, 1.0, 0], "vo": "On the night of November 2, 1988, a ninety-nine-line program quietly slipped onto the early internet.", "sfx": [{"id": "sub-impact", "offset": 0.1}]}, {"type": "CONNECT", "cam": [1760, 940, 1.35, -0.5], "move": "glide", "vo": "Launched from MIT to hide its Cornell origin, the Morris worm jumped across campuses within hours.", "sfx": [{"id": "zoom-swish", "offset": 0.2}, {"id": "tick", "offset": 1.4}]}, {"type": "VINTAGE_2D_INSERT", "cam": [1760, 940, 1.35, 0], "vo": "Because of a bug in its own spread check, infected machines kept copying the code over and over.", "sfx": [{"id": "ratchet", "offset": 0.2}]}, {"type": "REVEAL_PHOTO", "cam": [1260, 1520, 1.55, 0.4], "move": "whip", "vo": "Within twenty-four hours, roughly six thousand computers\u2014ten percent of the entire network\u2014ground to a halt.", "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "ui-pop", "offset": 0.3}]}, {"type": "DOC_FOCUS", "cam": [2660, 1460, 1.85, -0.4], "move": "whip", "stamp_at": 5.4, "vo": "Investigators traced the exploit to sendmail and fingerd, leading to the first felony conviction under the Computer Fraud Act.", "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "typing-tick", "offset": 0.6}, {"id": "hook-impact", "offset": 5.4, "db": -12}]}, {"type": "NETWORK_REVEAL", "cam": [1920, 1140, 0.62, 0], "move": "pullout", "vo": "What started as an experiment to measure the internet became cybersecurity's first global wake-up call.", "sfx": [{"id": "zoom-swish", "offset": 0.1}]}, {"type": "THESIS", "cam": [1920, 1140, 0.62, 0], "strike": "HARMLESS EXPERIMENT.", "line": "INTERNET'S FIRST WAKE-UP CALL", "duration": 2.4, "sfx": [{"id": "thock", "offset": 0.4}]}, {"type": "TITLE_GLITCH", "cam": [1920, 1140, 0.62, 0], "title": "THE MORRIS WORM", "sub": "NOVEMBER 2, 1988 \u00b7 ARPANET", "duration": 2.2, "sfx": [{"id": "sub-impact", "offset": 0.0}]}]};
+    const BEATS = [{"type": "YEAR_CARD", "small": "NOVEMBER 2", "from": 1984, "to": 1988, "cam": [1920, 1080, 1.0, 0], "vo": "On the night of November 2, 1988, a ninety-nine-line program quietly slipped onto the early internet.", "sfx": [{"id": "sub-impact", "offset": 0.1}], "start": 0.0, "end": 6.549}, {"type": "CONNECT", "cam": [1760, 940, 1.35, -0.5], "move": "glide", "vo": "Launched from MIT to hide its Cornell origin, the Morris worm jumped across campuses within hours.", "sfx": [{"id": "zoom-swish", "offset": 0.2}, {"id": "tick", "offset": 1.4}], "start": 6.549, "end": 12.544}, {"type": "VINTAGE_2D_INSERT", "cam": [1760, 940, 1.35, 0], "vo": "Because of a bug in its own spread check, infected machines kept copying the code over and over.", "sfx": [{"id": "ratchet", "offset": 0.2}], "start": 12.544, "end": 17.521}, {"type": "REVEAL_PHOTO", "cam": [1260, 1520, 1.55, 0.4], "move": "whip", "vo": "Within twenty-four hours, roughly six thousand computers\u2014ten percent of the entire network\u2014ground to a halt.", "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "ui-pop", "offset": 0.3}], "start": 17.521, "end": 23.855}, {"type": "DOC_FOCUS", "cam": [2660, 1460, 1.85, -0.4], "move": "whip", "stamp_at": 5.4, "vo": "Investigators traced the exploit to sendmail and fingerd, leading to the first felony conviction under the Computer Fraud Act.", "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "typing-tick", "offset": 0.6}, {"id": "hook-impact", "offset": 5.4, "db": -12}], "start": 23.855, "end": 29.954}, {"type": "NETWORK_REVEAL", "cam": [1920, 1140, 0.62, 0], "move": "pullout", "vo": "What started as an experiment to measure the internet became cybersecurity's first global wake-up call.", "sfx": [{"id": "zoom-swish", "offset": 0.1}], "start": 29.954, "end": 35.301}, {"type": "THESIS", "cam": [1920, 1140, 0.62, 0], "strike": "HARMLESS EXPERIMENT.", "line": "INTERNET'S FIRST WAKE-UP CALL", "duration": 2.4, "sfx": [{"id": "thock", "offset": 0.4}], "start": 35.301, "end": 37.701}, {"type": "TITLE_GLITCH", "cam": [1920, 1140, 0.62, 0], "title": "THE MORRIS WORM", "sub": "NOVEMBER 2, 1988 \u00b7 ARPANET", "duration": 2.2, "sfx": [{"id": "sub-impact", "offset": 0.0}], "start": 37.701, "end": 42.501}];
+    const TOTAL_DURATION = 42.501;
+
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const W = 1920, H = 1080;
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function easeOutCubic(x) { const t = clamp01(x); return 1 - Math.pow(1 - t, 3); }
+    function easeInOutCubic(x) { const t = clamp01(x); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeInOutSine(x) { return -(Math.cos(Math.PI * clamp01(x)) - 1) / 2; }
+    function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+    // Pre-render 3840x2160 static teal board + topographic map texture once for speed & deterministic grain
+    const BW = 3840, BH = 2160;
+    const boardCanvas = document.createElement('canvas');
+    boardCanvas.width = BW; boardCanvas.height = BH;
+    const bctx = boardCanvas.getContext('2d');
+
+    (function buildBoardTexture() {
+      bctx.fillStyle = '#1f3634';
+      bctx.fillRect(0, 0, BW, BH);
+      // Soft cloudy mottles
+      for (let i = 0; i < 160; i++) {
+        const x = hash(i * 3 + 1) * BW, y = hash(i * 3 + 2) * BH;
+        const r = 180 + hash(i * 3 + 3) * 420;
+        const g = bctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, i % 2 === 0 ? 'rgba(44,74,71,0.22)' : 'rgba(20,36,34,0.28)');
+        g.addColorStop(1, 'rgba(31,54,52,0)');
+        bctx.fillStyle = g;
+        bctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      // Subtle grid + faded road/contour lines
+      bctx.strokeStyle = 'rgba(95,138,134,0.18)';
+      bctx.lineWidth = 2;
+      for (let x = 0; x < BW; x += 240) { bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, BH); bctx.stroke(); }
+      for (let y = 0; y < BH; y += 240) { bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(BW, y); bctx.stroke(); }
+
+      bctx.strokeStyle = 'rgba(95,138,134,0.42)';
+      bctx.lineWidth = 3;
+      for (let i = 0; i < 42; i++) {
+        bctx.beginPath();
+        let px = hash(i * 11) * BW, py = hash(i * 13) * BH;
+        bctx.moveTo(px, py);
+        for (let s = 0; s < 5; s++) {
+          px += (hash(i * 23 + s * 2) - 0.45) * 520;
+          py += (hash(i * 29 + s * 3) - 0.45) * 340;
+          bctx.lineTo(px, py);
+        }
+        bctx.stroke();
+      }
+      // Faint place labels from mapPoints
+      bctx.fillStyle = 'rgba(143,179,174,0.45)';
+      bctx.font = 'bold 28px Consolas, "Courier New", monospace';
+      (DOC.map_labels || []).forEach(lbl => bctx.fillText(lbl.text, lbl.x, lbl.y));
+    })();
+
+    function drawPin(g, x, y, s = 1) {
+      g.save();
+      g.fillStyle = 'rgba(0,0,0,0.45)';
+      g.beginPath(); g.arc(x + 3, y + 4, 11 * s, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#8b1118';
+      g.beginPath(); g.arc(x, y, 11 * s, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#c8202a';
+      g.beginPath(); g.arc(x, y, 8.5 * s, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.beginPath(); g.arc(x - 2.5 * s, y - 2.5 * s, 2.5 * s, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+
+    function drawWobbleCircle(g, cx, cy, rx, ry, prog) {
+      if (prog <= 0) return;
+      g.save();
+      g.strokeStyle = 'rgba(200,32,42,0.92)';
+      g.lineWidth = 5;
+      g.lineCap = 'round';
+      g.beginPath();
+      const maxA = Math.PI * 2.08 * prog;
+      for (let a = 0; a <= maxA; a += 0.08) {
+        const w = 1 + 0.03 * Math.sin(a * 5 + 1.3);
+        const px = cx + Math.cos(a) * rx * w;
+        const py = cy + Math.sin(a) * ry * w;
+        if (a === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.stroke();
+      g.restore();
+    }
+
+    function drawNameTag(g, x, y, text, prog, cursorBlink) {
+      if (prog <= 0) return;
+      const chars = Math.min(text.length, Math.floor(prog * text.length + 1));
+      const shown = text.slice(0, chars) + (chars < text.length || cursorBlink ? '_' : '');
+      g.save();
+      g.textAlign = 'left';
+      g.font = 'bold 30px Consolas, "Courier New", monospace';
+      const tw = g.measureText(text + '_').width;
+      const bw = tw + 36, bh = 52;
+      g.fillStyle = 'rgba(14,20,19,0.90)';
+      g.fillRect(x, y, bw, bh);
+      g.fillStyle = '#e9e6dc';
+      g.textBaseline = 'middle';
+      g.fillText(shown, x + 18, y + bh / 2);
+      g.restore();
+    }
+
+    function drawRedString(g, p1, p2, prog, dashed = false) {
+      if (prog <= 0) return;
+      g.save();
+      g.strokeStyle = 'rgba(200,32,42,0.88)';
+      g.lineWidth = dashed ? 4 : 3;
+      if (dashed) g.setLineDash([18, 12]);
+      const midX = (p1[0] + p2[0]) / 2;
+      const midY = (p1[1] + p2[1]) / 2 + (dashed ? 0 : 28);
+      g.beginPath();
+      const steps = Math.max(2, Math.floor(32 * prog));
+      for (let i = 0; i <= steps; i++) {
+        const u = (i / 32);
+        const omt = 1 - u;
+        const x = omt * omt * p1[0] + 2 * omt * u * midX + u * u * p2[0];
+        const y = omt * omt * p1[1] + 2 * omt * u * midY + u * u * p2[1];
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      g.restore();
+    }
+
+    function drawPaperBase(g, x, y, w, h, rotDeg, exhibitLabel) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(rotDeg * Math.PI / 180);
+      g.shadowColor = 'rgba(0,0,0,0.55)';
+      g.shadowBlur = 24; g.shadowOffsetX = 10; g.shadowOffsetY = 16;
+      g.fillStyle = '#ebe4d0';
+      g.fillRect(-w / 2, -h / 2, w, h);
+      g.shadowColor = 'transparent';
+      // Subtle paper edge darkening
+      g.strokeStyle = '#c9bfa5';
+      g.lineWidth = 4;
+      g.strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4);
+      if (exhibitLabel) {
+        g.fillStyle = 'rgba(29,27,24,0.45)';
+        g.font = 'bold 18px Consolas, "Courier New", monospace';
+        g.fillText(exhibitLabel, w / 2 - 90, -h / 2 + 26);
+      }
+      g.restore();
+    }
+
+    function drawPhotoCard(g, item, dropProg, t) {
+      if (dropProg <= 0) return;
+      const e = easeOutCubic(dropProg);
+      const scale = 1.12 - 0.12 * e;
+      const liftY = -30 * (1 - e);
+      g.save();
+      g.globalAlpha = clamp01(dropProg * 2);
+      g.translate(item.pos[0], item.pos[1] + liftY);
+      g.scale(scale, scale);
+      const w = 540, h = 400;
+      drawPaperBase(g, 0, 0, w, h, item.rot || -2.5, item.exhibit);
+      g.rotate((item.rot || -2.5) * Math.PI / 180);
+      // Archival monochrome graphic inside cream border
+      const pad = 22;
+      g.fillStyle = '#1b201e';
+      g.fillRect(-w / 2 + pad, -h / 2 + pad, w - pad * 2, h - pad * 2);
+      // Draw procedural archival illustration (terminal / server rack / network wave)
+      g.strokeStyle = '#9aa89f';
+      g.lineWidth = 2.5;
+      for (let r = 0; r < 5; r++) {
+        g.strokeRect(-180, -120 + r * 48, 360, 36);
+        g.fillStyle = r === 2 ? '#c8202a' : 'rgba(235,228,208,0.45)';
+        g.fillRect(-162, -108 + r * 48, 12, 12);
+      }
+      // Animated data overlay white line chart
+      if (item.chartProg > 0) {
+        g.strokeStyle = '#f2eee3';
+        g.lineWidth = 4;
+        const pts = [[-200, 95], [-130, 82], [-60, 74], [10, 48], [80, -10], [150, -78], [210, -110]];
+        const maxSeg = Math.floor(item.chartProg * (pts.length - 1));
+        g.beginPath();
+        g.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i <= maxSeg; i++) g.lineTo(pts[i][0], pts[i][1]);
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    function drawMemoCard(g, item, dropProg, typeProg, underlineProg, circleProg, stampProg) {
+      if (dropProg <= 0) return;
+      const e = easeOutCubic(dropProg);
+      g.save();
+      g.textAlign = 'left';
+      g.textBaseline = 'alphabetic';
+      g.globalAlpha = clamp01(dropProg * 2);
+      g.translate(item.pos[0], item.pos[1] - 25 * (1 - e));
+      const w = 700, h = 440;
+      drawPaperBase(g, 0, 0, w, h, item.rot || 1.5, item.exhibit);
+      g.rotate((item.rot || 1.5) * Math.PI / 180);
+
+      // Ruled lines
+      g.strokeStyle = '#d6ccb2';
+      g.lineWidth = 1.5;
+      for (let ly = -120; ly <= 170; ly += 42) {
+        g.beginPath(); g.moveTo(-w / 2 + 28, ly); g.lineTo(w / 2 - 28, ly); g.stroke();
+      }
+      // Header
+      g.fillStyle = '#1d1b18';
+      g.font = 'bold 23px Consolas, "Courier New", monospace';
+      g.fillText(item.header, -w / 2 + 34, -162);
+      g.fillStyle = 'rgba(29,27,24,0.68)';
+      g.font = 'bold 19px Consolas, "Courier New", monospace';
+      g.fillText(item.sub, -w / 2 + 34, -132);
+
+      // Typed body lines
+      g.fillStyle = '#1d1b18';
+      g.font = 'bold 24px Consolas, "Courier New", monospace';
+      const allText = item.lines.join('\n');
+      const visibleCount = Math.floor(typeProg * allText.length);
+      let consumed = 0;
+      item.lines.forEach((ln, li) => {
+        const showLen = Math.max(0, Math.min(ln.length, visibleCount - consumed));
+        const ly = -56 + li * 48;
+        if (showLen > 0) g.fillText(ln.slice(0, showLen), -w / 2 + 34, ly);
+        consumed += ln.length + 1;
+      });
+
+      // Red underline on target line
+      if (underlineProg > 0 && item.underlineLine !== undefined) {
+        const ly = -56 + item.underlineLine * 48 + 10;
+        g.strokeStyle = 'rgba(200,32,42,0.92)';
+        g.lineWidth = 5;
+        g.beginPath();
+        g.moveTo(-w / 2 + 34, ly);
+        g.lineTo(-w / 2 + 34 + 490 * easeOutCubic(underlineProg), ly);
+        g.stroke();
+      }
+      // Red wobble circle
+      if (circleProg > 0 && item.circleLine !== undefined) {
+        drawWobbleCircle(g, -30, -64 + item.circleLine * 48, 280, 30, circleProg);
+      }
+      // Verdict rubber stamp slam
+      if (stampProg > 0 && item.stamp) {
+        const sScale = stampProg < 0.55 ? (1.6 - 0.64 * (stampProg / 0.55)) : (0.96 + 0.04 * ((stampProg - 0.55) / 0.45));
+        g.save();
+        g.translate(110, 95);
+        g.rotate(-11 * Math.PI / 180);
+        g.scale(sScale, sScale);
+        g.globalAlpha = 0.86;
+        g.strokeStyle = '#c8202a';
+        g.lineWidth = 6;
+        g.strokeRect(-145, -42, 290, 84);
+        g.lineWidth = 2;
+        g.strokeRect(-137, -34, 274, 68);
+        g.fillStyle = '#c8202a';
+        g.font = 'bold 42px Georgia, "Times New Roman", serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(item.stamp, 0, 2);
+        g.restore();
+      }
+      g.restore();
+    }
+
+    function drawVintageInsert(tRel, dur) {
+      const irisIn = clamp01(tRel / 0.45);
+      const irisOut = clamp01((dur - tRel) / 0.45);
+      const iris = Math.min(irisIn, irisOut);
+      if (iris <= 0) return;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, iris * 1250, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Sepia paper gradient + jitter
+      const weaveX = (hash(Math.floor(tRel * 24)) - 0.5) * 4;
+      const weaveY = (hash(Math.floor(tRel * 24) + 7) - 0.5) * 4;
+      const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1050);
+      g.addColorStop(0, '#cfc2a0');
+      g.addColorStop(1, '#8c7d5c');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.translate(weaveX, weaveY);
+      // Minimalist 2D silhouette terminal room
+      ctx.fillStyle = '#1d1b18';
+      ctx.fillRect(0, 790, W, 300); // ground
+      ctx.strokeStyle = '#2d2418'; ctx.lineWidth = 4;
+      ctx.fillStyle = '#3d3324';
+      ctx.fillRect(360, 420, 420, 370); // building
+      ctx.fillRect(1120, 360, 440, 430);
+      // Glowing terminal windows
+      ctx.fillStyle = '#ebe4d0';
+      for (let wx = 410; wx < 740; wx += 90) {
+        ctx.fillRect(wx, 480, 48, 48);
+        ctx.fillRect(wx, 570, 48, 48);
+      }
+      // Silhouette figures
+      [[900, 680], [990, 690]].forEach(([sx, sy]) => {
+        ctx.fillStyle = '#14110e';
+        ctx.beginPath(); ctx.arc(sx, sy - 60, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(sx - 18, sy - 34, 36, 92);
+      });
+      // Red dashed packet link jumping across buildings
+      drawRedString(ctx, [780, 520], [1120, 480], clamp01(tRel / 1.8), true);
+      ctx.fillStyle = '#c8202a';
+      ctx.font = 'bold 34px Consolas, "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('99 LINES OF C · SELF-REPLICATING PACKET', W / 2, 230);
+      ctx.restore();
+
+      // Film scratches
+      ctx.strokeStyle = 'rgba(29,27,24,0.35)';
+      ctx.lineWidth = 2;
+      const sx1 = hash(Math.floor(tRel * 18)) * W;
+      ctx.beginPath(); ctx.moveTo(sx1, 0); ctx.lineTo(sx1 + 4, H); ctx.stroke();
+      ctx.restore();
+    }
+
+    function getCameraAt(t) {
+      let idx = 0;
+      for (let i = 0; i < BEATS.length; i++) {
+        if (t >= BEATS[i].start) idx = i;
+      }
+      const b = BEATS[idx];
+      const prev = idx > 0 ? BEATS[idx - 1] : b;
+      const tRel = Math.max(0, t - b.start);
+      const dur = Math.max(0.5, b.end - b.start);
+      const p = clamp01(tRel / dur);
+
+      const target = b.cam || [1920, 1080, 1.0, 0];
+      const from = prev.cam || target;
+      const moveSec = b.move === 'whip' ? 0.36 : b.move === 'pullout' ? 2.4 : 0.85;
+      const mp = easeInOutCubic(clamp01(tRel / moveSec));
+      const x = from[0] + (target[0] - from[0]) * mp + 24 * easeInOutSine(p);
+      const y = from[1] + (target[1] - from[1]) * mp - 12 * easeInOutSine(p);
+      const zoom = (from[2] + (target[2] - from[2]) * mp) * (1 + 0.05 * easeInOutSine(p));
+      const rot = (from[3] || 0) + ((target[3] || 0) - (from[3] || 0)) * mp;
+      return { x, y, zoom, rot, beat: b, tRel, dur, whipBlur: (b.move === 'whip' && tRel < 0.36) ? (1 - tRel / 0.36) : 0 };
+    }
+
+    window.renderAt = function(t) {
+      const cam = getCameraAt(t);
+      const beat = cam.beat;
+
+      // Board transform
+      ctx.save();
+      ctx.fillStyle = '#0d0c0b';
+      ctx.fillRect(0, 0, W, H);
+
+      // Shake on stamp slam
+      let shakeX = 0, shakeY = 0;
+      if (beat.stamp_at !== undefined && cam.tRel >= beat.stamp_at && cam.tRel <= beat.stamp_at + 0.12) {
+        shakeX = (hash(t * 100) - 0.5) * 14;
+        shakeY = (hash(t * 100 + 3) - 0.5) * 14;
+      }
+
+      ctx.translate(W / 2 + shakeX, H / 2 + shakeY);
+      ctx.rotate(cam.rot * Math.PI / 180);
+      ctx.scale(cam.zoom, cam.zoom);
+      ctx.translate(-cam.x, -cam.y);
+
+      // 1) Base Teal Map Board
+      ctx.drawImage(boardCanvas, 0, 0);
+
+      // 2) Progressive Map Pins & Strings
+      (DOC.routes || []).forEach(rt => {
+        if (t >= rt.at) {
+          const p = clamp01((t - rt.at) / (rt.dur || 0.7));
+          drawRedString(ctx, rt.from, rt.to, p, rt.dashed !== false);
+        }
+      });
+      (DOC.pins || []).forEach(pin => {
+        if (t >= pin.at) {
+          const s = easeOutCubic(clamp01((t - pin.at) / 0.2));
+          drawPin(ctx, pin.pos[0], pin.pos[1], s);
+          if (pin.tag) {
+            drawNameTag(ctx, pin.pos[0] + 24, pin.pos[1] - 26, pin.tag, clamp01((t - pin.at) / 0.5), ((t - pin.at) < 1.0 && Math.floor(t * 4) % 2 === 0));
+          }
+        }
+      });
+      if (DOC.city_circle && t >= DOC.city_circle.at) {
+        drawWobbleCircle(ctx, DOC.city_circle.pos[0], DOC.city_circle.pos[1], 110, 75, clamp01((t - DOC.city_circle.at) / 0.45));
+      }
+
+      // 3) Cards (Photos + Memos) stay pinned in original spots for final NETWORK_REVEAL
+      (DOC.photos || []).forEach(ph => {
+        if (t >= ph.at) {
+          ph.chartProg = ph.chart_at ? clamp01((t - ph.chart_at) / 1.2) : 0;
+          drawPhotoCard(ctx, ph, clamp01((t - ph.at) / 0.35), t);
+          drawPin(ctx, ph.pos[0], ph.pos[1] - 180, 1);
+          if (ph.tag && t >= ph.at + 0.25) {
+            drawNameTag(ctx, ph.pos[0] - 220, ph.pos[1] + 150, ph.tag, clamp01((t - ph.at - 0.25) / 0.5), false);
+          }
+        }
+      });
+      (DOC.memos || []).forEach(mm => {
+        if (t >= mm.at) {
+          const dropP = clamp01((t - mm.at) / 0.35);
+          const typeP = clamp01((t - (mm.type_at || mm.at + 0.2)) / 2.2);
+          const ulP = mm.underline_at ? clamp01((t - mm.underline_at) / 0.3) : 0;
+          const circP = mm.circle_at ? clamp01((t - mm.circle_at) / 0.4) : 0;
+          const stampP = mm.stamp_at ? clamp01((t - mm.stamp_at) / 0.24) : 0;
+          drawMemoCard(ctx, mm, dropP, typeP, ulP, circP, stampP);
+          drawPin(ctx, mm.pos[0], mm.pos[1] - 195, 1);
+        }
+      });
+      ctx.restore();
+
+      // 4) Special Full-Frame Beats (YEAR_CARD, VINTAGE_2D_INSERT, THESIS, TITLE_GLITCH)
+      if (beat.type === 'YEAR_CARD') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13,12,11,0.68)';
+        ctx.fillRect(0, 0, W, H);
+        const flash = Math.max(0, 1 - cam.tRel / 0.4) * 0.35;
+        if (flash > 0) { ctx.fillStyle = `rgba(242,238,227,${flash})`; ctx.fillRect(0, 0, W, H); }
+        ctx.fillStyle = '#e9e6dc';
+        ctx.font = 'bold 34px Consolas, "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(beat.small || 'NOVEMBER', W / 2, 390);
+        const yr = Math.round(beat.from + (beat.to - beat.from) * easeOutCubic(clamp01(cam.tRel / 0.7)));
+        ctx.fillStyle = '#f2eee3';
+        ctx.font = 'bold 168px Georgia, "Times New Roman", serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(yr), W / 2, H / 2);
+        ctx.strokeStyle = 'rgba(242,238,227,0.6)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(220, H / 2); ctx.lineTo(680, H / 2); ctx.moveTo(1240, H / 2); ctx.lineTo(1700, H / 2); ctx.stroke();
+        ctx.restore();
+      } else if (beat.type === 'VINTAGE_2D_INSERT') {
+        drawVintageInsert(cam.tRel, cam.dur);
+      } else if (beat.type === 'THESIS') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13,12,11,0.72)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e9e6dc';
+        ctx.font = 'bold 38px Consolas, "Courier New", monospace';
+        ctx.fillText(beat.strike, W / 2, 430);
+        const stP = easeOutCubic(clamp01(cam.tRel / 0.35));
+        if (stP > 0) {
+          ctx.strokeStyle = '#c8202a'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(W / 2 - 220, 420); ctx.lineTo(W / 2 - 220 + 440 * stP, 420); ctx.stroke();
+        }
+        if (cam.tRel > 0.55) {
+          ctx.fillStyle = '#f2eee3';
+          ctx.font = 'bold 88px Georgia, "Times New Roman", serif';
+          ctx.fillText(beat.line, W / 2 - 14, 560);
+          const tw = ctx.measureText(beat.line).width;
+          ctx.fillStyle = '#c8202a';
+          ctx.fillText('.', W / 2 - 14 + tw / 2 + 12, 560);
+        }
+        ctx.restore();
+      } else if (beat.type === 'TITLE_GLITCH') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13,12,11,0.82)';
+        ctx.fillRect(0, 0, W, H);
+        const glitch = cam.tRel < 0.22;
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 104px Georgia, "Times New Roman", serif';
+        if (glitch) {
+          ctx.fillStyle = 'rgba(0,255,255,0.65)'; ctx.fillText(beat.title, W / 2 - 12, H / 2 - 10);
+          ctx.fillStyle = 'rgba(200,32,42,0.85)'; ctx.fillText(beat.title, W / 2 + 12, H / 2 - 10);
+        } else {
+          ctx.fillStyle = '#c8202a';
+          ctx.fillText(beat.title, W / 2, H / 2 - 10);
+          ctx.fillStyle = '#e9e6dc';
+          ctx.font = 'bold 32px Consolas, "Courier New", monospace';
+          ctx.fillText(beat.sub, W / 2, H / 2 + 80);
+        }
+        ctx.restore();
+      }
+
+      // 5) Drifting Warm Desk Lamp Pool + Moving Shadow Band + Heavy Vignette + Subtle Grain
+      const lamp = ctx.createRadialGradient(W / 2 + Math.sin(t * 0.4) * 140, H / 2 + Math.cos(t * 0.3) * 80, 60, W / 2, H / 2, 1080);
+      lamp.addColorStop(0, 'rgba(255,248,230,0.10)');
+      lamp.addColorStop(0.55, 'rgba(0,0,0,0)');
+      lamp.addColorStop(1, 'rgba(0,0,0,0.62)');
+      ctx.fillStyle = lamp;
+      ctx.fillRect(0, 0, W, H);
+
+      // Slow ceiling-fan shadow sweep
+      const bandX = ((t * 180) % (W + 600)) - 300;
+      const sg = ctx.createLinearGradient(bandX - 180, 0, bandX + 180, 0);
+      sg.addColorStop(0, 'rgba(0,0,0,0)');
+      sg.addColorStop(0.5, 'rgba(0,0,0,0.12)');
+      sg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, 0, W, H);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,2212 @@
+{
+  "screens": [
+    {
+      "filename": "windows__desktop.png",
+      "source_frame": "crop_003.png",
+      "source_timestamp": 1.0,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Windows > Desktop",
+      "status": "CLEAN",
+      "notes": "Clean Windows 11 desktop & taskbar",
+      "pii_warnings": [],
+      "ui_elements": []
+    },
+    {
+      "filename": "file-explorer__documents.png",
+      "source_frame": "crop_012.png",
+      "source_timestamp": 5.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "File Explorer > Documents",
+      "status": "CLEAN",
+      "notes": "Clean File Explorer before extensions; cursor in blank area inpainted",
+      "pii_warnings": [
+        "File names visible (Budget, Invoice.pdf, Notes, Report, Song, Vacation)"
+      ],
+      "ui_elements": [
+        {
+          "text": "'CQ,'202S",
+          "x": 376,
+          "y": 120,
+          "w": 38,
+          "h": 6
+        },
+        {
+          "text": "10/21/2026 11:52",
+          "x": 376,
+          "y": 141,
+          "w": 54,
+          "h": 7
+        },
+        {
+          "text": "10/192026",
+          "x": 376,
+          "y": 182,
+          "w": 37,
+          "h": 7
+        },
+        {
+          "text": "'On 212026",
+          "x": 376,
+          "y": 224,
+          "w": 37,
+          "h": 7
+        }
+      ]
+    },
+    {
+      "filename": "file-explorer__view__show.png",
+      "source_frame": "crop_020.png",
+      "source_timestamp": 9.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "File Explorer > View > Show",
+      "status": "DIRTY",
+      "notes": "DIRTY: Cursor overlaps 'File name extensions' target & menu is zoomed/cropped",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Small icons",
+          "x": 131,
+          "y": 0,
+          "w": 64,
+          "h": 10
+        },
+        {
+          "text": "List",
+          "x": 131,
+          "y": 31,
+          "w": 19,
+          "h": 10
+        },
+        {
+          "text": "Details",
+          "x": 131,
+          "y": 62,
+          "w": 39,
+          "h": 10
+        },
+        {
+          "text": "Tiles",
+          "x": 131,
+          "y": 93,
+          "w": 25,
+          "h": 11
+        },
+        {
+          "text": "Content",
+          "x": 131,
+          "y": 125,
+          "w": 46,
+          "h": 10
+        },
+        {
+          "text": "Compact view",
+          "x": 131,
+          "y": 166,
+          "w": 81,
+          "h": 14
+        },
+        {
+          "text": "48 KB",
+          "x": 380,
+          "y": 50,
+          "w": 33,
+          "h": 10
+        },
+        {
+          "text": "6,912 KB",
+          "x": 380,
+          "y": 86,
+          "w": 47,
+          "h": 12
+        },
+        {
+          "text": "3,288 KB",
+          "x": 381,
+          "y": 121,
+          "w": 49,
+          "h": 12
+        },
+        {
+          "text": "Navigation pane",
+          "x": 356,
+          "y": 197,
+          "w": 94,
+          "h": 14
+        },
+        {
+          "text": "Details pane",
+          "x": 356,
+          "y": 228,
+          "w": 70,
+          "h": 14
+        },
+        {
+          "text": "Preview pane",
+          "x": 356,
+          "y": 260,
+          "w": 76,
+          "h": 14
+        },
+        {
+          "text": "Item check boxes",
+          "x": 356,
+          "y": 300,
+          "w": 98,
+          "h": 11
+        },
+        {
+          "text": "File name",
+          "x": 356,
+          "y": 332,
+          "w": 56,
+          "h": 10
+        },
+        {
+          "text": "Hidden items",
+          "x": 356,
+          "y": 363,
+          "w": 76,
+          "h": 11
+        },
+        {
+          "text": "stons",
+          "x": 449,
+          "y": 335,
+          "w": 29,
+          "h": 7
+        }
+      ]
+    },
+    {
+      "filename": "file-explorer__documents__extensions.png",
+      "source_frame": "crop_024.png",
+      "source_timestamp": 11.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "File Explorer > Documents (Extensions On)",
+      "status": "CLEAN",
+      "notes": "Clean File Explorer showing extensions without red creator overlay",
+      "pii_warnings": [
+        "File names visible (Budget.xlsx, Invoice.pdf.exe, Notes.txt, Report.docx, Song.mp3, Vacation.jpg)"
+      ],
+      "ui_elements": [
+        {
+          "text": "Home",
+          "x": 21,
+          "y": 100,
+          "w": 27,
+          "h": 8
+        },
+        {
+          "text": "Gallery",
+          "x": 21,
+          "y": 124,
+          "w": 31,
+          "h": 10
+        },
+        {
+          "text": "Desktop",
+          "x": 21,
+          "y": 160,
+          "w": 37,
+          "h": 10
+        },
+        {
+          "text": "o ads",
+          "x": 50,
+          "y": 184,
+          "w": 21,
+          "h": 8
+        },
+        {
+          "text": "pictures",
+          "x": 21,
+          "y": 233,
+          "w": 35,
+          "h": 9
+        },
+        {
+          "text": "Music",
+          "x": 21,
+          "y": 259,
+          "w": 26,
+          "h": 8
+        },
+        {
+          "text": "Documents",
+          "x": 103,
+          "y": 28,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "text": "Name",
+          "x": 142,
+          "y": 95,
+          "w": 27,
+          "h": 8
+        },
+        {
+          "text": "Notestxt",
+          "x": 165,
+          "y": 180,
+          "w": 41,
+          "h": 9
+        },
+        {
+          "text": "Re ocx",
+          "x": 165,
+          "y": 208,
+          "w": 54,
+          "h": 8
+        },
+        {
+          "text": "S O ng.mp3",
+          "x": 165,
+          "y": 236,
+          "w": 46,
+          "h": 11
+        },
+        {
+          "text": "u sort \u2022",
+          "x": 278,
+          "y": 62,
+          "w": 41,
+          "h": 8
+        },
+        {
+          "text": "Date modified",
+          "x": 407,
+          "y": 95,
+          "w": 64,
+          "h": 8
+        },
+        {
+          "text": "10/02/2026 9:14 AM",
+          "x": 406,
+          "y": 124,
+          "w": 89,
+          "h": 9
+        },
+        {
+          "text": "10/21/2026 11:52 PM",
+          "x": 406,
+          "y": 152,
+          "w": 90,
+          "h": 9
+        },
+        {
+          "text": "09/2g/2026 4:02 PM",
+          "x": 406,
+          "y": 180,
+          "w": 92,
+          "h": 9
+        },
+        {
+          "text": "10/15/2026 2\u2022.37 PM",
+          "x": 406,
+          "y": 208,
+          "w": 88,
+          "h": 9
+        },
+        {
+          "text": "08/30/2026 820 PM",
+          "x": 406,
+          "y": 236,
+          "w": 92,
+          "h": 9
+        },
+        {
+          "text": "10/12/2026 6:41 PM",
+          "x": 406,
+          "y": 264,
+          "w": 87,
+          "h": 9
+        },
+        {
+          "text": "Q Search me nts",
+          "x": 500,
+          "y": 27,
+          "w": 98,
+          "h": 9
+        },
+        {
+          "text": "31",
+          "x": 572,
+          "y": 124,
+          "w": 8,
+          "h": 8
+        },
+        {
+          "text": "1,406 KB",
+          "x": 571,
+          "y": 152,
+          "w": 38,
+          "h": 9
+        },
+        {
+          "text": "48 kg",
+          "x": 571,
+          "y": 208,
+          "w": 26,
+          "h": 8
+        },
+        {
+          "text": "6.912 KB",
+          "x": 571,
+          "y": 236,
+          "w": 38,
+          "h": 9
+        },
+        {
+          "text": "3.28B Kg",
+          "x": 572,
+          "y": 264,
+          "w": 38,
+          "h": 9
+        }
+      ]
+    },
+    {
+      "filename": "notepad__grocery-list.png",
+      "source_frame": "crop_031.png",
+      "source_timestamp": 15.0,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Notepad > Grocery list",
+      "status": "CLEAN",
+      "notes": "Clean Notepad window; cursor in blank area inpainted",
+      "pii_warnings": [],
+      "ui_elements": []
+    },
+    {
+      "filename": "clipboard__turn-on.png",
+      "source_frame": "crop_036.png",
+      "source_timestamp": 17.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Clipboard > Turn on",
+      "status": "DIRTY",
+      "notes": "DIRTY: Creator-added 'Win + V' keycap overlay at bottom",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Clipboard history",
+          "x": 262,
+          "y": 60,
+          "w": 83,
+          "h": 12
+        },
+        {
+          "text": "Clipboard history is Off",
+          "x": 316,
+          "y": 161,
+          "w": 119,
+          "h": 13
+        },
+        {
+          "text": "rum it to things copy.",
+          "x": 294,
+          "y": 183,
+          "w": 162,
+          "h": 10
+        },
+        {
+          "text": "to again.",
+          "x": 357,
+          "y": 194,
+          "w": 62,
+          "h": 11
+        },
+        {
+          "text": "Win",
+          "x": 197,
+          "y": 329,
+          "w": 81,
+          "h": 34
+        }
+      ]
+    },
+    {
+      "filename": "clipboard__history.png",
+      "source_frame": "crop_042.png",
+      "source_timestamp": 20.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Clipboard > History",
+      "status": "CLEAN",
+      "notes": "Clean Win + V Clipboard history popup",
+      "pii_warnings": [
+        "Phone number (+1 555 0142 2290), URL, and Flight AB 2041 visible"
+      ],
+      "ui_elements": [
+        {
+          "text": "GIF",
+          "x": 238,
+          "y": 34,
+          "w": 20,
+          "h": 11
+        },
+        {
+          "text": "Clipboard history",
+          "x": 166,
+          "y": 76,
+          "w": 118,
+          "h": 16
+        },
+        {
+          "text": "+1 555 0142 2290",
+          "x": 179,
+          "y": 140,
+          "w": 106,
+          "h": 11
+        },
+        {
+          "text": "https://example.com/recipes/lasagna",
+          "x": 179,
+          "y": 205,
+          "w": 228,
+          "h": 15
+        },
+        {
+          "text": "Flight AB 2041 Gate 23",
+          "x": 179,
+          "y": 270,
+          "w": 145,
+          "h": 14
+        },
+        {
+          "text": "Clear all",
+          "x": 441,
+          "y": 76,
+          "w": 45,
+          "h": 10
+        }
+      ]
+    },
+    {
+      "filename": "start-menu__recommended.png",
+      "source_frame": "crop_047.png",
+      "source_timestamp": 23.0,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Start Menu > Recommended",
+      "status": "DIRTY",
+      "notes": "DIRTY: Creator-added red highlight box around Recommended section",
+      "pii_warnings": [
+        "Username 'Alex' visible at bottom-left"
+      ],
+      "ui_elements": [
+        {
+          "text": "Clock",
+          "x": 134,
+          "y": 64,
+          "w": 27,
+          "h": 8
+        },
+        {
+          "text": "Weather",
+          "x": 198,
+          "y": 64,
+          "w": 41,
+          "h": 8
+        },
+        {
+          "text": "Music",
+          "x": 276,
+          "y": 64,
+          "w": 28,
+          "h": 8
+        },
+        {
+          "text": "Maps",
+          "x": 420,
+          "y": 64,
+          "w": 26,
+          "h": 11
+        },
+        {
+          "text": "Puzzle Kingdom",
+          "x": 382,
+          "y": 167,
+          "w": 90,
+          "h": 13
+        },
+        {
+          "text": "Pro m Ot ed",
+          "x": 381,
+          "y": 184,
+          "w": 51,
+          "h": 8
+        },
+        {
+          "text": "Budget.xlsx",
+          "x": 382,
+          "y": 229,
+          "w": 64,
+          "h": 13
+        },
+        {
+          "text": "Recently opened",
+          "x": 382,
+          "y": 245,
+          "w": 79,
+          "h": 11
+        },
+        {
+          "text": "Try something new",
+          "x": 381,
+          "y": 307,
+          "w": 91,
+          "h": 11
+        },
+        {
+          "text": "Paint",
+          "x": 493,
+          "y": 64,
+          "w": 24,
+          "h": 8
+        },
+        {
+          "text": "More",
+          "x": 487,
+          "y": 120,
+          "w": 26,
+          "h": 9
+        },
+        {
+          "text": "Recommended",
+          "x": 124,
+          "y": 120,
+          "w": 91,
+          "h": 10
+        },
+        {
+          "text": "Photo Studio Pro",
+          "x": 168,
+          "y": 167,
+          "w": 96,
+          "h": 10
+        },
+        {
+          "text": "P moted",
+          "x": 168,
+          "y": 184,
+          "w": 50,
+          "h": 8
+        },
+        {
+          "text": "Get started",
+          "x": 168,
+          "y": 229,
+          "w": 62,
+          "h": 10
+        },
+        {
+          "text": "Welcome to Windows",
+          "x": 168,
+          "y": 245,
+          "w": 105,
+          "h": 9
+        },
+        {
+          "text": "Streamline Music",
+          "x": 168,
+          "y": 290,
+          "w": 96,
+          "h": 10
+        },
+        {
+          "text": "Pro m Oted",
+          "x": 168,
+          "y": 307,
+          "w": 50,
+          "h": 9
+        },
+        {
+          "text": "Alex",
+          "x": 174,
+          "y": 391,
+          "w": 23,
+          "h": 10
+        }
+      ]
+    },
+    {
+      "filename": "settings__home.png",
+      "source_frame": "crop_058.png",
+      "source_timestamp": 28.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Settings > Home",
+      "status": "CLEAN",
+      "notes": "Clean Settings Home page",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Home",
+          "x": 28,
+          "y": 19,
+          "w": 62,
+          "h": 17
+        },
+        {
+          "text": "o",
+          "x": 43,
+          "y": 76,
+          "w": 17,
+          "h": 17
+        },
+        {
+          "text": "o",
+          "x": 43,
+          "y": 237,
+          "w": 17,
+          "h": 17
+        },
+        {
+          "text": "Recommended settings",
+          "x": 73,
+          "y": 74,
+          "w": 125,
+          "h": 12
+        },
+        {
+          "text": "Recent and commonly used settings",
+          "x": 73,
+          "y": 88,
+          "w": 164,
+          "h": 11
+        },
+        {
+          "text": "Cloud storage",
+          "x": 72,
+          "y": 127,
+          "w": 75,
+          "h": 12
+        },
+        {
+          "text": "Back up and sync your files",
+          "x": 73,
+          "y": 143,
+          "w": 122,
+          "h": 10
+        },
+        {
+          "text": "Bluetooth devices",
+          "x": 73,
+          "y": 181,
+          "w": 94,
+          "h": 9
+        },
+        {
+          "text": "Pair a mouse. keyboard or headphones",
+          "x": 73,
+          "y": 197,
+          "w": 176,
+          "h": 10
+        },
+        {
+          "text": "Personalize your device",
+          "x": 73,
+          "y": 235,
+          "w": 124,
+          "h": 12
+        },
+        {
+          "text": "Background. cobors and themes",
+          "x": 73,
+          "y": 251,
+          "w": 142,
+          "h": 10
+        }
+      ]
+    },
+    {
+      "filename": "settings__personalization__start.png",
+      "source_frame": "crop_056.png",
+      "source_timestamp": 27.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Settings > Personalization > Start",
+      "status": "CLEAN",
+      "notes": "Clean Personalization > Start toggles; cursor in margin inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Personalization >",
+          "x": 19,
+          "y": 17,
+          "w": 168,
+          "h": 19
+        },
+        {
+          "text": "Start",
+          "x": 198,
+          "y": 18,
+          "w": 48,
+          "h": 18
+        },
+        {
+          "text": "o",
+          "x": 34,
+          "y": 76,
+          "w": 17,
+          "h": 17
+        },
+        {
+          "text": "Layout",
+          "x": 64,
+          "y": 81,
+          "w": 36,
+          "h": 12
+        },
+        {
+          "text": "o",
+          "x": 34,
+          "y": 130,
+          "w": 17,
+          "h": 18
+        },
+        {
+          "text": "Show recently added apps",
+          "x": 64,
+          "y": 136,
+          "w": 142,
+          "h": 12
+        },
+        {
+          "text": "O Show most used apps",
+          "x": 34,
+          "y": 185,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "text": "Show recommended files in Start, recent files in File Explorer, and items in Jump Lists",
+          "x": 64,
+          "y": 245,
+          "w": 457,
+          "h": 12
+        },
+        {
+          "text": "o",
+          "x": 34,
+          "y": 294,
+          "w": 17,
+          "h": 18
+        },
+        {
+          "text": "Show recommendations for tips, shortcuts, new apps and more",
+          "x": 64,
+          "y": 300,
+          "w": 344,
+          "h": 12
+        },
+        {
+          "text": "C) Show account-related notifications",
+          "x": 34,
+          "y": 349,
+          "w": 218,
+          "h": 17
+        },
+        {
+          "text": "Default \u2022",
+          "x": 585,
+          "y": 80,
+          "w": 46,
+          "h": 9
+        },
+        {
+          "text": "Off",
+          "x": 561,
+          "y": 300,
+          "w": 17,
+          "h": 9
+        }
+      ]
+    },
+    {
+      "filename": "settings__system__for-developers.png",
+      "source_frame": "crop_064.png",
+      "source_timestamp": 31.5,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Settings > System > For developers",
+      "status": "CLEAN",
+      "notes": "Clean System > For developers (End task toggle); cursor inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "System > For developers",
+          "x": 24,
+          "y": 72,
+          "w": 255,
+          "h": 24
+        },
+        {
+          "text": "Developer Mode",
+          "x": 71,
+          "y": 128,
+          "w": 91,
+          "h": 12
+        },
+        {
+          "text": "Install apps from any Source. including loose files",
+          "x": 71,
+          "y": 144,
+          "w": 227,
+          "h": 11
+        },
+        {
+          "text": "Off",
+          "x": 571,
+          "y": 136,
+          "w": 17,
+          "h": 9
+        },
+        {
+          "text": "Off",
+          "x": 571,
+          "y": 191,
+          "w": 17,
+          "h": 9
+        },
+        {
+          "text": "End task",
+          "x": 71,
+          "y": 183,
+          "w": 45,
+          "h": 10
+        },
+        {
+          "text": "Enable end task in taskbar by right-click",
+          "x": 71,
+          "y": 199,
+          "w": 184,
+          "h": 11
+        },
+        {
+          "text": "File Explorer",
+          "x": 71,
+          "y": 238,
+          "w": 66,
+          "h": 12
+        },
+        {
+          "text": "Change settings for File Explorer",
+          "x": 71,
+          "y": 254,
+          "w": 150,
+          "h": 11
+        },
+        {
+          "text": "Terminal",
+          "x": 70,
+          "y": 292,
+          "w": 46,
+          "h": 10
+        },
+        {
+          "text": "Choose the app that hosts command-Iin",
+          "x": 70,
+          "y": 308,
+          "w": 187,
+          "h": 11
+        },
+        {
+          "text": "PowerShell",
+          "x": 71,
+          "y": 348,
+          "w": 58,
+          "h": 10
+        },
+        {
+          "text": "ps",
+          "x": 278,
+          "y": 311,
+          "w": 10,
+          "h": 8
+        },
+        {
+          "text": "Turn on these settings to run PowerShell scripts",
+          "x": 71,
+          "y": 364,
+          "w": 220,
+          "h": 11
+        }
+      ]
+    },
+    {
+      "filename": "taskbar__end-task.png",
+      "source_frame": "crop_069.png",
+      "source_timestamp": 34.0,
+      "width": 651,
+      "height": 406,
+      "detected_path": "Taskbar > End task",
+      "status": "CLEAN",
+      "notes": "Clean Taskbar right-click menu showing End task; cursor inpainted",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Photo Editor",
+          "x": 294,
+          "y": 232,
+          "w": 68,
+          "h": 10
+        },
+        {
+          "text": "Pin to taskbar",
+          "x": 294,
+          "y": 270,
+          "w": 75,
+          "h": 10
+        },
+        {
+          "text": "End task",
+          "x": 294,
+          "y": 300,
+          "w": 47,
+          "h": 10
+        },
+        {
+          "text": "Close window",
+          "x": 293,
+          "y": 330,
+          "w": 76,
+          "h": 10
+        }
+      ]
+    },
+    {
+      "filename": "run__services-msc.png",
+      "source_frame": "crop_021.png",
+      "source_timestamp": 10.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Run > services.msc",
+      "status": "CLEAN",
+      "notes": "Clean Win+R Run dialog with services.msc",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Run",
+          "x": 93,
+          "y": 189,
+          "w": 35,
+          "h": 17
+        },
+        {
+          "text": "Qpen:",
+          "x": 61,
+          "y": 370,
+          "w": 56,
+          "h": 20
+        },
+        {
+          "text": "x",
+          "x": 648,
+          "y": 188,
+          "w": 18,
+          "h": 18
+        },
+        {
+          "text": "Type the name of a program, folder, document, or",
+          "x": 144,
+          "y": 270,
+          "w": 472,
+          "h": 21
+        },
+        {
+          "text": "Internet resource, and Windows will open it for you.",
+          "x": 145,
+          "y": 298,
+          "w": 482,
+          "h": 22
+        },
+        {
+          "text": "services]",
+          "x": 156,
+          "y": 361,
+          "w": 79,
+          "h": 29
+        },
+        {
+          "text": "services.msc",
+          "x": 159,
+          "y": 402,
+          "w": 113,
+          "h": 17
+        },
+        {
+          "text": "0K",
+          "x": 275,
+          "y": 489,
+          "w": 29,
+          "h": 17
+        },
+        {
+          "text": "Cancel",
+          "x": 412,
+          "y": 489,
+          "w": 61,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-list.png",
+      "source_frame": "crop_029.png",
+      "source_timestamp": 14.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service",
+      "status": "CLEAN",
+      "notes": "Clean Services list showing Geolocation Service Running",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "description.",
+          "x": 0,
+          "y": 53,
+          "w": 107,
+          "h": 22
+        },
+        {
+          "text": "Name",
+          "x": 141,
+          "y": 53,
+          "w": 55,
+          "h": 17
+        },
+        {
+          "text": "Distributed Transaction Coor\u2014",
+          "x": 170,
+          "y": 90,
+          "w": 273,
+          "h": 17
+        },
+        {
+          "text": "Q DNS Client",
+          "x": 137,
+          "y": 117,
+          "w": 132,
+          "h": 28
+        },
+        {
+          "text": "Downloaded Maps Manager",
+          "x": 170,
+          "y": 157,
+          "w": 263,
+          "h": 23
+        },
+        {
+          "text": "Embedded Mode",
+          "x": 170,
+          "y": 191,
+          "w": 160,
+          "h": 17
+        },
+        {
+          "text": "Encrypting File System (EFS)",
+          "x": 170,
+          "y": 224,
+          "w": 255,
+          "h": 23
+        },
+        {
+          "text": "Enterprise App Managemen\u2014",
+          "x": 170,
+          "y": 259,
+          "w": 268,
+          "h": 22
+        },
+        {
+          "text": "Extensible Authentication Pr\u2014",
+          "x": 170,
+          "y": 292,
+          "w": 268,
+          "h": 18
+        },
+        {
+          "text": "File History Service",
+          "x": 170,
+          "y": 326,
+          "w": 172,
+          "h": 23
+        },
+        {
+          "text": "Function Discovery Provider",
+          "x": 170,
+          "y": 360,
+          "w": 257,
+          "h": 22
+        },
+        {
+          "text": "Function Discovery Resourc",
+          "x": 170,
+          "y": 394,
+          "w": 265,
+          "h": 22
+        },
+        {
+          "text": "GameDVR and Broadcast",
+          "x": 169,
+          "y": 427,
+          "w": 229,
+          "h": 18
+        },
+        {
+          "text": "Gamelnput Service",
+          "x": 169,
+          "y": 462,
+          "w": 173,
+          "h": 21
+        },
+        {
+          "text": "Geolocation Service",
+          "x": 169,
+          "y": 495,
+          "w": 182,
+          "h": 17
+        },
+        {
+          "text": "Google Chrome Elevation Se\u2014",
+          "x": 169,
+          "y": 529,
+          "w": 274,
+          "h": 22
+        },
+        {
+          "text": "Google Updater Internal Ser\u2014",
+          "x": 169,
+          "y": 562,
+          "w": 269,
+          "h": 23
+        },
+        {
+          "text": "Google Updater Service (Go\u2014",
+          "x": 169,
+          "y": 596,
+          "w": 266,
+          "h": 23
+        },
+        {
+          "text": "GraphicsPerfSvc",
+          "x": 169,
+          "y": 630,
+          "w": 146,
+          "h": 22
+        },
+        {
+          "text": "Group Policy Client",
+          "x": 169,
+          "y": 664,
+          "w": 176,
+          "h": 22
+        },
+        {
+          "text": "Hotpatch Monitoring Service",
+          "x": 170,
+          "y": 697,
+          "w": 266,
+          "h": 23
+        },
+        {
+          "text": "Description",
+          "x": 461,
+          "y": 53,
+          "w": 104,
+          "h": 22
+        },
+        {
+          "text": "Coordinates",
+          "x": 460,
+          "y": 90,
+          "w": 112,
+          "h": 17
+        },
+        {
+          "text": "The DNS",
+          "x": 460,
+          "y": 123,
+          "w": 81,
+          "h": 18
+        },
+        {
+          "text": "Windows ser\u2014",
+          "x": 460,
+          "y": 157,
+          "w": 129,
+          "h": 18
+        },
+        {
+          "text": "The EmbedcL",
+          "x": 460,
+          "y": 191,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "Provides the\u2014",
+          "x": 461,
+          "y": 225,
+          "w": 125,
+          "h": 17
+        },
+        {
+          "text": "Enables ente\u2014",
+          "x": 461,
+          "y": 258,
+          "w": 128,
+          "h": 18
+        },
+        {
+          "text": "The Extensib\u2014",
+          "x": 460,
+          "y": 292,
+          "w": 127,
+          "h": 18
+        },
+        {
+          "text": "Protects user\u2014",
+          "x": 461,
+          "y": 327,
+          "w": 128,
+          "h": 17
+        },
+        {
+          "text": "The FDPHOS-",
+          "x": 460,
+          "y": 360,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "Publishes thie",
+          "x": 461,
+          "y": 394,
+          "w": 127,
+          "h": 17
+        },
+        {
+          "text": "This user ser\u2014",
+          "x": 460,
+          "y": 427,
+          "w": 126,
+          "h": 18
+        },
+        {
+          "text": "Enables key.",
+          "x": 461,
+          "y": 461,
+          "w": 119,
+          "h": 23
+        },
+        {
+          "text": "This service \u2014",
+          "x": 460,
+          "y": 495,
+          "w": 122,
+          "h": 17
+        },
+        {
+          "text": "Provides enc\u2014",
+          "x": 461,
+          "y": 529,
+          "w": 126,
+          "h": 17
+        },
+        {
+          "text": "Keeps your",
+          "x": 461,
+          "y": 563,
+          "w": 103,
+          "h": 22
+        },
+        {
+          "text": "Keeps your",
+          "x": 461,
+          "y": 597,
+          "w": 103,
+          "h": 22
+        },
+        {
+          "text": "Graphics per\u2014",
+          "x": 460,
+          "y": 630,
+          "w": 127,
+          "h": 22
+        },
+        {
+          "text": "The service i\u2014",
+          "x": 460,
+          "y": 664,
+          "w": 124,
+          "h": 17
+        },
+        {
+          "text": "Monitors Ho\u2014",
+          "x": 461,
+          "y": 698,
+          "w": 128,
+          "h": 17
+        },
+        {
+          "text": "Status",
+          "x": 614,
+          "y": 53,
+          "w": 56,
+          "h": 17
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 124,
+          "w": 78,
+          "h": 22
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 495,
+          "w": 79,
+          "h": 23
+        },
+        {
+          "text": "Running",
+          "x": 614,
+          "y": 664,
+          "w": 78,
+          "h": 22
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-properties-running.png",
+      "source_frame": "crop_004.png",
+      "source_timestamp": 1.5,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service > Properties (Running)",
+      "status": "CLEAN",
+      "notes": "Geolocation Service Properties (lfsvc) Running",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Geolocation Service Properties (Local Computer)",
+          "x": 62,
+          "y": 14,
+          "w": 402,
+          "h": 19
+        },
+        {
+          "text": "(>neral Remv\u2022ety DependenOs",
+          "x": 70,
+          "y": 65,
+          "w": 351,
+          "h": 21
+        },
+        {
+          "text": "x",
+          "x": 650,
+          "y": 14,
+          "w": 17,
+          "h": 17
+        },
+        {
+          "text": "Di",
+          "x": 697,
+          "y": 91,
+          "w": 16,
+          "h": 15
+        },
+        {
+          "text": "narre:",
+          "x": 139,
+          "y": 123,
+          "w": 47,
+          "h": 10
+        },
+        {
+          "text": "D#by nart\u2022:",
+          "x": 81,
+          "y": 156,
+          "w": 105,
+          "h": 19
+        },
+        {
+          "text": "Path to",
+          "x": 81,
+          "y": 272,
+          "w": 54,
+          "h": 14
+        },
+        {
+          "text": "9artup tpe:",
+          "x": 81,
+          "y": 341,
+          "w": 94,
+          "h": 18
+        },
+        {
+          "text": "Geobc*tbn",
+          "x": 223,
+          "y": 157,
+          "w": 88,
+          "h": 14
+        },
+        {
+          "text": "rmnaors the ament of the",
+          "x": 314,
+          "y": 199,
+          "w": 256,
+          "h": 14
+        },
+        {
+          "text": "and manages geofen\u00e6s (a geographO",
+          "x": 281,
+          "y": 220,
+          "w": 304,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 229,
+          "y": 343,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Runnilg",
+          "x": 223,
+          "y": 447,
+          "w": 63,
+          "h": 18
+        },
+        {
+          "text": "Pause",
+          "x": 410,
+          "y": 493,
+          "w": 46,
+          "h": 14
+        },
+        {
+          "text": "You an the",
+          "x": 81,
+          "y": 538,
+          "w": 146,
+          "h": 15
+        },
+        {
+          "text": "from hem.",
+          "x": 80,
+          "y": 559,
+          "w": 76,
+          "h": 14
+        },
+        {
+          "text": "Stott pat srnet\u00abs",
+          "x": 82,
+          "y": 604,
+          "w": 120,
+          "h": 18
+        },
+        {
+          "text": "par.rr\u2022ters that apply when you the",
+          "x": 269,
+          "y": 538,
+          "w": 303,
+          "h": 19
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-properties-stopped.png",
+      "source_frame": "crop_049.png",
+      "source_timestamp": 24.0,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service > Properties (Stopped)",
+      "status": "CLEAN",
+      "notes": "Geolocation Service Properties Stopped",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "Geolocation Service Properties (Local Computer)",
+          "x": 62,
+          "y": 14,
+          "w": 402,
+          "h": 19
+        },
+        {
+          "text": "nan.",
+          "x": 139,
+          "y": 123,
+          "w": 47,
+          "h": 10
+        },
+        {
+          "text": "D#by nan\u2022:",
+          "x": 81,
+          "y": 156,
+          "w": 105,
+          "h": 19
+        },
+        {
+          "text": "\u2022phi",
+          "x": 0,
+          "y": 192,
+          "w": 33,
+          "h": 19
+        },
+        {
+          "text": "nts).",
+          "x": 0,
+          "y": 216,
+          "w": 34,
+          "h": 17
+        },
+        {
+          "text": "licat\u2022",
+          "x": 0,
+          "y": 239,
+          "w": 38,
+          "h": 15
+        },
+        {
+          "text": "Remv\u2022ery Deperderos",
+          "x": 222,
+          "y": 68,
+          "w": 199,
+          "h": 18
+        },
+        {
+          "text": "rsvc",
+          "x": 223,
+          "y": 119,
+          "w": 32,
+          "h": 14
+        },
+        {
+          "text": "Servo",
+          "x": 316,
+          "y": 157,
+          "w": 54,
+          "h": 14
+        },
+        {
+          "text": "wrvo rmntors the aarrent of the",
+          "x": 259,
+          "y": 199,
+          "w": 311,
+          "h": 14
+        },
+        {
+          "text": "and rranages geofences (a geographml",
+          "x": 281,
+          "y": 220,
+          "w": 304,
+          "h": 18
+        },
+        {
+          "text": "Path to",
+          "x": 81,
+          "y": 272,
+          "w": 54,
+          "h": 14
+        },
+        {
+          "text": "-k netsvsRedU\u2022edonQjard -p",
+          "x": 342,
+          "y": 297,
+          "w": 222,
+          "h": 18
+        },
+        {
+          "text": "Qartup two:",
+          "x": 81,
+          "y": 341,
+          "w": 94,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 229,
+          "y": 343,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "\u2022opped",
+          "x": 223,
+          "y": 447,
+          "w": 63,
+          "h": 17
+        },
+        {
+          "text": "Pau\u00e6",
+          "x": 410,
+          "y": 493,
+          "w": 46,
+          "h": 13
+        },
+        {
+          "text": "You an the start that apply when you the ser.'O",
+          "x": 81,
+          "y": 538,
+          "w": 546,
+          "h": 19
+        },
+        {
+          "text": "from hem.",
+          "x": 80,
+          "y": 559,
+          "w": 76,
+          "h": 14
+        },
+        {
+          "text": "Qart parart.tem:",
+          "x": 81,
+          "y": 605,
+          "w": 127,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "filename": "services__geolocation-disabled.png",
+      "source_frame": "crop_076.png",
+      "source_timestamp": 37.5,
+      "width": 720,
+      "height": 720,
+      "detected_path": "Services > Geolocation Service (Disabled)",
+      "status": "CLEAN",
+      "notes": "Clean Services list showing Geolocation Service Disabled",
+      "pii_warnings": [],
+      "ui_elements": [
+        {
+          "text": "'rs the current",
+          "x": 0,
+          "y": 163,
+          "w": 107,
+          "h": 14
+        },
+        {
+          "text": "em and manage",
+          "x": 0,
+          "y": 185,
+          "w": 133,
+          "h": 18
+        },
+        {
+          "text": "\u2022aphical location",
+          "x": 0,
+          "y": 206,
+          "w": 124,
+          "h": 18
+        },
+        {
+          "text": ">nts). If you turn",
+          "x": 0,
+          "y": 228,
+          "w": 126,
+          "h": 18
+        },
+        {
+          "text": "'lications will be",
+          "x": 0,
+          "y": 250,
+          "w": 122,
+          "h": 14
+        },
+        {
+          "text": "ceive notifications",
+          "x": 0,
+          "y": 271,
+          "w": 137,
+          "h": 15
+        },
+        {
+          "text": "geofences.",
+          "x": 0,
+          "y": 293,
+          "w": 80,
+          "h": 19
+        },
+        {
+          "text": "Narne",
+          "x": 165,
+          "y": 94,
+          "w": 45,
+          "h": 14
+        },
+        {
+          "text": "Transaction Coor\u2014",
+          "x": 276,
+          "y": 124,
+          "w": 135,
+          "h": 14
+        },
+        {
+          "text": "Coordinates \u2014",
+          "x": 425,
+          "y": 124,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Client",
+          "x": 225,
+          "y": 151,
+          "w": 44,
+          "h": 15
+        },
+        {
+          "text": "The DNS cli-",
+          "x": 425,
+          "y": 151,
+          "w": 97,
+          "h": 15
+        },
+        {
+          "text": "Maps Manager",
+          "x": 288,
+          "y": 179,
+          "w": 115,
+          "h": 18
+        },
+        {
+          "text": "Windows ser\u2014",
+          "x": 425,
+          "y": 179,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Mode",
+          "x": 274,
+          "y": 206,
+          "w": 45,
+          "h": 15
+        },
+        {
+          "text": "The Embedd\u2014",
+          "x": 424,
+          "y": 206,
+          "w": 104,
+          "h": 15
+        },
+        {
+          "text": "Qt Encrypting File System (EFS)",
+          "x": 162,
+          "y": 232,
+          "w": 235,
+          "h": 20
+        },
+        {
+          "text": "Provides the\u2014",
+          "x": 425,
+          "y": 234,
+          "w": 102,
+          "h": 14
+        },
+        {
+          "text": "Enables ente\u2014",
+          "x": 425,
+          "y": 261,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Enterprise App Managemen\u2014",
+          "x": 188,
+          "y": 262,
+          "w": 219,
+          "h": 18
+        },
+        {
+          "text": "Extensible Authentication Pr\u2014",
+          "x": 188,
+          "y": 288,
+          "w": 219,
+          "h": 15
+        },
+        {
+          "text": "The Extensib\u2014",
+          "x": 424,
+          "y": 289,
+          "w": 104,
+          "h": 14
+        },
+        {
+          "text": "File History Service",
+          "x": 189,
+          "y": 316,
+          "w": 140,
+          "h": 18
+        },
+        {
+          "text": "Protects user\u2014",
+          "x": 425,
+          "y": 317,
+          "w": 105,
+          "h": 13
+        },
+        {
+          "text": "Function Discovery Provider \u2014 The FDPHOS\u2014",
+          "x": 189,
+          "y": 344,
+          "w": 339,
+          "h": 18
+        },
+        {
+          "text": "Function Discovery Resourc",
+          "x": 189,
+          "y": 371,
+          "w": 215,
+          "h": 18
+        },
+        {
+          "text": "Publishes thi\u2014",
+          "x": 425,
+          "y": 371,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "GameDVR and Broadcast Us\u2014",
+          "x": 188,
+          "y": 398,
+          "w": 219,
+          "h": 15
+        },
+        {
+          "text": "This user sc",
+          "x": 425,
+          "y": 398,
+          "w": 102,
+          "h": 15
+        },
+        {
+          "text": "Gamelnput Service",
+          "x": 188,
+          "y": 426,
+          "w": 141,
+          "h": 18
+        },
+        {
+          "text": "Enables key-",
+          "x": 426,
+          "y": 426,
+          "w": 96,
+          "h": 18
+        },
+        {
+          "text": "Geolocation Service",
+          "x": 189,
+          "y": 454,
+          "w": 146,
+          "h": 13
+        },
+        {
+          "text": "This servjce -",
+          "x": 426,
+          "y": 454,
+          "w": 97,
+          "h": 13
+        },
+        {
+          "text": "Google Chrorne Elevation Se\u2014",
+          "x": 188,
+          "y": 481,
+          "w": 223,
+          "h": 19
+        },
+        {
+          "text": "Provid\u00e6 enc\u2014",
+          "x": 425,
+          "y": 482,
+          "w": 103,
+          "h": 13
+        },
+        {
+          "text": "Google Updater Internal",
+          "x": 188,
+          "y": 508,
+          "w": 181,
+          "h": 19
+        },
+        {
+          "text": "Keeps your \u2014",
+          "x": 425,
+          "y": 509,
+          "w": 97,
+          "h": 18
+        },
+        {
+          "text": "Google Updater Service (Go.",
+          "x": 188,
+          "y": 536,
+          "w": 216,
+          "h": 18
+        },
+        {
+          "text": "Keeps your",
+          "x": 425,
+          "y": 536,
+          "w": 85,
+          "h": 18
+        },
+        {
+          "text": "Q GraphicsPerfSvc",
+          "x": 162,
+          "y": 559,
+          "w": 145,
+          "h": 22
+        },
+        {
+          "text": "Graphics per\u2014",
+          "x": 425,
+          "y": 564,
+          "w": 103,
+          "h": 17
+        },
+        {
+          "text": "Group Policy\u2022 Client",
+          "x": 188,
+          "y": 591,
+          "w": 143,
+          "h": 18
+        },
+        {
+          "text": "The service i\u2014",
+          "x": 425,
+          "y": 591,
+          "w": 100,
+          "h": 14
+        },
+        {
+          "text": "Hotpatch Monitoring Service",
+          "x": 189,
+          "y": 618,
+          "w": 217,
+          "h": 19
+        },
+        {
+          "text": "Monitors",
+          "x": 425,
+          "y": 619,
+          "w": 69,
+          "h": 13
+        },
+        {
+          "text": "Interface Device Ser\u2022v\u2014",
+          "x": 248,
+          "y": 645,
+          "w": 163,
+          "h": 15
+        },
+        {
+          "text": "ktivates an\u2014",
+          "x": 425,
+          "y": 646,
+          "w": 99,
+          "h": 14
+        },
+        {
+          "text": "Provid\u00e6 an i\u2014",
+          "x": 425,
+          "y": 673,
+          "w": 105,
+          "h": 15
+        },
+        {
+          "text": "Host Service",
+          "x": 214,
+          "y": 674,
+          "w": 92,
+          "h": 14
+        },
+        {
+          "text": "I-Wper-V Data Exchange Setv\u2014",
+          "x": 189,
+          "y": 701,
+          "w": 221,
+          "h": 18
+        },
+        {
+          "text": "Provides a m\u2014",
+          "x": 425,
+          "y": 701,
+          "w": 105,
+          "h": 14
+        },
+        {
+          "text": "Status",
+          "x": 550,
+          "y": 94,
+          "w": 46,
+          "h": 14
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 152,
+          "w": 64,
+          "h": 18
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 591,
+          "w": 64,
+          "h": 19
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 646,
+          "w": 64,
+          "h": 19
+        },
+        {
+          "text": "Running",
+          "x": 550,
+          "y": 674,
+          "w": 64,
+          "h": 18
+        },
+        {
+          "text": "Startup T",
+          "x": 643,
+          "y": 94,
+          "w": 69,
+          "h": 18
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 124,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Auto",
+          "x": 643,
+          "y": 152,
+          "w": 36,
+          "h": 13
+        },
+        {
+          "text": "Disabled",
+          "x": 644,
+          "y": 179,
+          "w": 64,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 206,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 234,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 288,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 316,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 371,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 426,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Disabled",
+          "x": 644,
+          "y": 454,
+          "w": 63,
+          "h": 13
+        },
+        {
+          "text": "Automati",
+          "x": 643,
+          "y": 509,
+          "w": 69,
+          "h": 13
+        },
+        {
+          "text": "Automati",
+          "x": 643,
+          "y": 537,
+          "w": 69,
+          "h": 13
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 563,
+          "w": 56,
+          "h": 15
+        },
+        {
+          "text": "Automati",
+          "x": 643,
+          "y": 592,
+          "w": 69,
+          "h": 13
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 618,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 646,
+          "w": 56,
+          "h": 14
+        },
+        {
+          "text": "Manual",
+          "x": 644,
+          "y": 673,
+          "w": 56,
+          "h": 15
+        }
+      ]
+    }
+  ]
+}

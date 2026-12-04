@@ -1,0 +1,349 @@
+{
+  "output_dir": "E:/Ez_peter/final_output",
+  "videos": [
+    {
+      "slug": "07_god_mode_folder",
+      "title": "Unlock Hidden Windows God Mode Folder - Ez_peter",
+      "pill_tag": "HIDDEN WINDOWS BY EZ_PETER",
+      "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay No Copyright (Vertical)(1080P_60FPS)_3.mp4",
+      "gameplay_start_sec": 140.0,
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "Why are Windows settings buried in ten different menus?!",
+          "step_label": "SETTINGS MAZE",
+          "scene_title": "Tired of Hunting Settings?!",
+          "breadcrumbs": ["Settings", "Control Panel", "Hidden Menus"],
+          "motion": "😤 SETTINGS BURIED EVERYWHERE",
+          "mode": "mock",
+          "hook_icon": "🤯⚙️",
+          "hook_headline": "WINDOWS SETTINGS MAZE?!",
+          "hook_sub": "UNLOCK 200+ TOOLS IN 1 FOLDER"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Because you haven't unlocked Windows God Mode yet, Peter. Microsoft hid over two hundred tools behind one secret folder name.",
+          "step_label": "SECRET FEATURE",
+          "scene_title": "200+ Tools in One Window",
+          "breadcrumbs": ["Desktop", "1 Secret Name", "All Controls"],
+          "motion": "🔓 SECRET MICROSOFT FEATURE",
+          "mode": "mock",
+          "bullets": [
+            "Zero downloads or third-party apps",
+            "Combines 200+ hidden Windows admin tools",
+            "Works on Windows 10 and Windows 11"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "Wait, how do I turn it on without breaking my P C?",
+          "step_label": "STEP 01 · DESKTOP",
+          "scene_title": "Press Ctrl + Shift + N",
+          "breadcrumbs": ["Desktop", "Ctrl + Shift + N", "New Folder"],
+          "motion": "⌨️ CREATE A NEW FOLDER",
+          "mode": "mock",
+          "parallel_keys": ["CTRL", "SHIFT", "N"],
+          "key_words": ["how", "turn", "break"],
+          "bullets": [
+            "Go to your Desktop",
+            "Press Ctrl + Shift + N to make a new folder",
+            "Or right-click Desktop → New → Folder"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Make a new folder on your Desktop and rename it to GodMode dot plus the secret class I D code, then hit Enter.",
+          "step_label": "STEP 02 · RENAME",
+          "scene_title": "Paste the God Mode Code",
+          "breadcrumbs": ["New folder", "Rename", "GodMode.{ED7BA470...}"],
+          "motion": "⚡ FOLDER TRANSFORMS INSTANTLY",
+          "mode": "mock",
+          "remotion_ui": "god_mode_folder"
+        },
+        {
+          "speaker": "stewie",
+          "line": "The icon instantly morphs into a master Control Panel with Power, Network, Disk, and Device tools sorted in one clean list.",
+          "step_label": "STEP 03 · MASTER LIST",
+          "scene_title": "Everything In One Place",
+          "breadcrumbs": ["God Mode", "Categorized", "1-Click Access"],
+          "motion": "🛠️ 200+ SETTINGS UNLOCKED",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "Power plans & sleep timers",
+            "Network & sharing diagnostics",
+            "Storage Spaces & partition tools",
+            "User accounts & device settings"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "Holy crap, it actually worked! Save this video so you don't lose the code and follow for part eight.",
+          "step_label": "GOD MODE ACTIVE",
+          "scene_title": "Save This Code!",
+          "breadcrumbs": ["No Bloat", "100% Built-In", "Save & Follow"],
+          "motion": "✅ SAVE & FOLLOW FOR PART 8",
+          "mode": "mock",
+          "bullets": [
+            "GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}",
+            "100% safe built-in Windows shell shortcut",
+            "Delete the folder anytime to remove"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "08_winget_update_all",
+      "title": "Update Every PC App in 1 Command With Winget - Ez_peter",
+      "pill_tag": "TERMINAL TIPS BY EZ_PETER",
+      "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay Background(1080P_60FPS).mp4",
+      "gameplay_start_sec": 12.0,
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "Stop clicking sketchy update popups for every app on your P C!",
+          "step_label": "APP UPDATE TRAP",
+          "scene_title": "Stop Updating Apps Manually!",
+          "breadcrumbs": ["20 Outdated Apps", "Sketchy Popups", "Slow PC"],
+          "motion": "🚨 STOP FAKE UPDATERS",
+          "mode": "mock",
+          "hook_icon": "⚠️📦",
+          "hook_headline": "OUTDATED PC APPS?!",
+          "hook_sub": "UPDATE ALL IN 1 BUILT-IN COMMAND"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Half those third-party driver and app updaters are pure adware. Windows already includes Microsoft's official package manager called winget.",
+          "step_label": "OFFICIAL TOOL",
+          "scene_title": "Built-In Microsoft Winget",
+          "breadcrumbs": ["Zero Adware", "Microsoft Official", "Winget"],
+          "motion": "🛡️ OFFICIAL WINDOWS UPDATER",
+          "mode": "mock",
+          "bullets": [
+            "Pre-installed on Windows 10 & Windows 11",
+            "Pulls verified installers straight from vendors",
+            "Replaces bloated third-party updater apps"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Press Windows plus X, open Terminal as Administrator, and watch what one tiny line does.",
+          "step_label": "STEP 01 · TERMINAL",
+          "scene_title": "Press Win + X → Terminal",
+          "breadcrumbs": ["Win + X", "Terminal (Admin)", "Ready"],
+          "motion": "⌨️ PRESS WIN + X",
+          "mode": "mock",
+          "parallel_keys": ["⊞ WIN", "X"],
+          "key_words": ["windows", "plus", "x"],
+          "bullets": [
+            "Press Win + X on your keyboard",
+            "Click Terminal (Admin)",
+            "Approve the prompt"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Type winget upgrade dash dash all and hit Enter. Windows scans every app you own and updates them all automatically.",
+          "step_label": "STEP 02 · 1 COMMAND",
+          "scene_title": "Run: winget upgrade --all",
+          "breadcrumbs": ["Terminal", "winget upgrade --all", "Enter"],
+          "motion": "⚡ AUTO-UPDATING ALL APPS",
+          "mode": "mock",
+          "terminal_cmd": "winget upgrade --all"
+        },
+        {
+          "speaker": "peter",
+          "line": "Wait, Chrome, Discord, V L C, and Steam all updated while I just sat here?!",
+          "step_label": "ALL APPS UPDATED",
+          "scene_title": "Hands-Free App Updates!",
+          "breadcrumbs": ["Chrome", "Discord", "VLC", "100% Clean"],
+          "motion": "✅ ZERO SKETCHY INSTALLERS",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "Google Chrome updated automatically",
+            "Discord & Steam patched silently",
+            "VLC & 7-Zip updated with zero bloat"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "That took five seconds! Follow so you never download a fake updater again.",
+          "step_label": "PC PATCHED",
+          "scene_title": "Save This Command!",
+          "breadcrumbs": ["winget upgrade --all", "100% Free", "Follow"],
+          "motion": "🚀 SAVE & FOLLOW",
+          "mode": "mock",
+          "bullets": [
+            "Run once a week to stay patched",
+            "Add --silent to skip installer clicks",
+            "Follow for more clean Windows hacks"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "09_dns_network_reset",
+      "title": "Fix Slow Wi-Fi and Ping Spikes in 3 Commands - Ez_peter",
+      "pill_tag": "NETWORK FIX BY EZ_PETER",
+      "gameplay": "E:/Ez_peter/video-engine/assets/minecraft_bg.mp4",
+      "gameplay_start_sec": 35.0,
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "My Wi-Fi is lagging again and my ping just jumped to five hundred!",
+          "step_label": "WIFI LAG SPIKE",
+          "scene_title": "500 Ping Out of Nowhere?!",
+          "breadcrumbs": ["Lag Spikes", "Broken DNS", "Packet Loss"],
+          "motion": "📶 500 PING LAG SPIKE",
+          "mode": "mock",
+          "hook_icon": "📶🔥",
+          "hook_headline": "500 PING & SLOW WI-FI?!",
+          "hook_sub": "RESET WINDOWS NETWORK IN 3 COMMANDS"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Before you throw your router out the window, Windows caches stale D N S routes and corrupted socket states over time.",
+          "step_label": "ROOT CAUSE",
+          "scene_title": "Stale DNS & Socket Cache",
+          "breadcrumbs": ["Old DNS Cache", "Broken Winsock", "30-Sec Fix"],
+          "motion": "🧠 WHY WI-FI RANDOMLY STALLS",
+          "mode": "mock",
+          "bullets": [
+            "Stale DNS cache sends pages to dead routes",
+            "Corrupted Winsock slows every download",
+            "3 built-in commands wipe it clean"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Press Windows plus R, type C M D, and hold Control plus Shift plus Enter to open Command Prompt as Administrator.",
+          "step_label": "STEP 01 · ADMIN CMD",
+          "scene_title": "Win + R → Ctrl + Shift + Enter",
+          "breadcrumbs": ["Win + R", "cmd", "Ctrl + Shift + Enter"],
+          "motion": "⌨️ LAUNCH ADMIN CMD FAST",
+          "mode": "mock",
+          "parallel_keys": ["CTRL", "SHIFT", "ENTER"],
+          "key_words": ["control", "shift", "enter"],
+          "bullets": [
+            "Press Win + R and type cmd",
+            "Hold Ctrl + Shift + Enter for Admin",
+            "Zero extra apps needed"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Now run three commands: I P config flush D N S, netsh winsock reset, and netsh int I P reset.",
+          "step_label": "STEP 02 · 3 COMMANDS",
+          "scene_title": "Flush DNS & Reset Winsock",
+          "breadcrumbs": ["flushdns", "winsock reset", "int ip reset"],
+          "motion": "⌨️ RUNNING 3 NETWORK RESETS",
+          "mode": "mock",
+          "terminal_cmd": "ipconfig /flushdns\nnetsh winsock reset\nnetsh int ip reset"
+        },
+        {
+          "speaker": "peter",
+          "line": "Rebooted once and my pages load instantly! Save this before your Wi-Fi dies mid-match.",
+          "step_label": "NETWORK CLEAN",
+          "scene_title": "Ping Back to Normal!",
+          "breadcrumbs": ["Fresh DNS", "Clean Sockets", "Follow"],
+          "motion": "✅ LOW PING RESTORED · FOLLOW",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "DNS resolver cache flushed",
+            "Winsock catalog reset to clean state",
+            "TCP/IP stack refreshed after 1 reboot"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "10_4_gaming_fps_settings",
+      "title": "4 Windows Settings Hurting Your Gaming FPS - Ez_peter",
+      "pill_tag": "GAMING FPS BY EZ_PETER",
+      "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay NO COPYRIGHT (Vertical)(1080P_60FPS)_4.mp4",
+      "gameplay_start_sec": 420.0,
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "Why does my expensive gaming P C still stutter in every match?!",
+          "step_label": "FPS DROPS",
+          "scene_title": "PC Stuttering in Games?!",
+          "breadcrumbs": ["Expensive PC", "Micro-Stutter", "4 Hidden Settings"],
+          "motion": "🎮 FIX GAME STUTTERS FAST",
+          "mode": "mock",
+          "hook_icon": "🎮⚡",
+          "hook_headline": "GAMES STUTTERING?!",
+          "hook_sub": "4 WINDOWS SETTINGS TO FIX NOW"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Because Windows ships with power-saving throttles and fake mouse acceleration turned on by default. Fix these four settings right now.",
+          "step_label": "4 PRO TWEAKS",
+          "scene_title": "4 Instant FPS & Aim Fixes",
+          "breadcrumbs": ["Game Mode", "GPU Scheduling", "Raw Aim", "Power Plan"],
+          "motion": "⚡ 4-STEP GAMING OPTIMIZER",
+          "mode": "mock",
+          "remotion_ui": "fps_toggles"
+        },
+        {
+          "speaker": "stewie",
+          "line": "First two: open Gaming settings, turn Game Mode on, then under Graphics turn on Hardware-accelerated G P U scheduling to slash render latency.",
+          "step_label": "SETTINGS 01 & 02",
+          "scene_title": "Game Mode + GPU Scheduling",
+          "breadcrumbs": ["Settings", "Gaming", "Graphics", "Both ON"],
+          "motion": "🚀 LOWER GPU LATENCY",
+          "mode": "mock",
+          "bullets": [
+            "Settings → Gaming → Game Mode: ON",
+            "Settings → System → Display → Graphics",
+            "Hardware-accelerated GPU scheduling: ON"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Third: search Mouse settings, open Additional mouse options, and uncheck Enhance pointer precision. That kills artificial mouse acceleration so your aim stays consistent.",
+          "step_label": "SETTING 03 · RAW AIM",
+          "scene_title": "Turn Off Pointer Precision",
+          "breadcrumbs": ["Mouse Settings", "Pointer Options", "Uncheck Precision"],
+          "motion": "🎯 TRUE 1:1 RAW MOUSE AIM",
+          "mode": "mock",
+          "bullets": [
+            "Open Additional mouse settings → Pointer Options",
+            "Uncheck Enhance pointer precision",
+            "100% consistent muscle memory in shooters"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Fourth: press Windows plus R, open power C F G dot C P L, and switch from Balanced to High performance so Windows stops downclocking mid-fight.",
+          "step_label": "SETTING 04 · POWER",
+          "scene_title": "Win + R → powercfg.cpl",
+          "breadcrumbs": ["Win + R", "powercfg.cpl", "High Performance"],
+          "motion": "🔋 UNLOCK FULL CPU BOOST",
+          "mode": "mock",
+          "terminal_cmd": "powercfg.cpl",
+          "parallel_keys": ["⊞ WIN", "R"],
+          "key_words": ["windows", "plus", "r"]
+        },
+        {
+          "speaker": "peter",
+          "line": "Zero stutters and crispy aim! Save this checklist and follow for more Windows secrets.",
+          "step_label": "FPS LOCKED",
+          "scene_title": "All 4 Gaming Tweaks Done!",
+          "breadcrumbs": ["Game Mode ON", "HAGS ON", "Raw Aim", "High Perf"],
+          "motion": "✅ SMOOTH FPS · FOLLOW",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "Game Mode enabled",
+            "Hardware GPU Scheduling enabled",
+            "Mouse Acceleration turned OFF",
+            "High Performance power plan active"
+          ]
+        }
+      ]
+    }
+  ]
+}

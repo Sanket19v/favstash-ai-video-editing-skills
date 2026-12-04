@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fix Slow Wi-Fi and Ping Spikes in 3 Commands - Ez_peter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, sans-serif; overflow: hidden; }
+    #stage { position: relative; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+    #minecraftBg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; filter: brightness(0.84); }
+    #topArea { position: absolute; top: 40px; left: 40px; width: 1000px; display: flex; flex-direction: column; align-items: center; z-index: 20; }
+    #progressBar { width: 100%; height: 9px; display: flex; gap: 4px; margin-bottom: 16px; }
+    .prog-seg { flex: 1; height: 100%; background: rgba(255,255,255,0.25); border-radius: 4px; overflow: hidden; }
+    .prog-fill { width: 0%; height: 100%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    #pillTag { background: rgba(0,0,0,0.8); backdrop-filter: blur(14px); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: 2px; padding: 5px 22px; border-radius: 20px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2); }
+    #stepLabel { color: #38bdf8; font-size: 24px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+    #sceneTitle { font-size: 46px; font-weight: 900; text-align: center; line-height: 1.1; margin-bottom: 10px; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.95); }
+    #breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(15,23,42,0.85); backdrop-filter: blur(12px); padding: 6px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); }
+    .path-token { background: rgba(255,255,255,0.18); color: #fff; padding: 2px 12px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    .path-arrow { color: #38bdf8; font-size: 18px; }
+    .path-action { background: #4f46e5; color: #fff; padding: 2px 14px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    #showcaseContainer { position: absolute; top: 245px; left: 40px; width: 1000px; height: 700px; z-index: 10; display: flex; align-items: center; justify-content: center; }
+    .showcase-card { width: 100%; height: 100%; background: rgba(248,250,252,0.96); border-radius: 30px; border: 2.5px solid rgba(255,255,255,0.9); box-shadow: 0 30px 70px rgba(0,0,0,0.68); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card-header { height: 52px; background: #fff; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .card-dots { display: flex; gap: 9px; }
+    .card-dot { width: 13px; height: 13px; border-radius: 50%; }
+    .card-title-text { color: #475569; font-size: 16px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .card-badge { padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 900; }
+    .badge-clean { background: #dcfce7; color: #15803d; }
+    .badge-mock { background: #e0e7ff; color: #4338ca; }
+    .card-body { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #edf2f7 100%); }
+    .hook-stage { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #090d16 78%); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .shock-ring { position: absolute; border-radius: 50%; border: 3px solid rgba(239,68,68,0.55); pointer-events: none; }
+    .hook-card { position: relative; z-index: 10; background: rgba(239,68,68,0.16); border: 2.5px solid #ef4444; border-radius: 26px; padding: 34px 48px; text-align: center; box-shadow: 0 0 45px rgba(239,68,68,0.45); }
+    .floating-keys { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 60; background: rgba(15,23,42,0.88); backdrop-filter: blur(14px); padding: 14px 24px; border-radius: 22px; border: 2px solid rgba(129,140,248,0.7); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    .mini-key { min-width: 78px; height: 74px; padding: 0 16px; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #0f172a; box-shadow: 0 8px 0 #cbd5e1; }
+    .mini-key.pressed { transform: translateY(6px); box-shadow: 0 2px 0 #818cf8; background: #4f46e5; color: #fff; }
+    .ss-wrap { position: relative; width: 920px; height: 580px; display: flex; align-items: center; justify-content: center; transform-origin: center center; }
+    .ss-img { width: 920px; height: 580px; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.16); }
+    .hl-ring { position: absolute; border: 4px solid #4f46e5; border-radius: 12px; background: rgba(79,70,229,0.14); box-shadow: 0 0 28px rgba(79,70,229,0.6); pointer-events: none; }
+    .status-pill { position: absolute; top: 22px; right: 22px; background: #4f46e5; color: #fff; font-size: 20px; font-weight: 900; padding: 10px 22px; border-radius: 16px; border: 2px solid #fff; box-shadow: 0 12px 28px rgba(79,70,229,0.45); z-index: 30; }
+    .ui-cursor { position: absolute; width: 40px; height: 40px; z-index: 50; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+    .ui-ripple { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #4f46e5; background: rgba(79,70,229,0.25); z-index: 49; pointer-events: none; }
+    .panel { width: 860px; background: #fff; border-radius: 26px; padding: 34px; border: 2px solid #e2e8f0; box-shadow: 0 20px 45px rgba(15,23,42,0.1); display: flex; flex-direction: column; gap: 20px; }
+    .term { width: 900px; height: 560px; background: #0b0f19; border-radius: 24px; padding: 34px; font-family: 'JetBrains Mono', Consolas, monospace; color: #e2e8f0; font-size: 22px; line-height: 1.65; border: 2px solid #334155; box-shadow: 0 25px 50px rgba(0,0,0,0.35); }
+    #motionBadge { position: absolute; top: 960px; left: 50%; transform: translateX(-50%); z-index: 25; padding: 8px 28px; border-radius: 32px; font-size: 22px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; background: #4f46e5; color: #fff; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 12px 30px rgba(0,0,0,0.65); white-space: nowrap; }
+    #captions { position: absolute; top: 1020px; left: 40px; width: 1000px; height: 160px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px; text-align: center; z-index: 30; }
+    .caption-word { font-size: 56px; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1.1; padding: 6px 18px; border-radius: 20px; display: inline-block; background: rgba(10,10,10,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); }
+    .caption-word.word-active { background: #1a6cf0 !important; color: #fff !important; transform: scale(1.08); border: 2px solid #60a5fa !important; box-shadow: 0 10px 30px rgba(26,108,240,0.65); }
+    .char-layer { position: absolute; bottom: -150px; left: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 15; }
+    #peterImg, #stewieImg { position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px; object-fit: contain; transform-origin: bottom center; filter: drop-shadow(0 25px 35px rgba(0,0,0,0.5)); }
+    #peterImg { transform: translateX(-1200px); }
+    #stewieImg { transform: translateX(1200px); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <img id="minecraftBg" src="assets/bg_frames_09_dns_network_reset/frame_00001.jpg" alt="Minecraft">
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">NETWORK FIX BY EZ_PETER</div>
+      <div id="stepLabel"></div>
+      <div id="sceneTitle"></div>
+      <div id="breadcrumb"></div>
+    </div>
+    <div id="showcaseContainer">
+      <div class="showcase-card">
+        <div class="card-header">
+          <div class="card-dots"><div class="card-dot" style="background:#ff5f56"></div><div class="card-dot" style="background:#ffbd2e"></div><div class="card-dot" style="background:#27c93f"></div></div>
+          <div class="card-title-text" id="cardHeaderTitle">WINDOWS UI</div>
+          <div class="card-badge badge-clean" id="cardSourceBadge">CLEAN</div>
+        </div>
+        <div class="card-body" id="cardBody"></div>
+      </div>
+    </div>
+    <div id="motionBadge"></div>
+    <div id="captions"></div>
+    <div class="char-layer">
+      <img id="peterImg" src="../assets/peter.png" alt="Peter">
+      <img id="stewieImg" src="../assets/stewie.png" alt="Stewie">
+    </div>
+  </div>
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 30.748, "turn_ranges": [{"line_index": 0, "speaker": "peter", "start": 0.0, "speech_end": 3.714, "end": 3.824}, {"line_index": 1, "speaker": "stewie", "start": 3.824, "speech_end": 9.935, "end": 10.045}, {"line_index": 2, "speaker": "stewie", "start": 10.045, "speech_end": 17.113, "end": 17.223}, {"line_index": 3, "speaker": "stewie", "start": 17.223, "speech_end": 24.598, "end": 24.708}, {"line_index": 4, "speaker": "peter", "start": 24.708, "speech_end": 30.638, "end": 30.748}], "chunks": [{"chunk_index": 0, "turn_index": 0, "speaker": "peter", "start": 0.0, "end": 0.619, "display_end": 0.619, "words": [{"text": "My", "global_start": 0.0, "global_end": 0.138}, {"text": "Wi-Fi", "global_start": 0.138, "global_end": 0.481}, {"text": "is", "global_start": 0.481, "global_end": 0.619}]}, {"chunk_index": 1, "turn_index": 0, "speaker": "peter", "start": 0.619, "end": 1.651, "display_end": 1.651, "words": [{"text": "lagging", "global_start": 0.619, "global_end": 1.1}, {"text": "again", "global_start": 1.1, "global_end": 1.444}, {"text": "and", "global_start": 1.444, "global_end": 1.651}]}, {"chunk_index": 2, "turn_index": 0, "speaker": "peter", "start": 1.651, "end": 2.338, "display_end": 2.338, "words": [{"text": "my", "global_start": 1.651, "global_end": 1.788}, {"text": "ping", "global_start": 1.788, "global_end": 2.063}, {"text": "just", "global_start": 2.063, "global_end": 2.338}]}, {"chunk_index": 3, "turn_index": 0, "speaker": "peter", "start": 2.338, "end": 3.164, "display_end": 3.164, "words": [{"text": "jumped", "global_start": 2.338, "global_end": 2.751}, {"text": "to", "global_start": 2.751, "global_end": 2.889}, {"text": "five", "global_start": 2.889, "global_end": 3.164}]}, {"chunk_index": 4, "turn_index": 0, "speaker": "peter", "start": 3.164, "end": 3.714, "display_end": 3.824, "words": [{"text": "hundred!", "global_start": 3.164, "global_end": 3.714}]}, {"chunk_index": 5, "turn_index": 1, "speaker": "stewie", "start": 3.824, "end": 4.706, "display_end": 4.706, "words": [{"text": "Before", "global_start": 3.824, "global_end": 4.202}, {"text": "you", "global_start": 4.202, "global_end": 4.391}, {"text": "throw", "global_start": 4.391, "global_end": 4.706}]}, {"chunk_index": 6, "turn_index": 1, "speaker": "stewie", "start": 4.706, "end": 5.525, "display_end": 5.525, "words": [{"text": "your", "global_start": 4.706, "global_end": 4.958}, {"text": "router", "global_start": 4.958, "global_end": 5.336}, {"text": "out", "global_start": 5.336, "global_end": 5.525}]}, {"chunk_index": 7, "turn_index": 1, "speaker": "stewie", "start": 5.525, "end": 6.596, "display_end": 6.596, "words": [{"text": "the", "global_start": 5.525, "global_end": 5.714}, {"text": "window,", "global_start": 5.714, "global_end": 6.155}, {"text": "Windows", "global_start": 6.155, "global_end": 6.596}]}, {"chunk_index": 8, "turn_index": 1, "speaker": "stewie", "start": 6.596, "end": 7.352, "display_end": 7.352, "words": [{"text": "caches", "global_start": 6.596, "global_end": 6.974}, {"text": "stale", "global_start": 6.974, "global_end": 7.289}, {"text": "D", "global_start": 7.289, "global_end": 7.352}]}, {"chunk_index": 9, "turn_index": 1, "speaker": "stewie", "start": 7.352, "end": 7.856, "display_end": 7.856, "words": [{"text": "N", "global_start": 7.352, "global_end": 7.415}, {"text": "S", "global_start": 7.415, "global_end": 7.478}, {"text": "routes", "global_start": 7.478, "global_end": 7.856}]}, {"chunk_index": 10, "turn_index": 1, "speaker": "stewie", "start": 7.856, "end": 8.99, "display_end": 8.99, "words": [{"text": "and", "global_start": 7.856, "global_end": 8.045}, {"text": "corrupted", "global_start": 8.045, "global_end": 8.612}, {"text": "socket", "global_start": 8.612, "global_end": 8.99}]}, {"chunk_index": 11, "turn_index": 1, "speaker": "stewie", "start": 8.99, "end": 9.935, "display_end": 10.045, "words": [{"text": "states", "global_start": 8.99, "global_end": 9.368}, {"text": "over", "global_start": 9.368, "global_end": 9.62}, {"text": "time.", "global_start": 9.62, "global_end": 9.935}]}, {"chunk_index": 12, "turn_index": 2, "speaker": "stewie", "start": 10.045, "end": 11.261, "display_end": 11.261, "words": [{"text": "Press", "global_start": 10.045, "global_end": 10.425}, {"text": "Windows", "global_start": 10.425, "global_end": 10.957}, {"text": "plus", "global_start": 10.957, "global_end": 11.261}]}, {"chunk_index": 13, "turn_index": 2, "speaker": "stewie", "start": 11.261, "end": 11.793, "display_end": 11.793, "words": [{"text": "R,", "global_start": 11.261, "global_end": 11.413}, {"text": "type", "global_start": 11.413, "global_end": 11.717}, {"text": "C", "global_start": 11.717, "global_end": 11.793}]}, {"chunk_index": 14, "turn_index": 2, "speaker": "stewie", "start": 11.793, "end": 12.249, "display_end": 12.249, "words": [{"text": "M", "global_start": 11.793, "global_end": 11.869}, {"text": "D,", "global_start": 11.869, "global_end": 12.021}, {"text": "and", "global_start": 12.021, "global_end": 12.249}]}, {"chunk_index": 15, "turn_index": 2, "speaker": "stewie", "start": 12.249, "end": 13.389, "display_end": 13.389, "words": [{"text": "hold", "global_start": 12.249, "global_end": 12.553}, {"text": "Control", "global_start": 12.553, "global_end": 13.085}, {"text": "plus", "global_start": 13.085, "global_end": 13.389}]}, {"chunk_index": 16, "turn_index": 2, "speaker": "stewie", "start": 13.389, "end": 14.453, "display_end": 14.453, "words": [{"text": "Shift", "global_start": 13.389, "global_end": 13.769}, {"text": "plus", "global_start": 13.769, "global_end": 14.073}, {"text": "Enter", "global_start": 14.073, "global_end": 14.453}]}, {"chunk_index": 17, "turn_index": 2, "speaker": "stewie", "start": 14.453, "end": 15.441, "display_end": 15.441, "words": [{"text": "to", "global_start": 14.453, "global_end": 14.605}, {"text": "open", "global_start": 14.605, "global_end": 14.909}, {"text": "Command", "global_start": 14.909, "global_end": 15.441}]}, {"chunk_index": 18, "turn_index": 2, "speaker": "stewie", "start": 15.441, "end": 17.113, "display_end": 17.223, "words": [{"text": "Prompt", "global_start": 15.441, "global_end": 15.897}, {"text": "as", "global_start": 15.897, "global_end": 16.049}, {"text": "Administrator.", "global_start": 16.049, "global_end": 17.113}]}, {"chunk_index": 19, "turn_index": 3, "speaker": "stewie", "start": 17.223, "end": 18.319, "display_end": 18.319, "words": [{"text": "Now", "global_start": 17.223, "global_end": 17.522}, {"text": "run", "global_start": 17.522, "global_end": 17.821}, {"text": "three", "global_start": 17.821, "global_end": 18.319}]}, {"chunk_index": 20, "turn_index": 3, "speaker": "stewie", "start": 18.319, "end": 19.416, "display_end": 19.416, "words": [{"text": "commands:", "global_start": 18.319, "global_end": 19.216}, {"text": "I", "global_start": 19.216, "global_end": 19.316}, {"text": "P", "global_start": 19.316, "global_end": 19.416}]}, {"chunk_index": 21, "turn_index": 3, "speaker": "stewie", "start": 19.416, "end": 20.612, "display_end": 20.612, "words": [{"text": "config", "global_start": 19.416, "global_end": 20.014}, {"text": "flush", "global_start": 20.014, "global_end": 20.512}, {"text": "D", "global_start": 20.512, "global_end": 20.612}]}, {"chunk_index": 22, "turn_index": 3, "speaker": "stewie", "start": 20.612, "end": 21.409, "display_end": 21.409, "words": [{"text": "N", "global_start": 20.612, "global_end": 20.711}, {"text": "S,", "global_start": 20.711, "global_end": 20.91}, {"text": "netsh", "global_start": 20.91, "global_end": 21.409}]}, {"chunk_index": 23, "turn_index": 3, "speaker": "stewie", "start": 21.409, "end": 23.003, "display_end": 23.003, "words": [{"text": "winsock", "global_start": 21.409, "global_end": 22.106}, {"text": "reset,", "global_start": 22.106, "global_end": 22.704}, {"text": "and", "global_start": 22.704, "global_end": 23.003}]}, {"chunk_index": 24, "turn_index": 3, "speaker": "stewie", "start": 23.003, "end": 23.9, "display_end": 23.9, "words": [{"text": "netsh", "global_start": 23.003, "global_end": 23.502}, {"text": "int", "global_start": 23.502, "global_end": 23.801}, {"text": "I", "global_start": 23.801, "global_end": 23.9}]}, {"chunk_index": 25, "turn_index": 3, "speaker": "stewie", "start": 23.9, "end": 24.598, "display_end": 24.708, "words": [{"text": "P", "global_start": 23.9, "global_end": 24.0}, {"text": "reset.", "global_start": 24.0, "global_end": 24.598}]}, {"chunk_index": 26, "turn_index": 4, "speaker": "peter", "start": 24.708, "end": 25.926, "display_end": 25.926, "words": [{"text": "Rebooted", "global_start": 24.708, "global_end": 25.358}, {"text": "once", "global_start": 25.358, "global_end": 25.683}, {"text": "and", "global_start": 25.683, "global_end": 25.926}]}, {"chunk_index": 27, "turn_index": 4, "speaker": "peter", "start": 25.926, "end": 26.82, "display_end": 26.82, "words": [{"text": "my", "global_start": 25.926, "global_end": 26.089}, {"text": "pages", "global_start": 26.089, "global_end": 26.495}, {"text": "load", "global_start": 26.495, "global_end": 26.82}]}, {"chunk_index": 28, "turn_index": 4, "speaker": "peter", "start": 26.82, "end": 28.282, "display_end": 28.282, "words": [{"text": "instantly!", "global_start": 26.82, "global_end": 27.632}, {"text": "Save", "global_start": 27.632, "global_end": 27.957}, {"text": "this", "global_start": 27.957, "global_end": 28.282}]}, {"chunk_index": 29, "turn_index": 4, "speaker": "peter", "start": 28.282, "end": 29.501, "display_end": 29.501, "words": [{"text": "before", "global_start": 28.282, "global_end": 28.77}, {"text": "your", "global_start": 28.77, "global_end": 29.095}, {"text": "Wi-Fi", "global_start": 29.095, "global_end": 29.501}]}, {"chunk_index": 30, "turn_index": 4, "speaker": "peter", "start": 29.501, "end": 30.638, "display_end": 30.748, "words": [{"text": "dies", "global_start": 29.501, "global_end": 29.826}, {"text": "mid-match.", "global_start": 29.826, "global_end": 30.638}]}]};
+    const SCENES = [{"speaker": "peter", "line": "My Wi-Fi is lagging again and my ping just jumped to five hundred!", "step_label": "WIFI LAG SPIKE", "scene_title": "500 Ping Out of Nowhere?!", "breadcrumbs": ["Lag Spikes", "Broken DNS", "Packet Loss"], "motion": "\ud83d\udcf6 500 PING LAG SPIKE", "mode": "mock", "hook_icon": "\ud83d\udcf6\ud83d\udd25", "hook_headline": "500 PING & SLOW WI-FI?!", "hook_sub": "RESET WINDOWS NETWORK IN 3 COMMANDS", "start": 0.0, "end": 3.824}, {"speaker": "stewie", "line": "Before you throw your router out the window, Windows caches stale D N S routes and corrupted socket states over time.", "step_label": "ROOT CAUSE", "scene_title": "Stale DNS & Socket Cache", "breadcrumbs": ["Old DNS Cache", "Broken Winsock", "30-Sec Fix"], "motion": "\ud83e\udde0 WHY WI-FI RANDOMLY STALLS", "mode": "mock", "bullets": ["Stale DNS cache sends pages to dead routes", "Corrupted Winsock slows every download", "3 built-in commands wipe it clean"], "start": 3.824, "end": 10.045}, {"speaker": "stewie", "line": "Press Windows plus R, type C M D, and hold Control plus Shift plus Enter to open Command Prompt as Administrator.", "step_label": "STEP 01 \u00b7 ADMIN CMD", "scene_title": "Win + R \u2192 Ctrl + Shift + Enter", "breadcrumbs": ["Win + R", "cmd", "Ctrl + Shift + Enter"], "motion": "\u2328\ufe0f LAUNCH ADMIN CMD FAST", "mode": "mock", "parallel_keys": ["CTRL", "SHIFT", "ENTER"], "key_words": ["control", "shift", "enter"], "bullets": ["Press Win + R and type cmd", "Hold Ctrl + Shift + Enter for Admin", "Zero extra apps needed"], "start": 10.045, "end": 17.223}, {"speaker": "stewie", "line": "Now run three commands: I P config flush D N S, netsh winsock reset, and netsh int I P reset.", "step_label": "STEP 02 \u00b7 3 COMMANDS", "scene_title": "Flush DNS & Reset Winsock", "breadcrumbs": ["flushdns", "winsock reset", "int ip reset"], "motion": "\u2328\ufe0f RUNNING 3 NETWORK RESETS", "mode": "mock", "terminal_cmd": "ipconfig /flushdns\nnetsh winsock reset\nnetsh int ip reset", "start": 17.223, "end": 24.708}, {"speaker": "peter", "line": "Rebooted once and my pages load instantly! Save this before your Wi-Fi dies mid-match.", "step_label": "NETWORK CLEAN", "scene_title": "Ping Back to Normal!", "breadcrumbs": ["Fresh DNS", "Clean Sockets", "Follow"], "motion": "\u2705 LOW PING RESTORED \u00b7 FOLLOW", "mode": "mock", "remotion_ui": "setup_checklist", "bullets": ["DNS resolver cache flushed", "Winsock catalog reset to clean state", "TCP/IP stack refreshed after 1 reboot"], "start": 24.708, "end": 30.748}];
+    const TOTAL_DURATION = 30.748;
+    const TOTAL_BG_FRAMES = 1875;
+    const SCREENS_REL = "../screens_ez_batch1";
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }
+    document.getElementById('progressBar').innerHTML = SCENES.map(() => `<div class="prog-seg"><div class="prog-fill"></div></div>`).join('');
+
+    function renderHookStage(icon, headline, sub, tRel) {
+      const p1 = (tRel * 1.8) % 1, p2 = (tRel * 1.8 + 0.5) % 1;
+      const shake = Math.sin(tRel * 36) * 7;
+      const zoom = 0.88 + 0.16 * easeOutCubic(Math.min(1, tRel * 1.6));
+      return `<div class="hook-stage"><div class="shock-ring" style="width:${140+p1*440}px;height:${140+p1*440}px;opacity:${1-p1};"></div><div class="shock-ring" style="width:${140+p2*440}px;height:${140+p2*440}px;opacity:${1-p2};"></div><div class="hook-card" style="transform:translateX(${shake}px) scale(${zoom});"><div style="font-size:74px;margin-bottom:10px;">${icon}</div><div style="font-size:40px;font-weight:900;color:#fff;">${headline}</div><div style="font-size:22px;font-weight:800;color:#fca5a5;margin-top:8px;">${sub}</div></div></div>`;
+    }
+
+    function renderParallelKeys(sc, activeWordText, tRel) {
+      if (!sc.parallel_keys) return '';
+      const wLower = (activeWordText || '').toLowerCase();
+      const isKeyWord = sc.key_words && sc.key_words.some(kw => wLower.includes(kw));
+      const pressed = isKeyWord || (tRel >= 0.25 && tRel <= 1.35);
+      return `<div class="floating-keys">` + sc.parallel_keys.map((k, idx) =>
+        `<div class="mini-key ${pressed ? 'pressed' : ''}">${k}</div>` + (idx < sc.parallel_keys.length - 1 ? `<span style="color:#94a3b8;font-size:26px;font-weight:900;">+</span>` : '')
+      ).join('') + `</div>`;
+    }
+
+    function springOut(x) {
+      const c4 = (2 * Math.PI) / 3;
+      return x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * c4) + 1;
+    }
+
+    function cursorSvg(x, y, clicking) {
+      return `<svg class="ui-cursor" style="left:${x}px;top:${y}px;" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg><div class="ui-ripple" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${clicking?1.45:0});opacity:${clicking?1:0};"></div>`;
+    }
+
+    function renderMock(sc, tRel, activeWordText) {
+      const keysHtml = renderParallelKeys(sc, activeWordText, tRel);
+      if (sc.hook_headline) return renderHookStage(sc.hook_icon || '⚡', sc.hook_headline, sc.hook_sub || '', tRel) + keysHtml;
+      if (sc.remotion_ui === 'explorer_ext') {
+        const showExt = tRel >= 2.2;
+        const menuOpen = tRel >= 0.7 && tRel < 2.4;
+        const clickP = Math.min(1, Math.max(0, tRel / 1.4));
+        const curX = 240 + 430 * easeInOut(clickP), curY = 440 - 240 * easeInOut(clickP);
+        const clicking = (tRel >= 1.9 && tRel <= 2.3);
+        const files = [
+          {name: showExt ? 'Budget.xlsx' : 'Budget', icon: '📊', warn: false},
+          {name: showExt ? 'invoice.pdf.exe' : 'invoice.pdf', icon: '📄', warn: true},
+          {name: showExt ? 'Notes.txt' : 'Notes', icon: '📝', warn: false},
+          {name: showExt ? 'Vacation.jpg' : 'Vacation', icon: '🖼️', warn: false}
+        ];
+        const rows = files.map(f => `<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:14px;background:${(showExt&&f.warn)?'#fef2f2':'#f8fafc'};border:2px solid ${(showExt&&f.warn)?'#ef4444':'#e2e8f0'};"><div style="font-size:24px;font-weight:800;color:${(showExt&&f.warn)?'#b91c1c':'#0f172a'};">${f.icon} ${f.name}</div>${(showExt&&f.warn)?`<span style="background:#ef4444;color:#fff;padding:4px 12px;border-radius:10px;font-size:16px;font-weight:900;">TRAP! NOT A PDF</span>`:''}</div>`).join('');
+        const menu = menuOpen ? `<div style="position:absolute;top:110px;right:60px;width:330px;background:#fff;border-radius:18px;padding:14px;border:2px solid #cbd5e1;box-shadow:0 20px 40px rgba(15,23,42,0.2);z-index:20;"><div style="padding:10px 14px;font-size:18px;font-weight:700;color:#64748b;">View › Show ›</div><div style="padding:12px 14px;border-radius:12px;background:${tRel>=1.5?'#eef2ff':'#f8fafc'};border:2px solid ${tRel>=1.5?'#4f46e5':'transparent'};font-size:20px;font-weight:900;color:#4f46e5;">${showExt?'☑':'☐'} File name extensions</div></div>` : '';
+        return `<div class="panel" style="position:relative;height:560px;justify-content:flex-start;"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:14px;"><div style="font-size:24px;font-weight:900;color:#0f172a;">📁 File Explorer · Documents</div><div style="background:#eef2ff;color:#4f46e5;padding:6px 16px;border-radius:10px;font-size:18px;font-weight:900;">View › Show</div></div>${rows}${menu}${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'clipboard_win_v') {
+        const pop = springOut(Math.min(1, Math.max(0, (tRel - 1.1) / 0.7)));
+        const items = ['🔑 API_KEY_2026_PROD', '🔗 https://microsoft.com/setup', '📋 Running 5 min late, sorry!'];
+        const cards = items.map((it, i) => `<div style="padding:16px 20px;border-radius:16px;background:${i===0?'#eef2ff':'#f8fafc'};border:2px solid ${i===0?'#4f46e5':'#e2e8f0'};font-size:22px;font-weight:800;color:#0f172a;">${it}</div>`).join('');
+        return `<div class="panel" style="width:760px;transform:scale(${0.82+0.18*pop});opacity:${0.3+0.7*pop};"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:28px;font-weight:900;color:#4f46e5;">📋 Clipboard History</div><span style="background:#dcfce7;color:#15803d;padding:5px 14px;border-radius:12px;font-size:16px;font-weight:900;">SAVED</span></div>${cards}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'start_ads_toggle') {
+        const off = tRel >= 1.8;
+        const curP = easeInOut(Math.min(1, Math.max(0, tRel / 1.5)));
+        const curX = 200 + 570 * curP, curY = 460 - 165 * curP;
+        const clicking = (tRel >= 1.55 && tRel <= 1.95);
+        const toggleBg = off ? '#cbd5e1' : '#4f46e5';
+        const knobX = off ? 4 : 36;
+        return `<div class="panel" style="position:relative;gap:24px;"><div style="font-size:26px;font-weight:900;color:#0f172a;">⚙️ Settings › Personalization › Start</div><div style="display:flex;align-items:center;justify-content:space-between;padding:24px;border-radius:18px;background:${off?'#ecfdf5':'#fef2f2'};border:2px solid ${off?'#10b981':'#fca5a5'};"><div><div style="font-size:23px;font-weight:900;color:#0f172a;">Show recommendations for tips, shortcuts &amp; ads</div><div style="font-size:18px;font-weight:700;color:${off?'#059669':'#dc2626'};margin-top:4px;">${off?'✅ ADS &amp; BLOAT OFF':'⚠️ SPONSORED ADS ON'}</div></div><div style="width:72px;height:40px;border-radius:20px;background:${toggleBg};position:relative;flex-shrink:0;"><div style="width:32px;height:32px;border-radius:50%;background:#fff;position:absolute;top:4px;left:${knobX}px;box-shadow:0 2px 6px rgba(0,0,0,0.25);"></div></div></div>${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'taskbar_end_task') {
+        const killed = tRel >= 2.4;
+        const menuOpen = tRel >= 0.8 && !killed;
+        const curP = easeInOut(Math.min(1, Math.max(0, (tRel - 0.5) / 1.5)));
+        const curX = 280 + 180 * curP, curY = 470 - 110 * curP;
+        const clicking = (tRel >= 2.1 && tRel <= 2.45);
+        return `<div class="panel" style="position:relative;height:560px;justify-content:space-between;"><div style="padding:26px;border-radius:18px;background:${killed?'#ecfdf5':'#fef2f2'};border:2px solid ${killed?'#10b981':'#ef4444'};text-align:center;"><div style="font-size:32px;font-weight:900;color:${killed?'#059669':'#b91c1c'};">${killed?'✅ FROZEN APP KILLED INSTANTLY':'🥶 FROZEN APP (NOT RESPONDING)'}</div><div style="font-size:20px;font-weight:700;color:#475569;margin-top:8px;">${killed?'Zero Task Manager needed':'Right-click taskbar icon → End task'}</div></div>${menuOpen?`<div style="align-self:center;width:300px;background:#fff;border-radius:16px;padding:12px;border:2px solid #cbd5e1;box-shadow:0 18px 36px rgba(0,0,0,0.18);"><div style="padding:10px 14px;font-size:19px;font-weight:700;color:#475569;">📌 Pin to taskbar</div><div style="padding:12px 14px;border-radius:10px;background:#fee2e2;color:#b91c1c;font-size:21px;font-weight:900;">❌ End task</div></div>`:'<div></div>'}<div style="height:64px;background:#0f172a;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:28px;color:#fff;font-size:24px;font-weight:900;"><span>⊞</span><span>📁</span><span style="padding:6px 14px;border-radius:10px;background:${killed?'#334155':'#ef4444'};">🧊 FrozenApp</span></div>${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'god_mode_folder') {
+        const renamed = tRel >= 1.7;
+        const unlocked = tRel >= 2.5;
+        const curP = easeInOut(Math.min(1, Math.max(0, tRel / 1.4)));
+        const curX = 180 + 280 * curP, curY = 440 - 210 * curP;
+        const clicking = (tRel >= 1.5 && tRel <= 1.85);
+        const icon = unlocked ? '⚡' : '📁';
+        const folderName = renamed ? 'GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}' : 'New folder';
+        const tools = ['Power & Sleep (24)', 'Device Manager (18)', 'Network & Sharing (31)', 'Performance & Tools (42)'];
+        const grid = unlocked ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">` + tools.map(tl => `<div style="padding:14px 18px;border-radius:14px;background:#ecfdf5;border:2px solid #10b981;font-size:19px;font-weight:800;color:#065f46;">✅ ${tl}</div>`).join('') + `</div>` : '';
+        return `<div class="panel" style="position:relative;height:560px;justify-content:center;gap:22px;"><div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px;border-radius:22px;background:${unlocked?'#eef2ff':'#f8fafc'};border:2.5px solid ${unlocked?'#4f46e5':'#cbd5e1'};"><div style="font-size:76px;line-height:1;">${icon}</div><div style="padding:10px 18px;border-radius:12px;background:${renamed?'#1e293b':'#fff'};color:${renamed?'#38bdf8':'#0f172a'};border:2px solid ${renamed?'#38bdf8':'#94a3b8'};font-family:'JetBrains Mono',Consolas,monospace;font-size:18px;font-weight:800;word-break:break-all;text-align:center;">${folderName}</div><div style="font-size:18px;font-weight:800;color:${unlocked?'#4338ca':'#64748b'};">${unlocked?'🔓 200+ HIDDEN SETTINGS UNLOCKED':'Right-click Desktop → New → Folder → Rename'}</div></div>${grid}${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'fps_toggles') {
+        const items = [
+          {label: 'Game Mode', sub: 'Prioritize game frame pacing', target: 'ON', at: 0.4},
+          {label: 'Hardware GPU Scheduling', sub: 'Lower render queue latency', target: 'ON', at: 1.1},
+          {label: 'Enhance Pointer Precision', sub: 'Disable mouse acceleration', target: 'OFF', at: 1.8},
+          {label: 'High Performance Power', sub: 'Lock max CPU boost clocks', target: 'ON', at: 2.5}
+        ];
+        const rows = items.map(it => {
+          const active = tRel >= it.at;
+          const isOffTarget = it.target === 'OFF';
+          const pillBg = active ? '#10b981' : '#ef4444';
+          const pillText = active ? `✅ ${it.target}` : (isOffTarget ? '⚠️ ON' : '⚠️ OFF');
+          return `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:${active?'#ecfdf5':'#fef2f2'};border:2px solid ${active?'#10b981':'#fca5a5'};"><div><div style="font-size:22px;font-weight:900;color:#0f172a;">${it.label}</div><div style="font-size:16px;font-weight:700;color:#475569;">${it.sub}</div></div><div style="padding:8px 18px;border-radius:12px;background:${pillBg};color:#fff;font-size:18px;font-weight:900;">${pillText}</div></div>`;
+        }).join('');
+        return `<div class="panel" style="gap:14px;"><div style="font-size:26px;font-weight:900;color:#4f46e5;">🎮 Windows Gaming FPS Tuning</div>${rows}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'setup_checklist') {
+        const items = sc.bullets || [];
+        const rows = items.map((b, i) => {
+          const done = tRel >= (i * 0.55 + 0.3);
+          return `<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:${done?'#ecfdf5':'#f8fafc'};border:2px solid ${done?'#10b981':'#e2e8f0'};font-size:23px;font-weight:900;color:${done?'#065f46':'#475569'};"><span>${done?'✅':'⬜'}</span><span>${b}</span></div>`;
+        }).join('');
+        return `<div class="panel"><div style="font-size:30px;font-weight:900;color:#4f46e5;">${sc.scene_title}</div>${rows}</div>${keysHtml}`;
+      }
+      if (sc.terminal_cmd) {
+        const cps = Math.max(18, Math.ceil(sc.terminal_cmd.length / 2.2));
+        const typed = sc.terminal_cmd.substring(0, Math.min(sc.terminal_cmd.length, Math.floor(tRel * cps)));
+        const formatted = typed.split('\n').join('<br><span style="color:#94a3b8;">C:\\Windows\\System32&gt;</span> ');
+        return `<div class="term"><div style="color:#38bdf8;font-weight:700;">Administrator: Command Prompt</div><br><div><span style="color:#94a3b8;">C:\\Windows\\System32&gt;</span> <span style="color:#fff;font-weight:700;">${formatted}</span><span style="background:#38bdf8;color:#38bdf8;">_</span></div></div>${keysHtml}`;
+      }
+      const bullets = (sc.bullets || sc.breadcrumbs || []).map((b, i) => `<div style="font-size:24px;font-weight:800;color:#0f172a;">${i+1}. ${b}</div>`).join('');
+      return `<div class="panel"><div style="font-size:30px;font-weight:900;color:#4f46e5;">${sc.scene_title}</div>${bullets}</div>${keysHtml}`;
+    }
+
+    function renderScreenshot(sc, tRel, activeWordText) {
+      const scaleX = 920.0 / sc.w, scaleY = 580.0 / sc.h;
+      const scaleF = Math.min(scaleX, scaleY);
+      const offX = (920 - sc.w * scaleF) / 2, offY = (580 - sc.h * scaleF) / 2;
+      const zoomProg = easeInOut(Math.min(1, Math.max(0, (tRel - 0.2) / 0.85)));
+      const zoomScale = sc.rect ? (1.0 + 0.42 * zoomProg) : 1.08;
+      let panX = 0, panY = 0, overlay = '', cursorHtml = '';
+      if (sc.rect) {
+        const tx = offX + sc.rect.x * scaleF, ty = offY + sc.rect.y * scaleF;
+        const tw = sc.rect.w * scaleF, th = sc.rect.h * scaleF;
+        const cx = tx + tw / 2, cy = ty + th / 2;
+        panX = (460 - cx) * 0.48 * zoomProg; panY = (290 - cy) * 0.48 * zoomProg;
+        const ringOp = Math.min(1, Math.max(0, (tRel - 0.3) * 2.5));
+        overlay = `<div class="hl-ring" style="left:${tx-8}px;top:${ty-8}px;width:${tw+16}px;height:${th+16}px;opacity:${ringOp};"></div>`;
+        const moveP = easeInOut(Math.min(1, Math.max(0, tRel / 0.9)));
+        const curX = 120 + (cx - 120) * moveP, curY = 480 + (cy - 480) * moveP;
+        const clicking = (tRel >= 0.95 && tRel <= 1.35);
+        cursorHtml = `<svg class="ui-cursor" style="left:${curX}px;top:${curY}px;" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg><div class="ui-ripple" style="left:${curX}px;top:${curY}px;transform:translate(-50%,-50%) scale(${clicking?1.4:0});opacity:${clicking?1:0};"></div>`;
+      }
+      const badgeHtml = (sc.badge && tRel >= 0.8) ? `<div class="status-pill">${sc.badge}</div>` : '';
+      const keysHtml = renderParallelKeys(sc, activeWordText, tRel);
+      return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><div class="ss-wrap" style="transform:translate(${panX}px,${panY}px) scale(${zoomScale});"><img class="ss-img" src="${SCREENS_REL}/${sc.file}" />${overlay}${cursorHtml}</div>${badgeHtml}${keysHtml}</div>`;
+    }
+
+    window.renderAt = function(t) {
+      const bgIdx = (Math.floor(t * 60) % TOTAL_BG_FRAMES) + 1;
+      document.getElementById('minecraftBg').src = `assets/bg_frames_09_dns_network_reset/frame_${String(bgIdx).padStart(5,'0')}.jpg`;
+      let sc = SCENES[0];
+      for (const s of SCENES) { if (t >= s.start && t < s.end) { sc = s; break; } }
+      if (t >= TOTAL_DURATION) sc = SCENES[SCENES.length - 1];
+      const tRel = Math.max(0, t - sc.start);
+      const segs = document.querySelectorAll('.prog-fill');
+      SCENES.forEach((s, i) => {
+        if (t >= s.end) segs[i].style.width = '100%';
+        else if (t <= s.start) segs[i].style.width = '0%';
+        else segs[i].style.width = `${((t - s.start) / (s.end - s.start)) * 100}%`;
+      });
+      let activeChunk = null, activeWordText = '';
+      for (const ch of CAPTIONS_DATA.chunks) { if (t >= ch.start && t <= ch.display_end) { activeChunk = ch; break; } }
+      if (activeChunk) { for (const w of activeChunk.words) { if (t >= w.global_start && t <= w.global_end) { activeWordText = w.text; break; } } }
+      document.getElementById('captions').innerHTML = activeChunk ? activeChunk.words.map(w => `<span class="caption-word ${(t >= w.global_start && t <= w.global_end) ? 'word-active' : ''}">${w.text}</span>`).join('') : '';
+      document.getElementById('stepLabel').innerText = sc.step_label || '';
+      document.getElementById('sceneTitle').innerText = sc.scene_title || '';
+      document.getElementById('motionBadge').innerText = sc.motion || '';
+      document.getElementById('breadcrumb').innerHTML = (sc.breadcrumbs || []).map((b, i) => {
+        const last = i === sc.breadcrumbs.length - 1;
+        return `<span class="${last ? 'path-action' : 'path-token'}">${b}</span>` + (!last ? `<span class="path-arrow">›</span>` : '');
+      }).join('');
+      const badge = document.getElementById('cardSourceBadge');
+      if (sc.mode === 'screenshot') {
+        document.getElementById('cardHeaderTitle').innerText = sc.file;
+        badge.innerText = 'CLEAN SCREENSHOT'; badge.className = 'card-badge badge-clean';
+        document.getElementById('cardBody').innerHTML = renderScreenshot(sc, tRel, activeWordText);
+      } else {
+        document.getElementById('cardHeaderTitle').innerText = 'MOTION GRAPHIC';
+        badge.innerText = 'CUSTOM EFFECT'; badge.className = 'card-badge badge-mock';
+        document.getElementById('cardBody').innerHTML = renderMock(sc, tRel, activeWordText);
+      }
+      const peterEl = document.getElementById('peterImg'), stewieEl = document.getElementById('stewieImg');
+      const slideIn = easeOutCubic(Math.min(1, tRel / 0.2)), bob = Math.sin(t * 7) * 8;
+      if (sc.speaker === 'peter') {
+        peterEl.style.transform = `translateX(${-1200*(1-slideIn)}px) translateY(${bob}px)`;
+        stewieEl.style.transform = `translateX(1200px)`;
+      } else {
+        stewieEl.style.transform = `translateX(${1200*(1-slideIn)}px) translateY(${bob}px)`;
+        peterEl.style.transform = `translateX(-1200px)`;
+      }
+    };
+  </script>
+</body>
+</html>

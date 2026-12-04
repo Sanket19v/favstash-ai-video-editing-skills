@@ -1,4 +1,6 @@
 node_modules/
+__pycache__/
+*.pyc
 .DS_Store
 *.log
 
@@ -24,6 +26,9 @@ audio/
 frames/
 frames_*/
 output/
+final_output/
+ez_batch_1_output/
+cache/
 qc_frames/
 test_frames/
 frames_test_t_*.png
@@ -31,6 +36,8 @@ test_*.png
 test_*.jpg
 assets/peter.png
 assets/stewie.png
+assets/left.png
+assets/right.png
 video-engine/assets/
 
 # Optional adapter installs

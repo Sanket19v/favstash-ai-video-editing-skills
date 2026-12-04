@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Windows PC? Change These 4 Settings First - Ez_peter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, sans-serif; overflow: hidden; }
+    #stage { position: relative; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+    #minecraftBg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; filter: brightness(0.84); }
+    #topArea { position: absolute; top: 40px; left: 40px; width: 1000px; display: flex; flex-direction: column; align-items: center; z-index: 20; }
+    #progressBar { width: 100%; height: 9px; display: flex; gap: 4px; margin-bottom: 16px; }
+    .prog-seg { flex: 1; height: 100%; background: rgba(255,255,255,0.25); border-radius: 4px; overflow: hidden; }
+    .prog-fill { width: 0%; height: 100%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    #pillTag { background: rgba(0,0,0,0.8); backdrop-filter: blur(14px); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: 2px; padding: 5px 22px; border-radius: 20px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2); }
+    #stepLabel { color: #38bdf8; font-size: 24px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+    #sceneTitle { font-size: 46px; font-weight: 900; text-align: center; line-height: 1.1; margin-bottom: 10px; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.95); }
+    #breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(15,23,42,0.85); backdrop-filter: blur(12px); padding: 6px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); }
+    .path-token { background: rgba(255,255,255,0.18); color: #fff; padding: 2px 12px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    .path-arrow { color: #38bdf8; font-size: 18px; }
+    .path-action { background: #4f46e5; color: #fff; padding: 2px 14px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    #showcaseContainer { position: absolute; top: 245px; left: 40px; width: 1000px; height: 700px; z-index: 10; display: flex; align-items: center; justify-content: center; }
+    .showcase-card { width: 100%; height: 100%; background: rgba(248,250,252,0.96); border-radius: 30px; border: 2.5px solid rgba(255,255,255,0.9); box-shadow: 0 30px 70px rgba(0,0,0,0.68); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card-header { height: 52px; background: #fff; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .card-dots { display: flex; gap: 9px; }
+    .card-dot { width: 13px; height: 13px; border-radius: 50%; }
+    .card-title-text { color: #475569; font-size: 16px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .card-badge { padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 900; }
+    .badge-clean { background: #dcfce7; color: #15803d; }
+    .badge-mock { background: #e0e7ff; color: #4338ca; }
+    .card-body { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #edf2f7 100%); }
+    .hook-stage { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #090d16 78%); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .shock-ring { position: absolute; border-radius: 50%; border: 3px solid rgba(239,68,68,0.55); pointer-events: none; }
+    .hook-card { position: relative; z-index: 10; background: rgba(239,68,68,0.16); border: 2.5px solid #ef4444; border-radius: 26px; padding: 34px 48px; text-align: center; box-shadow: 0 0 45px rgba(239,68,68,0.45); }
+    .floating-keys { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 60; background: rgba(15,23,42,0.88); backdrop-filter: blur(14px); padding: 14px 24px; border-radius: 22px; border: 2px solid rgba(129,140,248,0.7); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    .mini-key { min-width: 78px; height: 74px; padding: 0 16px; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #0f172a; box-shadow: 0 8px 0 #cbd5e1; }
+    .mini-key.pressed { transform: translateY(6px); box-shadow: 0 2px 0 #818cf8; background: #4f46e5; color: #fff; }
+    .ss-wrap { position: relative; width: 920px; height: 580px; display: flex; align-items: center; justify-content: center; transform-origin: center center; }
+    .ss-img { width: 920px; height: 580px; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.16); }
+    .hl-ring { position: absolute; border: 4px solid #4f46e5; border-radius: 12px; background: rgba(79,70,229,0.14); box-shadow: 0 0 28px rgba(79,70,229,0.6); pointer-events: none; }
+    .status-pill { position: absolute; top: 22px; right: 22px; background: #4f46e5; color: #fff; font-size: 20px; font-weight: 900; padding: 10px 22px; border-radius: 16px; border: 2px solid #fff; box-shadow: 0 12px 28px rgba(79,70,229,0.45); z-index: 30; }
+    .ui-cursor { position: absolute; width: 40px; height: 40px; z-index: 50; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+    .ui-ripple { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #4f46e5; background: rgba(79,70,229,0.25); z-index: 49; pointer-events: none; }
+    .panel { width: 860px; background: #fff; border-radius: 26px; padding: 34px; border: 2px solid #e2e8f0; box-shadow: 0 20px 45px rgba(15,23,42,0.1); display: flex; flex-direction: column; gap: 20px; }
+    .term { width: 900px; height: 560px; background: #0b0f19; border-radius: 24px; padding: 34px; font-family: 'JetBrains Mono', Consolas, monospace; color: #e2e8f0; font-size: 22px; line-height: 1.65; border: 2px solid #334155; box-shadow: 0 25px 50px rgba(0,0,0,0.35); }
+    #motionBadge { position: absolute; top: 960px; left: 50%; transform: translateX(-50%); z-index: 25; padding: 8px 28px; border-radius: 32px; font-size: 22px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; background: #4f46e5; color: #fff; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 12px 30px rgba(0,0,0,0.65); white-space: nowrap; }
+    #captions { position: absolute; top: 1020px; left: 40px; width: 1000px; height: 160px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px; text-align: center; z-index: 30; }
+    .caption-word { font-size: 56px; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1.1; padding: 6px 18px; border-radius: 20px; display: inline-block; background: rgba(10,10,10,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); }
+    .caption-word.word-active { background: #1a6cf0 !important; color: #fff !important; transform: scale(1.08); border: 2px solid #60a5fa !important; box-shadow: 0 10px 30px rgba(26,108,240,0.65); }
+    .char-layer { position: absolute; bottom: -150px; left: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 15; }
+    #peterImg, #stewieImg { position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px; object-fit: contain; transform-origin: bottom center; filter: drop-shadow(0 25px 35px rgba(0,0,0,0.5)); }
+    #peterImg { transform: translateX(-1200px); }
+    #stewieImg { transform: translateX(1200px); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <img id="minecraftBg" src="assets/bg_frames_factory/frame_00001.jpg" alt="Minecraft">
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">NEW PC SETUP BY EZ_PETER</div>
+      <div id="stepLabel"></div>
+      <div id="sceneTitle"></div>
+      <div id="breadcrumb"></div>
+    </div>
+    <div id="showcaseContainer">
+      <div class="showcase-card">
+        <div class="card-header">
+          <div class="card-dots"><div class="card-dot" style="background:#ff5f56"></div><div class="card-dot" style="background:#ffbd2e"></div><div class="card-dot" style="background:#27c93f"></div></div>
+          <div class="card-title-text" id="cardHeaderTitle">WINDOWS UI</div>
+          <div class="card-badge badge-clean" id="cardSourceBadge">CLEAN</div>
+        </div>
+        <div class="card-body" id="cardBody"></div>
+      </div>
+    </div>
+    <div id="motionBadge"></div>
+    <div id="captions"></div>
+    <div class="char-layer">
+      <img id="peterImg" src="../assets/peter.png" alt="Peter">
+      <img id="stewieImg" src="../assets/stewie.png" alt="Stewie">
+    </div>
+  </div>
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 61.172, "turn_ranges": [{"line_index": 0, "speaker": "peter", "start": 0.0, "speech_end": 2.014, "end": 2.124}, {"line_index": 1, "speaker": "stewie", "start": 2.124, "speech_end": 10.857, "end": 10.967}, {"line_index": 2, "speaker": "stewie", "start": 10.967, "speech_end": 22.224, "end": 22.334}, {"line_index": 3, "speaker": "peter", "start": 22.334, "speech_end": 24.523, "end": 24.633}, {"line_index": 4, "speaker": "stewie", "start": 24.633, "speech_end": 33.587, "end": 33.697}, {"line_index": 5, "speaker": "stewie", "start": 33.697, "speech_end": 44.641, "end": 44.751}, {"line_index": 6, "speaker": "stewie", "start": 44.751, "speech_end": 56.488, "end": 56.598}, {"line_index": 7, "speaker": "peter", "start": 56.598, "speech_end": 61.062, "end": 61.172}], "chunks": [{"chunk_index": 0, "turn_index": 0, "speaker": "peter", "start": 0.0, "end": 0.62, "display_end": 0.62, "words": [{"text": "Just", "global_start": 0.0, "global_end": 0.31}, {"text": "got", "global_start": 0.31, "global_end": 0.542}, {"text": "a", "global_start": 0.542, "global_end": 0.62}]}, {"chunk_index": 1, "turn_index": 0, "speaker": "peter", "start": 0.62, "end": 1.627, "display_end": 1.627, "words": [{"text": "new", "global_start": 0.62, "global_end": 0.852}, {"text": "Windows", "global_start": 0.852, "global_end": 1.394}, {"text": "PC?", "global_start": 1.394, "global_end": 1.627}]}, {"chunk_index": 2, "turn_index": 0, "speaker": "peter", "start": 1.627, "end": 2.014, "display_end": 2.124, "words": [{"text": "Stop!", "global_start": 1.627, "global_end": 2.014}]}, {"chunk_index": 3, "turn_index": 1, "speaker": "stewie", "start": 2.124, "end": 2.687, "display_end": 2.687, "words": [{"text": "Out", "global_start": 2.124, "global_end": 2.335}, {"text": "of", "global_start": 2.335, "global_end": 2.476}, {"text": "the", "global_start": 2.476, "global_end": 2.687}]}, {"chunk_index": 4, "turn_index": 1, "speaker": "stewie", "start": 2.687, "end": 3.814, "display_end": 3.814, "words": [{"text": "box,", "global_start": 2.687, "global_end": 2.969}, {"text": "Windows", "global_start": 2.969, "global_end": 3.462}, {"text": "hides", "global_start": 3.462, "global_end": 3.814}]}, {"chunk_index": 5, "turn_index": 1, "speaker": "stewie", "start": 3.814, "end": 5.364, "display_end": 5.364, "words": [{"text": "file", "global_start": 3.814, "global_end": 4.096}, {"text": "extensions,", "global_start": 4.096, "global_end": 4.871}, {"text": "deletes", "global_start": 4.871, "global_end": 5.364}]}, {"chunk_index": 6, "turn_index": 1, "speaker": "stewie", "start": 5.364, "end": 6.491, "display_end": 6.491, "words": [{"text": "your", "global_start": 5.364, "global_end": 5.645}, {"text": "copy", "global_start": 5.645, "global_end": 5.927}, {"text": "history,", "global_start": 5.927, "global_end": 6.491}]}, {"chunk_index": 7, "turn_index": 1, "speaker": "stewie", "start": 6.491, "end": 7.336, "display_end": 7.336, "words": [{"text": "shows", "global_start": 6.491, "global_end": 6.843}, {"text": "ads,", "global_start": 6.843, "global_end": 7.124}, {"text": "and", "global_start": 7.124, "global_end": 7.336}]}, {"chunk_index": 8, "turn_index": 1, "speaker": "stewie", "start": 7.336, "end": 8.392, "display_end": 8.392, "words": [{"text": "makes", "global_start": 7.336, "global_end": 7.688}, {"text": "frozen", "global_start": 7.688, "global_end": 8.11}, {"text": "apps", "global_start": 8.11, "global_end": 8.392}]}, {"chunk_index": 9, "turn_index": 1, "speaker": "stewie", "start": 8.392, "end": 9.519, "display_end": 9.519, "words": [{"text": "annoying", "global_start": 8.392, "global_end": 8.955}, {"text": "to", "global_start": 8.955, "global_end": 9.096}, {"text": "close.", "global_start": 9.096, "global_end": 9.519}]}, {"chunk_index": 10, "turn_index": 1, "speaker": "stewie", "start": 9.519, "end": 10.223, "display_end": 10.223, "words": [{"text": "Fix", "global_start": 9.519, "global_end": 9.73}, {"text": "all", "global_start": 9.73, "global_end": 9.941}, {"text": "four", "global_start": 9.941, "global_end": 10.223}]}, {"chunk_index": 11, "turn_index": 1, "speaker": "stewie", "start": 10.223, "end": 10.857, "display_end": 10.967, "words": [{"text": "right", "global_start": 10.223, "global_end": 10.575}, {"text": "now.", "global_start": 10.575, "global_end": 10.857}]}, {"chunk_index": 12, "turn_index": 2, "speaker": "stewie", "start": 10.967, "end": 12.191, "display_end": 12.191, "words": [{"text": "Setting", "global_start": 10.967, "global_end": 11.538}, {"text": "one:", "global_start": 11.538, "global_end": 11.864}, {"text": "show", "global_start": 11.864, "global_end": 12.191}]}, {"chunk_index": 13, "turn_index": 2, "speaker": "stewie", "start": 12.191, "end": 13.74, "display_end": 13.74, "words": [{"text": "file", "global_start": 12.191, "global_end": 12.517}, {"text": "extensions.", "global_start": 12.517, "global_end": 13.414}, {"text": "Open", "global_start": 13.414, "global_end": 13.74}]}, {"chunk_index": 14, "turn_index": 2, "speaker": "stewie", "start": 13.74, "end": 15.209, "display_end": 15.209, "words": [{"text": "File", "global_start": 13.74, "global_end": 14.067}, {"text": "Explorer,", "global_start": 14.067, "global_end": 14.801}, {"text": "click", "global_start": 14.801, "global_end": 15.209}]}, {"chunk_index": 15, "turn_index": 2, "speaker": "stewie", "start": 15.209, "end": 16.351, "display_end": 16.351, "words": [{"text": "View,", "global_start": 15.209, "global_end": 15.617}, {"text": "then", "global_start": 15.617, "global_end": 15.943}, {"text": "Show,", "global_start": 15.943, "global_end": 16.351}]}, {"chunk_index": 16, "turn_index": 2, "speaker": "stewie", "start": 16.351, "end": 17.085, "display_end": 17.085, "words": [{"text": "and", "global_start": 16.351, "global_end": 16.596}, {"text": "turn", "global_start": 16.596, "global_end": 16.922}, {"text": "on", "global_start": 16.922, "global_end": 17.085}]}, {"chunk_index": 17, "turn_index": 2, "speaker": "stewie", "start": 17.085, "end": 18.635, "display_end": 18.635, "words": [{"text": "File", "global_start": 17.085, "global_end": 17.411}, {"text": "name", "global_start": 17.411, "global_end": 17.738}, {"text": "extensions.", "global_start": 17.738, "global_end": 18.635}]}, {"chunk_index": 18, "turn_index": 2, "speaker": "stewie", "start": 18.635, "end": 19.287, "display_end": 19.287, "words": [{"text": "Now", "global_start": 18.635, "global_end": 18.88}, {"text": "a", "global_start": 18.88, "global_end": 18.961}, {"text": "fake", "global_start": 18.961, "global_end": 19.287}]}, {"chunk_index": 19, "turn_index": 2, "speaker": "stewie", "start": 19.287, "end": 20.185, "display_end": 20.185, "words": [{"text": "invoice", "global_start": 19.287, "global_end": 19.858}, {"text": "dot", "global_start": 19.858, "global_end": 20.103}, {"text": "P", "global_start": 20.103, "global_end": 20.185}]}, {"chunk_index": 20, "turn_index": 2, "speaker": "stewie", "start": 20.185, "end": 20.593, "display_end": 20.593, "words": [{"text": "D", "global_start": 20.185, "global_end": 20.266}, {"text": "F", "global_start": 20.266, "global_end": 20.348}, {"text": "dot", "global_start": 20.348, "global_end": 20.593}]}, {"chunk_index": 21, "turn_index": 2, "speaker": "stewie", "start": 20.593, "end": 20.837, "display_end": 20.837, "words": [{"text": "E", "global_start": 20.593, "global_end": 20.674}, {"text": "X", "global_start": 20.674, "global_end": 20.756}, {"text": "E", "global_start": 20.756, "global_end": 20.837}]}, {"chunk_index": 22, "turn_index": 2, "speaker": "stewie", "start": 20.837, "end": 21.898, "display_end": 21.898, "words": [{"text": "can", "global_start": 20.837, "global_end": 21.082}, {"text": "never", "global_start": 21.082, "global_end": 21.49}, {"text": "trick", "global_start": 21.49, "global_end": 21.898}]}, {"chunk_index": 23, "turn_index": 2, "speaker": "stewie", "start": 21.898, "end": 22.224, "display_end": 22.334, "words": [{"text": "you.", "global_start": 21.898, "global_end": 22.224}]}, {"chunk_index": 24, "turn_index": 3, "speaker": "peter", "start": 22.334, "end": 22.997, "display_end": 22.997, "words": [{"text": "Wait,", "global_start": 22.334, "global_end": 22.666}, {"text": "I", "global_start": 22.666, "global_end": 22.732}, {"text": "lose", "global_start": 22.732, "global_end": 22.997}]}, {"chunk_index": 25, "turn_index": 3, "speaker": "peter", "start": 22.997, "end": 23.793, "display_end": 23.793, "words": [{"text": "stuff", "global_start": 22.997, "global_end": 23.329}, {"text": "I", "global_start": 23.329, "global_end": 23.395}, {"text": "copied", "global_start": 23.395, "global_end": 23.793}]}, {"chunk_index": 26, "turn_index": 3, "speaker": "peter", "start": 23.793, "end": 24.523, "display_end": 24.633, "words": [{"text": "all", "global_start": 23.793, "global_end": 23.992}, {"text": "the", "global_start": 23.992, "global_end": 24.191}, {"text": "time!", "global_start": 24.191, "global_end": 24.523}]}, {"chunk_index": 27, "turn_index": 4, "speaker": "stewie", "start": 24.633, "end": 25.827, "display_end": 25.827, "words": [{"text": "Setting", "global_start": 24.633, "global_end": 25.155}, {"text": "two:", "global_start": 25.155, "global_end": 25.454}, {"text": "press", "global_start": 25.454, "global_end": 25.827}]}, {"chunk_index": 28, "turn_index": 4, "speaker": "stewie", "start": 25.827, "end": 26.722, "display_end": 26.722, "words": [{"text": "Windows", "global_start": 25.827, "global_end": 26.349}, {"text": "plus", "global_start": 26.349, "global_end": 26.648}, {"text": "V", "global_start": 26.648, "global_end": 26.722}]}, {"chunk_index": 29, "turn_index": 4, "speaker": "stewie", "start": 26.722, "end": 27.394, "display_end": 27.394, "words": [{"text": "and", "global_start": 26.722, "global_end": 26.946}, {"text": "turn", "global_start": 26.946, "global_end": 27.245}, {"text": "on", "global_start": 27.245, "global_end": 27.394}]}, {"chunk_index": 30, "turn_index": 4, "speaker": "stewie", "start": 27.394, "end": 29.408, "display_end": 29.408, "words": [{"text": "Clipboard", "global_start": 27.394, "global_end": 28.065}, {"text": "history.", "global_start": 28.065, "global_end": 28.662}, {"text": "Everything", "global_start": 28.662, "global_end": 29.408}]}, {"chunk_index": 31, "turn_index": 4, "speaker": "stewie", "start": 29.408, "end": 30.304, "display_end": 30.304, "words": [{"text": "you", "global_start": 29.408, "global_end": 29.632}, {"text": "copy,", "global_start": 29.632, "global_end": 30.005}, {"text": "from", "global_start": 30.005, "global_end": 30.304}]}, {"chunk_index": 32, "turn_index": 4, "speaker": "stewie", "start": 30.304, "end": 31.647, "display_end": 31.647, "words": [{"text": "links", "global_start": 30.304, "global_end": 30.677}, {"text": "to", "global_start": 30.677, "global_end": 30.826}, {"text": "paragraphs,", "global_start": 30.826, "global_end": 31.647}]}, {"chunk_index": 33, "turn_index": 4, "speaker": "stewie", "start": 31.647, "end": 32.542, "display_end": 32.542, "words": [{"text": "stays", "global_start": 31.647, "global_end": 32.02}, {"text": "saved", "global_start": 32.02, "global_end": 32.393}, {"text": "in", "global_start": 32.393, "global_end": 32.542}]}, {"chunk_index": 34, "turn_index": 4, "speaker": "stewie", "start": 32.542, "end": 33.587, "display_end": 33.697, "words": [{"text": "one", "global_start": 32.542, "global_end": 32.766}, {"text": "clean", "global_start": 32.766, "global_end": 33.139}, {"text": "popup.", "global_start": 33.139, "global_end": 33.587}]}, {"chunk_index": 35, "turn_index": 5, "speaker": "stewie", "start": 33.697, "end": 34.921, "display_end": 34.921, "words": [{"text": "Setting", "global_start": 33.697, "global_end": 34.201}, {"text": "three:", "global_start": 34.201, "global_end": 34.633}, {"text": "kill", "global_start": 34.633, "global_end": 34.921}]}, {"chunk_index": 36, "turn_index": 5, "speaker": "stewie", "start": 34.921, "end": 35.857, "display_end": 35.857, "words": [{"text": "Start", "global_start": 34.921, "global_end": 35.281}, {"text": "menu", "global_start": 35.281, "global_end": 35.569}, {"text": "ads.", "global_start": 35.569, "global_end": 35.857}]}, {"chunk_index": 37, "turn_index": 5, "speaker": "stewie", "start": 35.857, "end": 37.945, "display_end": 37.945, "words": [{"text": "Open", "global_start": 35.857, "global_end": 36.145}, {"text": "Settings,", "global_start": 36.145, "global_end": 36.793}, {"text": "Personalization,", "global_start": 36.793, "global_end": 37.945}]}, {"chunk_index": 38, "turn_index": 5, "speaker": "stewie", "start": 37.945, "end": 39.025, "display_end": 39.025, "words": [{"text": "Start,", "global_start": 37.945, "global_end": 38.377}, {"text": "and", "global_start": 38.377, "global_end": 38.593}, {"text": "switch", "global_start": 38.593, "global_end": 39.025}]}, {"chunk_index": 39, "turn_index": 5, "speaker": "stewie", "start": 39.025, "end": 40.609, "display_end": 40.609, "words": [{"text": "off", "global_start": 39.025, "global_end": 39.241}, {"text": "Show", "global_start": 39.241, "global_end": 39.529}, {"text": "recommendations", "global_start": 39.529, "global_end": 40.609}]}, {"chunk_index": 40, "turn_index": 5, "speaker": "stewie", "start": 40.609, "end": 41.905, "display_end": 41.905, "words": [{"text": "for", "global_start": 40.609, "global_end": 40.825}, {"text": "tips,", "global_start": 40.825, "global_end": 41.185}, {"text": "shortcuts,", "global_start": 41.185, "global_end": 41.905}]}, {"chunk_index": 41, "turn_index": 5, "speaker": "stewie", "start": 41.905, "end": 42.697, "display_end": 42.697, "words": [{"text": "new", "global_start": 41.905, "global_end": 42.121}, {"text": "apps,", "global_start": 42.121, "global_end": 42.481}, {"text": "and", "global_start": 42.481, "global_end": 42.697}]}, {"chunk_index": 42, "turn_index": 5, "speaker": "stewie", "start": 42.697, "end": 44.209, "display_end": 44.209, "words": [{"text": "more.", "global_start": 42.697, "global_end": 43.057}, {"text": "Goodbye", "global_start": 43.057, "global_end": 43.561}, {"text": "sponsored", "global_start": 43.561, "global_end": 44.209}]}, {"chunk_index": 43, "turn_index": 5, "speaker": "stewie", "start": 44.209, "end": 44.641, "display_end": 44.751, "words": [{"text": "bloat.", "global_start": 44.209, "global_end": 44.641}]}, {"chunk_index": 44, "turn_index": 6, "speaker": "stewie", "start": 44.751, "end": 46.071, "display_end": 46.071, "words": [{"text": "Setting", "global_start": 44.751, "global_end": 45.264}, {"text": "four:", "global_start": 45.264, "global_end": 45.631}, {"text": "search", "global_start": 45.631, "global_end": 46.071}]}, {"chunk_index": 45, "turn_index": 6, "speaker": "stewie", "start": 46.071, "end": 46.732, "display_end": 46.732, "words": [{"text": "End", "global_start": 46.071, "global_end": 46.291}, {"text": "task", "global_start": 46.291, "global_end": 46.585}, {"text": "in", "global_start": 46.585, "global_end": 46.732}]}, {"chunk_index": 46, "turn_index": 6, "speaker": "stewie", "start": 46.732, "end": 48.125, "display_end": 48.125, "words": [{"text": "Settings", "global_start": 46.732, "global_end": 47.318}, {"text": "under", "global_start": 47.318, "global_end": 47.685}, {"text": "System", "global_start": 47.685, "global_end": 48.125}]}, {"chunk_index": 47, "turn_index": 6, "speaker": "stewie", "start": 48.125, "end": 49.299, "display_end": 49.299, "words": [{"text": "for", "global_start": 48.125, "global_end": 48.345}, {"text": "developers", "global_start": 48.345, "global_end": 49.079}, {"text": "and", "global_start": 49.079, "global_end": 49.299}]}, {"chunk_index": 48, "turn_index": 6, "speaker": "stewie", "start": 49.299, "end": 50.106, "display_end": 50.106, "words": [{"text": "switch", "global_start": 49.299, "global_end": 49.739}, {"text": "it", "global_start": 49.739, "global_end": 49.886}, {"text": "on.", "global_start": 49.886, "global_end": 50.106}]}, {"chunk_index": 49, "turn_index": 6, "speaker": "stewie", "start": 50.106, "end": 50.766, "display_end": 50.766, "words": [{"text": "Next", "global_start": 50.106, "global_end": 50.399}, {"text": "time", "global_start": 50.399, "global_end": 50.693}, {"text": "a", "global_start": 50.693, "global_end": 50.766}]}, {"chunk_index": 50, "turn_index": 6, "speaker": "stewie", "start": 50.766, "end": 51.426, "display_end": 51.426, "words": [{"text": "game", "global_start": 50.766, "global_end": 51.06}, {"text": "or", "global_start": 51.06, "global_end": 51.206}, {"text": "app", "global_start": 51.206, "global_end": 51.426}]}, {"chunk_index": 51, "turn_index": 6, "speaker": "stewie", "start": 51.426, "end": 52.967, "display_end": 52.967, "words": [{"text": "freezes,", "global_start": 51.426, "global_end": 52.013}, {"text": "right-click", "global_start": 52.013, "global_end": 52.82}, {"text": "it", "global_start": 52.82, "global_end": 52.967}]}, {"chunk_index": 52, "turn_index": 6, "speaker": "stewie", "start": 52.967, "end": 53.847, "display_end": 53.847, "words": [{"text": "in", "global_start": 52.967, "global_end": 53.114}, {"text": "the", "global_start": 53.114, "global_end": 53.334}, {"text": "taskbar", "global_start": 53.334, "global_end": 53.847}]}, {"chunk_index": 53, "turn_index": 6, "speaker": "stewie", "start": 53.847, "end": 54.654, "display_end": 54.654, "words": [{"text": "and", "global_start": 53.847, "global_end": 54.067}, {"text": "click", "global_start": 54.067, "global_end": 54.434}, {"text": "End", "global_start": 54.434, "global_end": 54.654}]}, {"chunk_index": 54, "turn_index": 6, "speaker": "stewie", "start": 54.654, "end": 55.461, "display_end": 55.461, "words": [{"text": "task.", "global_start": 54.654, "global_end": 55.021}, {"text": "No", "global_start": 55.021, "global_end": 55.168}, {"text": "Task", "global_start": 55.168, "global_end": 55.461}]}, {"chunk_index": 55, "turn_index": 6, "speaker": "stewie", "start": 55.461, "end": 56.488, "display_end": 56.598, "words": [{"text": "Manager", "global_start": 55.461, "global_end": 55.975}, {"text": "needed.", "global_start": 55.975, "global_end": 56.488}]}, {"chunk_index": 56, "turn_index": 7, "speaker": "peter", "start": 56.598, "end": 57.253, "display_end": 57.253, "words": [{"text": "All", "global_start": 56.598, "global_end": 56.777}, {"text": "four", "global_start": 56.777, "global_end": 57.015}, {"text": "done", "global_start": 57.015, "global_end": 57.253}]}, {"chunk_index": 57, "turn_index": 7, "speaker": "peter", "start": 57.253, "end": 57.729, "display_end": 57.729, "words": [{"text": "in", "global_start": 57.253, "global_end": 57.372}, {"text": "under", "global_start": 57.372, "global_end": 57.669}, {"text": "a", "global_start": 57.669, "global_end": 57.729}]}, {"chunk_index": 58, "turn_index": 7, "speaker": "peter", "start": 57.729, "end": 58.681, "display_end": 58.681, "words": [{"text": "minute!", "global_start": 57.729, "global_end": 58.146}, {"text": "Follow", "global_start": 58.146, "global_end": 58.503}, {"text": "for", "global_start": 58.503, "global_end": 58.681}]}, {"chunk_index": 59, "turn_index": 7, "speaker": "peter", "start": 58.681, "end": 59.455, "display_end": 59.455, "words": [{"text": "part", "global_start": 58.681, "global_end": 58.919}, {"text": "two", "global_start": 58.919, "global_end": 59.098}, {"text": "before", "global_start": 59.098, "global_end": 59.455}]}, {"chunk_index": 60, "turn_index": 7, "speaker": "peter", "start": 59.455, "end": 60.764, "display_end": 60.764, "words": [{"text": "Windows", "global_start": 59.455, "global_end": 59.872}, {"text": "breaks", "global_start": 59.872, "global_end": 60.229}, {"text": "something", "global_start": 60.229, "global_end": 60.764}]}, {"chunk_index": 61, "turn_index": 7, "speaker": "peter", "start": 60.764, "end": 61.062, "display_end": 61.172, "words": [{"text": "else.", "global_start": 60.764, "global_end": 61.062}]}]};
+    const SCENES = [{"speaker": "peter", "line": "Just got a new Windows PC? Stop!", "step_label": "NEW PC ALERT", "scene_title": "Change These 4 Settings!", "breadcrumbs": ["New Windows PC", "Default Traps", "4 Must-Fix Settings"], "motion": "\ud83d\udea8 CHANGE THESE FIRST", "mode": "mock", "hook_icon": "\ud83d\udcbb\ud83d\udea8", "hook_headline": "NEW WINDOWS PC?!", "hook_sub": "4 DEFAULT SETTINGS TO FIX NOW", "start": 0.0, "end": 2.124}, {"speaker": "stewie", "line": "Out of the box, Windows hides file extensions, deletes your copy history, shows ads, and makes frozen apps annoying to close. Fix all four right now.", "step_label": "4 FIXES \u00b7 60 SECONDS", "scene_title": "Lock In Your Setup", "breadcrumbs": ["Extensions", "Clipboard", "No Ads", "End Task"], "motion": "\u26a1 4 PRO SETTINGS", "mode": "mock", "remotion_ui": "setup_checklist", "bullets": ["Show File Extensions", "Turn On Clipboard History", "Kill Start Menu Ads", "Enable Taskbar End Task"], "start": 2.124, "end": 10.967}, {"speaker": "stewie", "line": "Setting one: show file extensions. Open File Explorer, click View, then Show, and turn on File name extensions. Now a fake invoice dot P D F dot E X E can never trick you.", "step_label": "SETTING 01 \u00b7 SECURITY", "scene_title": "Show File Extensions", "breadcrumbs": ["File Explorer", "View", "Show", "File name extensions"], "motion": "\ud83d\udee1\ufe0f SPOT FAKE .EXE TRAPS", "mode": "mock", "remotion_ui": "explorer_ext", "start": 10.967, "end": 22.334}, {"speaker": "peter", "line": "Wait, I lose stuff I copied all the time!", "step_label": "SETTING 02 \u00b7 CLIPBOARD", "scene_title": "Never Lose Copied Text", "breadcrumbs": ["Copied Links", "Lost Text", "Win + V Fix"], "motion": "\ud83d\udccb STOP LOSING COPIES", "mode": "mock", "parallel_keys": ["\u229e WIN", "V"], "key_words": ["lose", "copied"], "bullets": ["Save last 25 copied items", "Pin passwords & links", "Paste anything anytime"], "start": 22.334, "end": 24.633}, {"speaker": "stewie", "line": "Setting two: press Windows plus V and turn on Clipboard history. Everything you copy, from links to paragraphs, stays saved in one clean popup.", "step_label": "SETTING 02 \u00b7 WIN + V", "scene_title": "Press Win + V \u2192 Turn On", "breadcrumbs": ["Win + V", "Turn On", "Full History"], "motion": "\u2328\ufe0f WIN + V CLIPBOARD", "mode": "mock", "remotion_ui": "clipboard_win_v", "parallel_keys": ["\u229e WIN", "V"], "key_words": ["windows", "plus", "v"], "start": 24.633, "end": 33.697}, {"speaker": "stewie", "line": "Setting three: kill Start menu ads. Open Settings, Personalization, Start, and switch off Show recommendations for tips, shortcuts, new apps, and more. Goodbye sponsored bloat.", "step_label": "SETTING 03 \u00b7 CLEAN UI", "scene_title": "Turn Off Start Menu Ads", "breadcrumbs": ["Settings", "Personalization", "Start", "Ads OFF"], "motion": "\ud83e\uddf9 ZERO START ADS", "mode": "mock", "remotion_ui": "start_ads_toggle", "start": 33.697, "end": 44.751}, {"speaker": "stewie", "line": "Setting four: search End task in Settings under System for developers and switch it on. Next time a game or app freezes, right-click it in the taskbar and click End task. No Task Manager needed.", "step_label": "SETTING 04 \u00b7 INSTANT KILL", "scene_title": "Enable Taskbar End Task", "breadcrumbs": ["Settings", "For Developers", "End Task ON"], "motion": "\u274c 1-CLICK APP KILL", "mode": "mock", "remotion_ui": "taskbar_end_task", "start": 44.751, "end": 56.598}, {"speaker": "peter", "line": "All four done in under a minute! Follow for part two before Windows breaks something else.", "step_label": "SETUP COMPLETE", "scene_title": "All 4 Settings Locked In!", "breadcrumbs": ["Extensions ON", "Win+V ON", "Ads OFF", "End Task ON"], "motion": "\u2705 NEW PC READY \u00b7 FOLLOW", "mode": "mock", "remotion_ui": "setup_checklist", "bullets": ["File Extensions Visible", "Win + V Clipboard Active", "Start Menu Ads Disabled", "Taskbar End Task Enabled"], "start": 56.598, "end": 61.172}];
+    const TOTAL_DURATION = 61.172;
+    const TOTAL_BG_FRAMES = 3701;
+    const SCREENS_REL = "../screens_ez_batch1";
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }
+    document.getElementById('progressBar').innerHTML = SCENES.map(() => `<div class="prog-seg"><div class="prog-fill"></div></div>`).join('');
+
+    function renderHookStage(icon, headline, sub, tRel) {
+      const p1 = (tRel * 1.8) % 1, p2 = (tRel * 1.8 + 0.5) % 1;
+      const shake = Math.sin(tRel * 36) * 7;
+      const zoom = 0.88 + 0.16 * easeOutCubic(Math.min(1, tRel * 1.6));
+      return `<div class="hook-stage"><div class="shock-ring" style="width:${140+p1*440}px;height:${140+p1*440}px;opacity:${1-p1};"></div><div class="shock-ring" style="width:${140+p2*440}px;height:${140+p2*440}px;opacity:${1-p2};"></div><div class="hook-card" style="transform:translateX(${shake}px) scale(${zoom});"><div style="font-size:74px;margin-bottom:10px;">${icon}</div><div style="font-size:40px;font-weight:900;color:#fff;">${headline}</div><div style="font-size:22px;font-weight:800;color:#fca5a5;margin-top:8px;">${sub}</div></div></div>`;
+    }
+
+    function renderParallelKeys(sc, activeWordText, tRel) {
+      if (!sc.parallel_keys) return '';
+      const wLower = (activeWordText || '').toLowerCase();
+      const isKeyWord = sc.key_words && sc.key_words.some(kw => wLower.includes(kw));
+      const pressed = isKeyWord || (tRel >= 0.25 && tRel <= 1.35);
+      return `<div class="floating-keys">` + sc.parallel_keys.map((k, idx) =>
+        `<div class="mini-key ${pressed ? 'pressed' : ''}">${k}</div>` + (idx < sc.parallel_keys.length - 1 ? `<span style="color:#94a3b8;font-size:26px;font-weight:900;">+</span>` : '')
+      ).join('') + `</div>`;
+    }
+
+    function springOut(x) {
+      const c4 = (2 * Math.PI) / 3;
+      return x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * c4) + 1;
+    }
+
+    function cursorSvg(x, y, clicking) {
+      return `<svg class="ui-cursor" style="left:${x}px;top:${y}px;" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg><div class="ui-ripple" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${clicking?1.45:0});opacity:${clicking?1:0};"></div>`;
+    }
+
+    function renderMock(sc, tRel, activeWordText) {
+      const keysHtml = renderParallelKeys(sc, activeWordText, tRel);
+      if (sc.hook_headline) return renderHookStage(sc.hook_icon || '⚡', sc.hook_headline, sc.hook_sub || '', tRel) + keysHtml;
+      if (sc.remotion_ui === 'explorer_ext') {
+        const showExt = tRel >= 2.2;
+        const menuOpen = tRel >= 0.7 && tRel < 2.4;
+        const clickP = Math.min(1, Math.max(0, tRel / 1.4));
+        const curX = 240 + 430 * easeInOut(clickP), curY = 440 - 240 * easeInOut(clickP);
+        const clicking = (tRel >= 1.9 && tRel <= 2.3);
+        const files = [
+          {name: showExt ? 'Budget.xlsx' : 'Budget', icon: '📊', warn: false},
+          {name: showExt ? 'invoice.pdf.exe' : 'invoice.pdf', icon: '📄', warn: true},
+          {name: showExt ? 'Notes.txt' : 'Notes', icon: '📝', warn: false},
+          {name: showExt ? 'Vacation.jpg' : 'Vacation', icon: '🖼️', warn: false}
+        ];
+        const rows = files.map(f => `<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:14px;background:${(showExt&&f.warn)?'#fef2f2':'#f8fafc'};border:2px solid ${(showExt&&f.warn)?'#ef4444':'#e2e8f0'};"><div style="font-size:24px;font-weight:800;color:${(showExt&&f.warn)?'#b91c1c':'#0f172a'};">${f.icon} ${f.name}</div>${(showExt&&f.warn)?`<span style="background:#ef4444;color:#fff;padding:4px 12px;border-radius:10px;font-size:16px;font-weight:900;">TRAP! NOT A PDF</span>`:''}</div>`).join('');
+        const menu = menuOpen ? `<div style="position:absolute;top:110px;right:60px;width:330px;background:#fff;border-radius:18px;padding:14px;border:2px solid #cbd5e1;box-shadow:0 20px 40px rgba(15,23,42,0.2);z-index:20;"><div style="padding:10px 14px;font-size:18px;font-weight:700;color:#64748b;">View › Show ›</div><div style="padding:12px 14px;border-radius:12px;background:${tRel>=1.5?'#eef2ff':'#f8fafc'};border:2px solid ${tRel>=1.5?'#4f46e5':'transparent'};font-size:20px;font-weight:900;color:#4f46e5;">${showExt?'☑':'☐'} File name extensions</div></div>` : '';
+        return `<div class="panel" style="position:relative;height:560px;justify-content:flex-start;"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:14px;"><div style="font-size:24px;font-weight:900;color:#0f172a;">📁 File Explorer · Documents</div><div style="background:#eef2ff;color:#4f46e5;padding:6px 16px;border-radius:10px;font-size:18px;font-weight:900;">View › Show</div></div>${rows}${menu}${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'clipboard_win_v') {
+        const pop = springOut(Math.min(1, Math.max(0, (tRel - 1.1) / 0.7)));
+        const items = ['🔑 API_KEY_2026_PROD', '🔗 https://microsoft.com/setup', '📋 Running 5 min late, sorry!'];
+        const cards = items.map((it, i) => `<div style="padding:16px 20px;border-radius:16px;background:${i===0?'#eef2ff':'#f8fafc'};border:2px solid ${i===0?'#4f46e5':'#e2e8f0'};font-size:22px;font-weight:800;color:#0f172a;">${it}</div>`).join('');
+        return `<div class="panel" style="width:760px;transform:scale(${0.82+0.18*pop});opacity:${0.3+0.7*pop};"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:28px;font-weight:900;color:#4f46e5;">📋 Clipboard History</div><span style="background:#dcfce7;color:#15803d;padding:5px 14px;border-radius:12px;font-size:16px;font-weight:900;">SAVED</span></div>${cards}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'start_ads_toggle') {
+        const off = tRel >= 1.8;
+        const curP = easeInOut(Math.min(1, Math.max(0, tRel / 1.5)));
+        const curX = 200 + 570 * curP, curY = 460 - 165 * curP;
+        const clicking = (tRel >= 1.55 && tRel <= 1.95);
+        const toggleBg = off ? '#cbd5e1' : '#4f46e5';
+        const knobX = off ? 4 : 36;
+        return `<div class="panel" style="position:relative;gap:24px;"><div style="font-size:26px;font-weight:900;color:#0f172a;">⚙️ Settings › Personalization › Start</div><div style="display:flex;align-items:center;justify-content:space-between;padding:24px;border-radius:18px;background:${off?'#ecfdf5':'#fef2f2'};border:2px solid ${off?'#10b981':'#fca5a5'};"><div><div style="font-size:23px;font-weight:900;color:#0f172a;">Show recommendations for tips, shortcuts &amp; ads</div><div style="font-size:18px;font-weight:700;color:${off?'#059669':'#dc2626'};margin-top:4px;">${off?'✅ ADS &amp; BLOAT OFF':'⚠️ SPONSORED ADS ON'}</div></div><div style="width:72px;height:40px;border-radius:20px;background:${toggleBg};position:relative;flex-shrink:0;"><div style="width:32px;height:32px;border-radius:50%;background:#fff;position:absolute;top:4px;left:${knobX}px;box-shadow:0 2px 6px rgba(0,0,0,0.25);"></div></div></div>${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'taskbar_end_task') {
+        const killed = tRel >= 2.4;
+        const menuOpen = tRel >= 0.8 && !killed;
+        const curP = easeInOut(Math.min(1, Math.max(0, (tRel - 0.5) / 1.5)));
+        const curX = 280 + 180 * curP, curY = 470 - 110 * curP;
+        const clicking = (tRel >= 2.1 && tRel <= 2.45);
+        return `<div class="panel" style="position:relative;height:560px;justify-content:space-between;"><div style="padding:26px;border-radius:18px;background:${killed?'#ecfdf5':'#fef2f2'};border:2px solid ${killed?'#10b981':'#ef4444'};text-align:center;"><div style="font-size:32px;font-weight:900;color:${killed?'#059669':'#b91c1c'};">${killed?'✅ FROZEN APP KILLED INSTANTLY':'🥶 FROZEN APP (NOT RESPONDING)'}</div><div style="font-size:20px;font-weight:700;color:#475569;margin-top:8px;">${killed?'Zero Task Manager needed':'Right-click taskbar icon → End task'}</div></div>${menuOpen?`<div style="align-self:center;width:300px;background:#fff;border-radius:16px;padding:12px;border:2px solid #cbd5e1;box-shadow:0 18px 36px rgba(0,0,0,0.18);"><div style="padding:10px 14px;font-size:19px;font-weight:700;color:#475569;">📌 Pin to taskbar</div><div style="padding:12px 14px;border-radius:10px;background:#fee2e2;color:#b91c1c;font-size:21px;font-weight:900;">❌ End task</div></div>`:'<div></div>'}<div style="height:64px;background:#0f172a;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:28px;color:#fff;font-size:24px;font-weight:900;"><span>⊞</span><span>📁</span><span style="padding:6px 14px;border-radius:10px;background:${killed?'#334155':'#ef4444'};">🧊 FrozenApp</span></div>${cursorSvg(curX,curY,clicking)}</div>${keysHtml}`;
+      }
+      if (sc.remotion_ui === 'setup_checklist') {
+        const items = sc.bullets || [];
+        const rows = items.map((b, i) => {
+          const done = tRel >= (i * 0.55 + 0.3);
+          return `<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:${done?'#ecfdf5':'#f8fafc'};border:2px solid ${done?'#10b981':'#e2e8f0'};font-size:23px;font-weight:900;color:${done?'#065f46':'#475569'};"><span>${done?'✅':'⬜'}</span><span>${b}</span></div>`;
+        }).join('');
+        return `<div class="panel"><div style="font-size:30px;font-weight:900;color:#4f46e5;">${sc.scene_title}</div>${rows}</div>${keysHtml}`;
+      }
+      if (sc.terminal_cmd) {
+        const typed = sc.terminal_cmd.substring(0, Math.min(sc.terminal_cmd.length, Math.floor(tRel * 18)));
+        return `<div class="term"><div style="color:#38bdf8;font-weight:700;">Administrator: Command Prompt</div><br><div>C:\Windows\System32&gt; <span style="color:#fff;font-weight:700;">${typed}</span><span style="background:#38bdf8;color:#38bdf8;">_</span></div></div>${keysHtml}`;
+      }
+      const bullets = (sc.bullets || sc.breadcrumbs || []).map((b, i) => `<div style="font-size:24px;font-weight:800;color:#0f172a;">${i+1}. ${b}</div>`).join('');
+      return `<div class="panel"><div style="font-size:30px;font-weight:900;color:#4f46e5;">${sc.scene_title}</div>${bullets}</div>${keysHtml}`;
+    }
+
+    function renderScreenshot(sc, tRel, activeWordText) {
+      const scaleX = 920.0 / sc.w, scaleY = 580.0 / sc.h;
+      const scaleF = Math.min(scaleX, scaleY);
+      const offX = (920 - sc.w * scaleF) / 2, offY = (580 - sc.h * scaleF) / 2;
+      const zoomProg = easeInOut(Math.min(1, Math.max(0, (tRel - 0.2) / 0.85)));
+      const zoomScale = sc.rect ? (1.0 + 0.42 * zoomProg) : 1.08;
+      let panX = 0, panY = 0, overlay = '', cursorHtml = '';
+      if (sc.rect) {
+        const tx = offX + sc.rect.x * scaleF, ty = offY + sc.rect.y * scaleF;
+        const tw = sc.rect.w * scaleF, th = sc.rect.h * scaleF;
+        const cx = tx + tw / 2, cy = ty + th / 2;
+        panX = (460 - cx) * 0.48 * zoomProg; panY = (290 - cy) * 0.48 * zoomProg;
+        const ringOp = Math.min(1, Math.max(0, (tRel - 0.3) * 2.5));
+        overlay = `<div class="hl-ring" style="left:${tx-8}px;top:${ty-8}px;width:${tw+16}px;height:${th+16}px;opacity:${ringOp};"></div>`;
+        const moveP = easeInOut(Math.min(1, Math.max(0, tRel / 0.9)));
+        const curX = 120 + (cx - 120) * moveP, curY = 480 + (cy - 480) * moveP;
+        const clicking = (tRel >= 0.95 && tRel <= 1.35);
+        cursorHtml = `<svg class="ui-cursor" style="left:${curX}px;top:${curY}px;" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg><div class="ui-ripple" style="left:${curX}px;top:${curY}px;transform:translate(-50%,-50%) scale(${clicking?1.4:0});opacity:${clicking?1:0};"></div>`;
+      }
+      const badgeHtml = (sc.badge && tRel >= 0.8) ? `<div class="status-pill">${sc.badge}</div>` : '';
+      const keysHtml = renderParallelKeys(sc, activeWordText, tRel);
+      return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><div class="ss-wrap" style="transform:translate(${panX}px,${panY}px) scale(${zoomScale});"><img class="ss-img" src="${SCREENS_REL}/${sc.file}" />${overlay}${cursorHtml}</div>${badgeHtml}${keysHtml}</div>`;
+    }
+
+    window.renderAt = function(t) {
+      const bgIdx = (Math.floor(t * 60) % TOTAL_BG_FRAMES) + 1;
+      document.getElementById('minecraftBg').src = `assets/bg_frames_factory/frame_${String(bgIdx).padStart(5,'0')}.jpg`;
+      let sc = SCENES[0];
+      for (const s of SCENES) { if (t >= s.start && t < s.end) { sc = s; break; } }
+      if (t >= TOTAL_DURATION) sc = SCENES[SCENES.length - 1];
+      const tRel = Math.max(0, t - sc.start);
+      const segs = document.querySelectorAll('.prog-fill');
+      SCENES.forEach((s, i) => {
+        if (t >= s.end) segs[i].style.width = '100%';
+        else if (t <= s.start) segs[i].style.width = '0%';
+        else segs[i].style.width = `${((t - s.start) / (s.end - s.start)) * 100}%`;
+      });
+      let activeChunk = null, activeWordText = '';
+      for (const ch of CAPTIONS_DATA.chunks) { if (t >= ch.start && t <= ch.display_end) { activeChunk = ch; break; } }
+      if (activeChunk) { for (const w of activeChunk.words) { if (t >= w.global_start && t <= w.global_end) { activeWordText = w.text; break; } } }
+      document.getElementById('captions').innerHTML = activeChunk ? activeChunk.words.map(w => `<span class="caption-word ${(t >= w.global_start && t <= w.global_end) ? 'word-active' : ''}">${w.text}</span>`).join('') : '';
+      document.getElementById('stepLabel').innerText = sc.step_label || '';
+      document.getElementById('sceneTitle').innerText = sc.scene_title || '';
+      document.getElementById('motionBadge').innerText = sc.motion || '';
+      document.getElementById('breadcrumb').innerHTML = (sc.breadcrumbs || []).map((b, i) => {
+        const last = i === sc.breadcrumbs.length - 1;
+        return `<span class="${last ? 'path-action' : 'path-token'}">${b}</span>` + (!last ? `<span class="path-arrow">›</span>` : '');
+      }).join('');
+      const badge = document.getElementById('cardSourceBadge');
+      if (sc.mode === 'screenshot') {
+        document.getElementById('cardHeaderTitle').innerText = sc.file;
+        badge.innerText = 'CLEAN SCREENSHOT'; badge.className = 'card-badge badge-clean';
+        document.getElementById('cardBody').innerHTML = renderScreenshot(sc, tRel, activeWordText);
+      } else {
+        document.getElementById('cardHeaderTitle').innerText = 'MOTION GRAPHIC';
+        badge.innerText = 'CUSTOM EFFECT'; badge.className = 'card-badge badge-mock';
+        document.getElementById('cardBody').innerHTML = renderMock(sc, tRel, activeWordText);
+      }
+      const peterEl = document.getElementById('peterImg'), stewieEl = document.getElementById('stewieImg');
+      const slideIn = easeOutCubic(Math.min(1, tRel / 0.2)), bob = Math.sin(t * 7) * 8;
+      if (sc.speaker === 'peter') {
+        peterEl.style.transform = `translateX(${-1200*(1-slideIn)}px) translateY(${bob}px)`;
+        stewieEl.style.transform = `translateX(1200px)`;
+      } else {
+        stewieEl.style.transform = `translateX(${1200*(1-slideIn)}px) translateY(${bob}px)`;
+        peterEl.style.transform = `translateX(-1200px)`;
+      }
+    };
+  </script>
+</body>
+</html>

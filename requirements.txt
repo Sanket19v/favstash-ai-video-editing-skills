@@ -1,0 +1,18 @@
+# Core frame capture, HTML rendering & image processing
+playwright>=1.50.0
+pillow>=11.0.0
+opencv-python>=4.10.0
+numpy>=1.26.0
+
+# Audio mixing, TTS & media fetching
+pydub>=0.25.1
+audioop-lts>=0.2.1; python_version >= "3.13"
+requests>=2.32.0
+python-dotenv>=1.0.1
+edge-tts>=7.0.0
+yt-dlp>=2025.1.1
+
+# Optional local TTS / transcription helpers
+soundfile>=0.13.0
+kokoro-onnx>=0.4.7
+faster-whisper>=1.1.0

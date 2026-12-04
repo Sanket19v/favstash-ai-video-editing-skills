@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DISM System Repair - Ez_peter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body { background: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, sans-serif; overflow: hidden; }
+    #stage { position: relative; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+    #minecraftBg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; filter: brightness(0.84); }
+    #topArea { position: absolute; top: 40px; left: 40px; width: 1000px; display: flex; flex-direction: column; align-items: center; z-index: 20; }
+    #progressBar { width: 100%; height: 9px; display: flex; gap: 4px; margin-bottom: 16px; }
+    .prog-seg { flex: 1; height: 100%; background: rgba(255,255,255,0.25); border-radius: 4px; overflow: hidden; }
+    .prog-fill { width: 0%; height: 100%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    #pillTag { background: rgba(0,0,0,0.8); backdrop-filter: blur(14px); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: 2px; padding: 5px 22px; border-radius: 20px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2); }
+    #stepLabel { color: #38bdf8; font-size: 24px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+    #sceneTitle { font-size: 46px; font-weight: 900; text-align: center; line-height: 1.1; margin-bottom: 10px; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,0.95); }
+    #breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(15,23,42,0.85); backdrop-filter: blur(12px); padding: 6px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); }
+    .path-token { background: rgba(255,255,255,0.18); color: #fff; padding: 2px 12px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    .path-arrow { color: #38bdf8; font-size: 18px; }
+    .path-action { background: #4f46e5; color: #fff; padding: 2px 14px; border-radius: 8px; font-size: 18px; font-weight: 800; }
+    #showcaseContainer { position: absolute; top: 245px; left: 40px; width: 1000px; height: 700px; z-index: 10; display: flex; align-items: center; justify-content: center; }
+    .showcase-card { width: 100%; height: 100%; background: rgba(248,250,252,0.96); border-radius: 30px; border: 2.5px solid rgba(255,255,255,0.9); box-shadow: 0 30px 70px rgba(0,0,0,0.68); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card-header { height: 52px; background: #fff; border-bottom: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .card-dots { display: flex; gap: 9px; }
+    .card-dot { width: 13px; height: 13px; border-radius: 50%; }
+    .card-title-text { color: #475569; font-size: 16px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .card-badge { padding: 4px 14px; border-radius: 10px; font-size: 13px; font-weight: 900; }
+    .badge-clean { background: #dcfce7; color: #15803d; }
+    .badge-mock { background: #e0e7ff; color: #4338ca; }
+    .card-body { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #ffffff 0%, #edf2f7 100%); }
+
+    .hook-stage { width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #090d16 78%); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .shock-ring { position: absolute; border-radius: 50%; border: 3px solid rgba(239,68,68,0.55); pointer-events: none; }
+    .hook-card { position: relative; z-index: 10; background: rgba(239,68,68,0.16); border: 2.5px solid #ef4444; border-radius: 26px; padding: 34px 48px; text-align: center; box-shadow: 0 0 45px rgba(239,68,68,0.45); }
+
+    .floating-keys { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 60; background: rgba(15,23,42,0.88); backdrop-filter: blur(14px); padding: 14px 24px; border-radius: 22px; border: 2px solid rgba(129,140,248,0.7); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    .mini-key { min-width: 78px; height: 74px; padding: 0 16px; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #0f172a; box-shadow: 0 8px 0 #cbd5e1; }
+    .mini-key.pressed { transform: translateY(6px); box-shadow: 0 2px 0 #818cf8; background: #4f46e5; color: #fff; }
+
+    .ss-wrap { position: relative; width: 920px; height: 580px; display: flex; align-items: center; justify-content: center; transform-origin: center center; }
+    .ss-img { width: 920px; height: 580px; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.16); }
+    .hl-ring { position: absolute; border: 4px solid #4f46e5; border-radius: 12px; background: rgba(79,70,229,0.14); box-shadow: 0 0 28px rgba(79,70,229,0.6); pointer-events: none; }
+    .status-pill { position: absolute; top: 22px; right: 22px; background: #4f46e5; color: #fff; font-size: 20px; font-weight: 900; padding: 10px 22px; border-radius: 16px; border: 2px solid #fff; box-shadow: 0 12px 28px rgba(79,70,229,0.45); z-index: 30; }
+    .ui-cursor { position: absolute; width: 40px; height: 40px; z-index: 50; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+    .ui-ripple { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #4f46e5; background: rgba(79,70,229,0.25); z-index: 49; pointer-events: none; }
+    .keycap-3d { width: 170px; height: 170px; background: #fff; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: #0f172a; border: 2px solid #e2e8f0; box-shadow: 0 16px 0 #cbd5e1, 0 26px 40px rgba(15,23,42,0.16); }
+    .keycap-3d.pressed { transform: translateY(12px); box-shadow: 0 4px 0 #94a3b8, 0 10px 26px rgba(79,70,229,0.45); background: #eef2ff; border-color: #6366f1; color: #4f46e5; }
+    .panel { width: 860px; background: #fff; border-radius: 26px; padding: 34px; border: 2px solid #e2e8f0; box-shadow: 0 20px 45px rgba(15,23,42,0.1); display: flex; flex-direction: column; gap: 20px; }
+    .term { width: 900px; height: 560px; background: #0b0f19; border-radius: 24px; padding: 34px; font-family: 'JetBrains Mono', Consolas, monospace; color: #e2e8f0; font-size: 22px; line-height: 1.65; border: 2px solid #334155; box-shadow: 0 25px 50px rgba(0,0,0,0.35); }
+    #motionBadge { position: absolute; top: 960px; left: 50%; transform: translateX(-50%); z-index: 25; padding: 8px 28px; border-radius: 32px; font-size: 22px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; background: #4f46e5; color: #fff; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 12px 30px rgba(0,0,0,0.65); white-space: nowrap; }
+    #captions { position: absolute; top: 1020px; left: 40px; width: 1000px; height: 160px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px; text-align: center; z-index: 30; }
+    .caption-word { font-size: 56px; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1.1; padding: 6px 18px; border-radius: 20px; display: inline-block; background: rgba(10,10,10,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); }
+    .caption-word.word-active { background: #1a6cf0 !important; color: #fff !important; transform: scale(1.08); border: 2px solid #60a5fa !important; box-shadow: 0 10px 30px rgba(26,108,240,0.65); }
+    .char-layer { position: absolute; bottom: -150px; left: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 15; }
+    #peterImg, #stewieImg { position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px; object-fit: contain; transform-origin: bottom center; filter: drop-shadow(0 25px 35px rgba(0,0,0,0.5)); }
+    #peterImg { transform: translateX(-1200px); }
+    #stewieImg { transform: translateX(1200px); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <img id="minecraftBg" src="assets/bg_frames_ez_batch1/frame_00001.jpg" alt="Minecraft">
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">PC REPAIR BY EZ_PETER</div>
+      <div id="stepLabel"></div>
+      <div id="sceneTitle"></div>
+      <div id="breadcrumb"></div>
+    </div>
+    <div id="showcaseContainer">
+      <div class="showcase-card">
+        <div class="card-header">
+          <div class="card-dots"><div class="card-dot" style="background:#ff5f56"></div><div class="card-dot" style="background:#ffbd2e"></div><div class="card-dot" style="background:#27c93f"></div></div>
+          <div class="card-title-text" id="cardHeaderTitle">WINDOWS UI</div>
+          <div class="card-badge badge-clean" id="cardSourceBadge">CLEAN</div>
+        </div>
+        <div class="card-body" id="cardBody"></div>
+      </div>
+    </div>
+    <div id="motionBadge"></div>
+    <div id="captions"></div>
+    <div class="char-layer">
+      <img id="peterImg" src="../assets/peter.png" alt="Peter">
+      <img id="stewieImg" src="../assets/stewie.png" alt="Stewie">
+    </div>
+  </div>
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 32.451, "turn_ranges": [{"line_index": 0, "speaker": "peter", "start": 0.0, "speech_end": 2.317, "end": 2.427}, {"line_index": 1, "speaker": "stewie", "start": 2.427, "speech_end": 7.206, "end": 7.316}, {"line_index": 2, "speaker": "peter", "start": 7.316, "speech_end": 8.777, "end": 8.887}, {"line_index": 3, "speaker": "stewie", "start": 8.887, "speech_end": 12.651, "end": 12.761}, {"line_index": 4, "speaker": "stewie", "start": 12.761, "speech_end": 19.192, "end": 19.302}, {"line_index": 5, "speaker": "peter", "start": 19.302, "speech_end": 20.52, "end": 20.63}, {"line_index": 6, "speaker": "stewie", "start": 20.63, "speech_end": 26.894, "end": 27.004}, {"line_index": 7, "speaker": "peter", "start": 27.004, "speech_end": 32.341, "end": 32.451}], "chunks": [{"chunk_index": 0, "turn_index": 0, "speaker": "peter", "start": 0.0, "end": 1.871, "display_end": 1.871, "words": [{"text": "Windows", "global_start": 0.0, "global_end": 0.624}, {"text": "freezing?", "global_start": 0.624, "global_end": 1.426}, {"text": "Watch", "global_start": 1.426, "global_end": 1.871}]}, {"chunk_index": 1, "turn_index": 0, "speaker": "peter", "start": 1.871, "end": 2.317, "display_end": 2.427, "words": [{"text": "this!", "global_start": 1.871, "global_end": 2.317}]}, {"chunk_index": 2, "turn_index": 1, "speaker": "stewie", "start": 2.427, "end": 3.775, "display_end": 3.775, "words": [{"text": "Don't", "global_start": 2.427, "global_end": 2.733}, {"text": "reinstall", "global_start": 2.733, "global_end": 3.285}, {"text": "Windows,", "global_start": 3.285, "global_end": 3.775}]}, {"chunk_index": 3, "turn_index": 1, "speaker": "stewie", "start": 3.775, "end": 4.633, "display_end": 4.633, "words": [{"text": "fat", "global_start": 3.775, "global_end": 3.959}, {"text": "man.", "global_start": 3.959, "global_end": 4.204}, {"text": "There's", "global_start": 4.204, "global_end": 4.633}]}, {"chunk_index": 4, "turn_index": 1, "speaker": "stewie", "start": 4.633, "end": 5.613, "display_end": 5.613, "words": [{"text": "a", "global_start": 4.633, "global_end": 4.694}, {"text": "hidden", "global_start": 4.694, "global_end": 5.062}, {"text": "Microsoft", "global_start": 5.062, "global_end": 5.613}]}, {"chunk_index": 5, "turn_index": 1, "speaker": "stewie", "start": 5.613, "end": 6.716, "display_end": 6.716, "words": [{"text": "repair", "global_start": 5.613, "global_end": 5.981}, {"text": "command", "global_start": 5.981, "global_end": 6.409}, {"text": "built", "global_start": 6.409, "global_end": 6.716}]}, {"chunk_index": 6, "turn_index": 1, "speaker": "stewie", "start": 6.716, "end": 7.206, "display_end": 7.316, "words": [{"text": "right", "global_start": 6.716, "global_end": 7.022}, {"text": "in.", "global_start": 7.022, "global_end": 7.206}]}, {"chunk_index": 7, "turn_index": 2, "speaker": "peter", "start": 7.316, "end": 8.175, "display_end": 8.175, "words": [{"text": "Wait,", "global_start": 7.316, "global_end": 7.746}, {"text": "how", "global_start": 7.746, "global_end": 8.004}, {"text": "do", "global_start": 8.004, "global_end": 8.175}]}, {"chunk_index": 8, "turn_index": 2, "speaker": "peter", "start": 8.175, "end": 8.777, "display_end": 8.887, "words": [{"text": "I", "global_start": 8.175, "global_end": 8.261}, {"text": "run", "global_start": 8.261, "global_end": 8.519}, {"text": "it?", "global_start": 8.519, "global_end": 8.777}]}, {"chunk_index": 9, "turn_index": 3, "speaker": "stewie", "start": 8.887, "end": 10.101, "display_end": 10.101, "words": [{"text": "Search", "global_start": 8.887, "global_end": 9.251}, {"text": "Command", "global_start": 9.251, "global_end": 9.676}, {"text": "Prompt,", "global_start": 9.676, "global_end": 10.101}]}, {"chunk_index": 10, "turn_index": 3, "speaker": "stewie", "start": 10.101, "end": 11.133, "display_end": 11.133, "words": [{"text": "right-click", "global_start": 10.101, "global_end": 10.769}, {"text": "it,", "global_start": 10.769, "global_end": 10.951}, {"text": "and", "global_start": 10.951, "global_end": 11.133}]}, {"chunk_index": 11, "turn_index": 3, "speaker": "stewie", "start": 11.133, "end": 11.801, "display_end": 11.801, "words": [{"text": "choose", "global_start": 11.133, "global_end": 11.498}, {"text": "Run", "global_start": 11.498, "global_end": 11.68}, {"text": "as", "global_start": 11.68, "global_end": 11.801}]}, {"chunk_index": 12, "turn_index": 3, "speaker": "stewie", "start": 11.801, "end": 12.651, "display_end": 12.761, "words": [{"text": "administrator.", "global_start": 11.801, "global_end": 12.651}]}, {"chunk_index": 13, "turn_index": 4, "speaker": "stewie", "start": 12.761, "end": 13.772, "display_end": 13.772, "words": [{"text": "Now", "global_start": 12.761, "global_end": 13.037}, {"text": "type", "global_start": 13.037, "global_end": 13.404}, {"text": "DISM", "global_start": 13.404, "global_end": 13.772}]}, {"chunk_index": 14, "turn_index": 4, "speaker": "stewie", "start": 13.772, "end": 15.242, "display_end": 15.242, "words": [{"text": "slash", "global_start": 13.772, "global_end": 14.231}, {"text": "Online", "global_start": 14.231, "global_end": 14.782}, {"text": "slash", "global_start": 14.782, "global_end": 15.242}]}, {"chunk_index": 15, "turn_index": 4, "speaker": "stewie", "start": 15.242, "end": 18.09, "display_end": 18.09, "words": [{"text": "Cleanup-Image", "global_start": 15.242, "global_end": 16.436}, {"text": "slash", "global_start": 16.436, "global_end": 16.895}, {"text": "RestoreHealth", "global_start": 16.895, "global_end": 18.09}]}, {"chunk_index": 16, "turn_index": 4, "speaker": "stewie", "start": 18.09, "end": 19.192, "display_end": 19.302, "words": [{"text": "and", "global_start": 18.09, "global_end": 18.365}, {"text": "hit", "global_start": 18.365, "global_end": 18.641}, {"text": "Enter.", "global_start": 18.641, "global_end": 19.192}]}, {"chunk_index": 17, "turn_index": 5, "speaker": "peter", "start": 19.302, "end": 20.071, "display_end": 20.071, "words": [{"text": "What", "global_start": 19.302, "global_end": 19.558}, {"text": "does", "global_start": 19.558, "global_end": 19.815}, {"text": "that", "global_start": 19.815, "global_end": 20.071}]}, {"chunk_index": 18, "turn_index": 5, "speaker": "peter", "start": 20.071, "end": 20.52, "display_end": 20.63, "words": [{"text": "even", "global_start": 20.071, "global_end": 20.328}, {"text": "do?", "global_start": 20.328, "global_end": 20.52}]}, {"chunk_index": 19, "turn_index": 6, "speaker": "stewie", "start": 20.63, "end": 21.333, "display_end": 21.333, "words": [{"text": "It", "global_start": 20.63, "global_end": 20.758}, {"text": "scans", "global_start": 20.758, "global_end": 21.077}, {"text": "your", "global_start": 21.077, "global_end": 21.333}]}, {"chunk_index": 20, "turn_index": 6, "speaker": "stewie", "start": 21.333, "end": 22.548, "display_end": 22.548, "words": [{"text": "Windows", "global_start": 21.333, "global_end": 21.781}, {"text": "system", "global_start": 21.781, "global_end": 22.164}, {"text": "image,", "global_start": 22.164, "global_end": 22.548}]}, {"chunk_index": 21, "turn_index": 6, "speaker": "stewie", "start": 22.548, "end": 23.506, "display_end": 23.506, "words": [{"text": "checks", "global_start": 22.548, "global_end": 22.931}, {"text": "the", "global_start": 22.931, "global_end": 23.123}, {"text": "WinSxS", "global_start": 23.123, "global_end": 23.506}]}, {"chunk_index": 22, "turn_index": 6, "speaker": "stewie", "start": 23.506, "end": 24.529, "display_end": 24.529, "words": [{"text": "store,", "global_start": 23.506, "global_end": 23.89}, {"text": "and", "global_start": 23.89, "global_end": 24.082}, {"text": "repairs", "global_start": 24.082, "global_end": 24.529}]}, {"chunk_index": 23, "turn_index": 6, "speaker": "stewie", "start": 24.529, "end": 25.68, "display_end": 25.68, "words": [{"text": "corrupted", "global_start": 24.529, "global_end": 25.104}, {"text": "files", "global_start": 25.104, "global_end": 25.424}, {"text": "from", "global_start": 25.424, "global_end": 25.68}]}, {"chunk_index": 24, "turn_index": 6, "speaker": "stewie", "start": 25.68, "end": 26.894, "display_end": 27.004, "words": [{"text": "Microsoft's", "global_start": 25.68, "global_end": 26.383}, {"text": "servers.", "global_start": 26.383, "global_end": 26.894}]}, {"chunk_index": 25, "turn_index": 7, "speaker": "peter", "start": 27.004, "end": 27.71, "display_end": 27.71, "words": [{"text": "So", "global_start": 27.004, "global_end": 27.161}, {"text": "it", "global_start": 27.161, "global_end": 27.318}, {"text": "fixes", "global_start": 27.318, "global_end": 27.71}]}, {"chunk_index": 26, "turn_index": 7, "speaker": "peter", "start": 27.71, "end": 29.045, "display_end": 29.045, "words": [{"text": "the", "global_start": 27.71, "global_end": 27.946}, {"text": "foundation,", "global_start": 27.946, "global_end": 28.809}, {"text": "not", "global_start": 28.809, "global_end": 29.045}]}, {"chunk_index": 27, "turn_index": 7, "speaker": "peter", "start": 29.045, "end": 30.3, "display_end": 30.3, "words": [{"text": "just", "global_start": 29.045, "global_end": 29.359}, {"text": "the", "global_start": 29.359, "global_end": 29.594}, {"text": "symptoms!", "global_start": 29.594, "global_end": 30.3}]}, {"chunk_index": 28, "turn_index": 7, "speaker": "peter", "start": 30.3, "end": 31.321, "display_end": 31.321, "words": [{"text": "Follow", "global_start": 30.3, "global_end": 30.771}, {"text": "for", "global_start": 30.771, "global_end": 31.007}, {"text": "more", "global_start": 31.007, "global_end": 31.321}]}, {"chunk_index": 29, "turn_index": 7, "speaker": "peter", "start": 31.321, "end": 32.341, "display_end": 32.451, "words": [{"text": "Windows", "global_start": 31.321, "global_end": 31.87}, {"text": "hacks.", "global_start": 31.87, "global_end": 32.341}]}]};
+    const SCENES = [{"step_label": "\ud83d\udea8 SYSTEM ALERT", "scene_title": "Windows Freezing?", "breadcrumbs": ["Windows 11", "System Files", "Corrupted"], "motion": "\u26a0\ufe0f FREEZE DETECTED", "mode": "mock", "mock": "dism_hook", "speaker": "peter", "start": 0.0, "end": 2.427}, {"step_label": "HIDDEN REPAIR TOOL", "scene_title": "Built-In Microsoft Fix", "breadcrumbs": ["No Reinstall", "DISM Tool", "1 Command"], "motion": "\ud83d\udee0\ufe0f MICROSOFT DISM ENGINE", "mode": "mock", "mock": "dism_hook", "speaker": "stewie", "start": 2.427, "end": 7.316}, {"step_label": "STEP 01 \u00b7 TERMINAL", "scene_title": "Open Command Prompt", "breadcrumbs": ["Start", "Command Prompt", "Admin"], "motion": "\u26a1 LAUNCH ADMIN TERMINAL", "mode": "mock", "mock": "cmd_admin", "speaker": "peter", "start": 7.316, "end": 8.887}, {"step_label": "STEP 01 \u00b7 ADMIN", "scene_title": "Run as Administrator", "breadcrumbs": ["Search CMD", "Right-Click", "Run as Admin"], "motion": "\ud83d\udee1\ufe0f ADMIN PRIVILEGES ON", "mode": "mock", "mock": "cmd_admin", "speaker": "stewie", "start": 8.887, "end": 12.761}, {"step_label": "STEP 02 \u00b7 COMMAND", "scene_title": "Run DISM RestoreHealth", "breadcrumbs": ["CMD", "DISM /RestoreHealth", "Enter"], "motion": "\u2328\ufe0f TYPING DISM COMMAND", "mode": "mock", "mock": "dism_term", "speaker": "stewie", "start": 12.761, "end": 19.302}, {"step_label": "HOW IT WORKS", "scene_title": "Scans System Image", "breadcrumbs": ["DISM", "WinSxS Store", "Health Check"], "motion": "\ud83d\udd0d SCANNING WINSXS STORE", "mode": "mock", "mock": "dism_progress", "speaker": "peter", "start": 19.302, "end": 20.63}, {"step_label": "MICROSOFT SERVERS", "scene_title": "Repairs Corrupted Files", "breadcrumbs": ["Windows Update", "Replace Bad Files", "100%"], "motion": "\u2601\ufe0f REPAIRING SYSTEM FILES", "mode": "mock", "mock": "dism_progress", "speaker": "stewie", "start": 20.63, "end": 27.004}, {"step_label": "FOUNDATION FIXED", "scene_title": "Windows Restored!", "breadcrumbs": ["DISM Complete", "Zero Errors", "Follow"], "motion": "\u2705 FOUNDATION RESTORED", "mode": "mock", "mock": "dism_done", "speaker": "peter", "start": 27.004, "end": 32.451}];
+    const TOTAL_DURATION = 32.451;
+    const TOTAL_BG_FRAMES = 2103;
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }
+    document.getElementById('progressBar').innerHTML = SCENES.map(() => `<div class="prog-seg"><div class="prog-fill"></div></div>`).join('');
+
+    function renderHookStage(icon, headline, sub, tRel) {
+      const p1 = (tRel * 1.8) % 1, p2 = (tRel * 1.8 + 0.5) % 1;
+      const shake = Math.sin(tRel * 36) * 7;
+      const zoom = 0.88 + 0.16 * easeOutCubic(Math.min(1, tRel * 1.6));
+      return `
+        <div class="hook-stage">
+          <div class="shock-ring" style="width:${140+p1*440}px;height:${140+p1*440}px;opacity:${1-p1};"></div>
+          <div class="shock-ring" style="width:${140+p2*440}px;height:${140+p2*440}px;opacity:${1-p2};"></div>
+          <div class="hook-card" style="transform:translateX(${shake}px) scale(${zoom});">
+            <div style="font-size:74px;margin-bottom:10px;">${icon}</div>
+            <div style="font-size:40px;font-weight:900;color:#fff;letter-spacing:-0.5px;">${headline}</div>
+            <div style="font-size:22px;font-weight:800;color:#fca5a5;margin-top:8px;">${sub}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMock(sc, tRel) {
+      const k = sc.mock;
+      if (k === 'dism_hook') return renderHookStage('⚠️', 'WINDOWS FREEZING?', 'CORRUPTED SYSTEM FILES DETECTED', tRel);
+      if (k === 'cpu_hook') return renderHookStage('🔥', 'CPU STUCK AT 100%?', 'BACKGROUND BLOAT OVERLOAD', tRel);
+      if (k === 'mouse_dead') return renderHookStage('🖱️💀', 'MOUSE JUST DIED?!', 'ZERO MOUSE · 4 PRO SHORTCUTS', tRel);
+      if (k === 'cmd_admin') {
+        const hl = tRel >= 0.6;
+        return `<div class="panel" style="width:720px;"><div style="font-size:26px;font-weight:900;">Command Prompt (Desktop app)</div><div style="padding:18px;border-radius:14px;background:${hl?'#eef2ff':'#f8fafc'};border:2px solid ${hl?'#4f46e5':'#cbd5e1'};font-size:24px;font-weight:900;color:#4f46e5;">🛡️ Run as administrator</div></div>`;
+      }
+      if (k === 'dism_term') {
+        const cmd = "DISM /Online /Cleanup-Image /RestoreHealth";
+        const typed = cmd.substring(0, Math.min(cmd.length, Math.floor(tRel * 16)));
+        return `<div class="term"><div style="color:#38bdf8;font-weight:700;">Administrator: Command Prompt</div><br><div>C:\Windows\System32&gt; <span style="color:#fff;font-weight:700;">${typed}</span><span style="background:#38bdf8;color:#38bdf8;">_</span></div></div>`;
+      }
+      if (k === 'dism_progress') {
+        const pct = Math.min(100, Math.floor(20 + tRel * 35));
+        return `<div class="term"><div style="color:#38bdf8;font-weight:700;">DISM /Online /Cleanup-Image /RestoreHealth</div><br><div>Scanning WinSxS Component Store...</div><div style="margin-top:16px;color:#10b981;font-weight:700;">[=========================== ${pct}% ===========================]</div><div style="margin-top:16px;color:#94a3b8;">Downloading clean files from Microsoft Update...</div></div>`;
+      }
+      if (k === 'dism_done') return `<div class="panel" style="border-color:#10b981;background:#ecfdf5;align-items:center;text-align:center;"><div style="font-size:44px;font-weight:900;color:#059669;">✅ RESTORE COMPLETE</div><div style="font-size:24px;font-weight:800;color:#065f46;">The restore operation completed successfully.</div></div>`;
+      if (k === 'win_a_keys') {
+        const pr = (tRel >= 0.3 && tRel <= 1.2);
+        return `<div style="display:flex;align-items:center;gap:36px;"><div class="keycap-3d ${pr?'pressed':''}">⊞<span style="font-size:18px;color:#64748b;">WIN</span></div><div style="font-size:48px;font-weight:900;color:#94a3b8;">+</div><div class="keycap-3d ${pr?'pressed':''}">A<span style="font-size:18px;color:#64748b;">QUICK</span></div></div>`;
+      }
+      if (k === 'cpu_fixed') return `<div class="panel" style="border-color:#10b981;background:#ecfdf5;align-items:center;text-align:center;"><div style="font-size:48px;font-weight:900;color:#059669;">CPU: 100% → 12% ⚡</div><div style="font-size:24px;font-weight:800;color:#065f46;">Background bloat disabled · Smooth FPS</div></div>`;
+      return `<div class="panel"><div style="font-size:28px;font-weight:900;color:#4f46e5;">4 Essential Keyboard Moves</div><div style="font-size:22px;font-weight:800;">1. Left Alt + Shift + Num Lock → Pointer</div><div style="font-size:22px;font-weight:800;">2. Shift + F10 → Right-Click</div><div style="font-size:22px;font-weight:800;">3. Win + A → Quick Settings</div><div style="font-size:22px;font-weight:800;">4. Win + X → U → U → Shut Down</div></div>`;
+    }
+
+    function renderParallelKeys(sc, activeWordText, tRel) {
+      if (!sc.parallel_keys) return '';
+      const wLower = (activeWordText || '').toLowerCase();
+      const isKeyWord = sc.key_words && sc.key_words.some(kw => wLower.includes(kw));
+      const pressed = isKeyWord || (tRel >= 0.25 && tRel <= 1.35);
+      return `<div class="floating-keys">` + sc.parallel_keys.map((k, idx) =>
+        `<div class="mini-key ${pressed ? 'pressed' : ''}">${k}</div>` + (idx < sc.parallel_keys.length - 1 ? `<span style="color:#94a3b8;font-size:26px;font-weight:900;">+</span>` : '')
+      ).join('') + `</div>`;
+    }
+
+    function renderScreenshot(sc, tRel, activeWordText) {
+      const scaleX = 920.0 / sc.w, scaleY = 580.0 / sc.h;
+      const scaleF = Math.min(scaleX, scaleY);
+      const offX = (920 - sc.w * scaleF) / 2, offY = (580 - sc.h * scaleF) / 2;
+      const zoomProg = easeInOut(Math.min(1, Math.max(0, (tRel - 0.2) / 0.85)));
+      const zoomScale = sc.rect ? (1.0 + 0.42 * zoomProg) : 1.08;
+      let panX = 0, panY = 0, overlay = '', cursorHtml = '';
+      if (sc.rect) {
+        const tx = offX + sc.rect.x * scaleF, ty = offY + sc.rect.y * scaleF;
+        const tw = sc.rect.w * scaleF, th = sc.rect.h * scaleF;
+        const cx = tx + tw / 2, cy = ty + th / 2;
+        panX = (460 - cx) * 0.48 * zoomProg; panY = (290 - cy) * 0.48 * zoomProg;
+        const ringOp = Math.min(1, Math.max(0, (tRel - 0.3) * 2.5));
+        overlay = `<div class="hl-ring" style="left:${tx-8}px;top:${ty-8}px;width:${tw+16}px;height:${th+16}px;opacity:${ringOp};"></div>`;
+        const moveP = easeInOut(Math.min(1, Math.max(0, tRel / 0.9)));
+        const curX = 120 + (cx - 120) * moveP, curY = 480 + (cy - 480) * moveP;
+        const clicking = (tRel >= 0.95 && tRel <= 1.35);
+        cursorHtml = `<svg class="ui-cursor" style="left:${curX}px;top:${curY}px;" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg><div class="ui-ripple" style="left:${curX}px;top:${curY}px;transform:translate(-50%,-50%) scale(${clicking?1.4:0});opacity:${clicking?1:0};"></div>`;
+      }
+      const badgeHtml = (sc.badge && tRel >= 0.8) ? `<div class="status-pill">${sc.badge}</div>` : '';
+      const keysHtml = renderParallelKeys(sc, activeWordText, tRel);
+      return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;"><div class="ss-wrap" style="transform:translate(${panX}px,${panY}px) scale(${zoomScale});"><img class="ss-img" src="../screens_ez_batch1/${sc.file}" />${overlay}${cursorHtml}</div>${badgeHtml}${keysHtml}</div>`;
+    }
+
+    window.renderAt = function(t) {
+      const bgIdx = (Math.floor(t * 60) % TOTAL_BG_FRAMES) + 1;
+      document.getElementById('minecraftBg').src = `assets/bg_frames_ez_batch1/frame_${String(bgIdx).padStart(5,'0')}.jpg`;
+      let sc = SCENES[0];
+      for (const s of SCENES) { if (t >= s.start && t < s.end) { sc = s; break; } }
+      if (t >= TOTAL_DURATION) sc = SCENES[SCENES.length - 1];
+      const tRel = Math.max(0, t - sc.start);
+
+      const segs = document.querySelectorAll('.prog-fill');
+      SCENES.forEach((s, i) => {
+        if (t >= s.end) segs[i].style.width = '100%';
+        else if (t <= s.start) segs[i].style.width = '0%';
+        else segs[i].style.width = `${((t - s.start) / (s.end - s.start)) * 100}%`;
+      });
+
+      let activeChunk = null, activeWordText = '';
+      for (const ch of CAPTIONS_DATA.chunks) { if (t >= ch.start && t <= ch.display_end) { activeChunk = ch; break; } }
+      if (activeChunk) {
+        for (const w of activeChunk.words) { if (t >= w.global_start && t <= w.global_end) { activeWordText = w.text; break; } }
+      }
+      document.getElementById('captions').innerHTML = activeChunk ? activeChunk.words.map(w => `<span class="caption-word ${(t >= w.global_start && t <= w.global_end) ? 'word-active' : ''}">${w.text}</span>`).join('') : '';
+
+      document.getElementById('stepLabel').innerText = sc.step_label;
+      document.getElementById('sceneTitle').innerText = sc.scene_title;
+      document.getElementById('motionBadge').innerText = sc.motion;
+      document.getElementById('breadcrumb').innerHTML = sc.breadcrumbs.map((b, i) => {
+        const last = i === sc.breadcrumbs.length - 1;
+        return `<span class="${last ? 'path-action' : 'path-token'}">${b}</span>` + (!last ? `<span class="path-arrow">›</span>` : '');
+      }).join('');
+
+      const badge = document.getElementById('cardSourceBadge');
+      if (sc.mode === 'screenshot') {
+        document.getElementById('cardHeaderTitle').innerText = sc.file;
+        badge.innerText = 'CLEAN SCREENSHOT'; badge.className = 'card-badge badge-clean';
+        document.getElementById('cardBody').innerHTML = renderScreenshot(sc, tRel, activeWordText);
+      } else {
+        document.getElementById('cardHeaderTitle').innerText = 'MOTION GRAPHIC';
+        badge.innerText = 'CUSTOM EFFECT'; badge.className = 'card-badge badge-mock';
+        document.getElementById('cardBody').innerHTML = renderMock(sc, tRel);
+      }
+
+      const peterEl = document.getElementById('peterImg'), stewieEl = document.getElementById('stewieImg');
+      const slideIn = easeOutCubic(Math.min(1, tRel / 0.2)), bob = Math.sin(t * 7) * 8;
+      if (sc.speaker === 'peter') {
+        peterEl.style.transform = `translateX(${-1200*(1-slideIn)}px) translateY(${bob}px)`;
+        stewieEl.style.transform = `translateX(1200px)`;
+      } else {
+        stewieEl.style.transform = `translateX(${1200*(1-slideIn)}px) translateY(${bob}px)`;
+        peterEl.style.transform = `translateX(-1200px)`;
+      }
+    };
+  </script>
+</body>
+</html>

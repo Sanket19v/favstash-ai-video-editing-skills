@@ -1,0 +1,64 @@
+{
+  "slug": "transfer_files_no_usb_demo",
+  "title": "Transfer Files Between Two PCs Without a USB - Peter & Stewie 3D",
+  "fps": 30,
+  "hold_tail": 1.6,
+  "gameplay": "C:/videolab/assets/gameplays/Minecraft Parkour Gameplay NO COPYRIGHT (Vertical)(1080P_60FPS)_4.mp4",
+  "gameplay_start_sec": 45.0,
+  "characters": {
+    "left": "E:/ez_peter_p1/assets/left.png",
+    "right": "E:/ez_peter_p1/assets/right.png"
+  },
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "speaker": "peter",
+      "vo": "Wait, I need to move forty gigs to my second PC and I can't find a USB drive!",
+      "keyword": "USB",
+      "visual": "TRANSFER_PC_PAIR",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -10}, {"id": "hook-impact", "offset": 0.15, "db": -12}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Relax, Peter. Windows has built-in network sharing that sends files straight over Wi-Fi.",
+      "keyword": "Wi-Fi.",
+      "visual": "TRANSFER_PC_PAIR",
+      "sfx": [{"id": "zoom-swish", "offset": 0.0, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Create a folder, open Properties, hit Sharing, Advanced Sharing, and check Share this folder.",
+      "keyword": "Sharing,",
+      "visual": "SHARE_PROPERTIES",
+      "sfx": [{"id": "ui-pop", "offset": 0.0, "db": -11}, {"id": "ui-click", "offset": 1.3, "db": -9}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Next, on both PCs, turn on Network discovery and File and printer sharing in Settings.",
+      "keyword": "discovery",
+      "visual": "NETWORK_DISCOVERY",
+      "sfx": [{"id": "ui-click", "offset": 0.6, "db": -9}, {"id": "ui-click", "offset": 1.3, "db": -9}]
+    },
+    {
+      "speaker": "peter",
+      "vo": "Okay, both PCs are on the same Wi-Fi. Now how does PC two grab the folder?",
+      "keyword": "grab",
+      "visual": "WIN_R_UNC",
+      "sfx": [{"id": "typing-tick", "offset": 0.4, "db": -11}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Press Windows plus R, type two backslashes plus the first PC's name, and hit Enter.",
+      "keyword": "backslashes",
+      "visual": "WIN_R_UNC",
+      "sfx": [{"id": "thock", "offset": 0.1, "db": -10}, {"id": "typing-tick", "offset": 0.7, "db": -10}, {"id": "latch", "offset": 2.2, "db": -10}]
+    },
+    {
+      "speaker": "stewie",
+      "vo": "Instant file drops over local Wi-Fi with zero USB needed. Save this and follow for more.",
+      "keyword": "zero",
+      "visual": "LAN_TRANSFER_DONE",
+      "sfx": [{"id": "clean-ding", "offset": 0.15, "db": -10}]
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windows RAM Optimization - Peter & Stewie</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b0f19;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, system-ui, sans-serif;
+      overflow: hidden;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 20%, #ffffff 0%, #f4f7fb 45%, #e6edf7 100%);
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    /* SUBTLE AMBIENT GRID */
+    .ambient-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(rgba(148, 163, 184, 0.25) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, transparent 60%);
+      background-size: 36px 36px, 100% 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* WATERMARK CORNER SLOT */
+    #watermark {
+      position: absolute;
+      top: 36px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #334155;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      z-index: 100;
+    }
+    .wm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0066ff;
+    }
+
+    /* TOP AREA & PROGRESS BAR */
+    #topArea {
+      position: absolute;
+      top: 60px;
+      left: 60px;
+      width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 20;
+    }
+    #progressBar {
+      width: 100%;
+      height: 8px;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 24px;
+    }
+    .prog-seg {
+      flex: 1;
+      height: 100%;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #0066ff;
+      border-radius: 4px;
+    }
+
+    #pillTag {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 6px 22px;
+      border-radius: 24px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    }
+    #sceneTitle {
+      font-size: 46px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      height: 56px;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+
+    /* 1-SECOND MOTION GRAPHICS DISPLAY CONTAINER */
+    #motionGraphicsContainer {
+      position: absolute;
+      top: 250px;
+      left: 60px;
+      width: 960px;
+      height: 600px;
+      background: #ffffff;
+      border-radius: 28px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .mg-header {
+      height: 48px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .mg-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .mg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .mg-body {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    /* DYNAMIC VISUAL STAGE CONTENT */
+    #visualCard {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .visual-icon-wrap {
+      width: 170px;
+      height: 170px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 84px;
+      box-shadow: 0 20px 40px rgba(0, 102, 255, 0.12);
+      margin-bottom: 24px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .visual-title {
+      font-size: 40px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      max-width: 840px;
+    }
+    .visual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      color: #0066ff;
+      border: 1px solid #cbd5e1;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* CAPTIONS */
+    #captions {
+      position: absolute;
+      top: 920px;
+      left: 50px;
+      width: 980px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      text-align: center;
+      z-index: 30;
+    }
+    .caption-word {
+      font-size: 64px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+      transition: transform 0.08s ease;
+    }
+    .caption-word.word-active {
+      background: #0066ff;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0, 102, 255, 0.5) !important;
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+    }
+
+    /* CHARACTERS (ONLY ONE VISIBLE AT A TIME) */
+    .char-layer {
+      position: absolute;
+      bottom: -150px;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 15;
+    }
+    #peterImg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: contain;
+      transform: translateX(1400px);
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.35));
+      image-rendering: -webkit-optimize-contrast;
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+    #stewieImg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: contain;
+      transform: translateX(-1400px);
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.35));
+      image-rendering: -webkit-optimize-contrast;
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="ambient-grid"></div>
+
+    <!-- WATERMARK -->
+    <div id="watermark">
+      <div class="wm-dot"></div>
+      <span>@PETER.TECH.TIPS</span>
+    </div>
+
+    <!-- TOP AREA -->
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">SECRET WINDOWS OPTIMIZATION</div>
+      <div id="sceneTitle">STOP BLAMING YOUR GPU!</div>
+    </div>
+
+    <!-- 1-SECOND MOTION GRAPHICS DISPLAY -->
+    <div id="motionGraphicsContainer">
+      <div class="mg-header">
+        <div class="mg-dots">
+          <div class="mg-dot dot-red"></div>
+          <div class="mg-dot dot-yellow"></div>
+          <div class="mg-dot dot-green"></div>
+        </div>
+        <div id="secondCounter">00s / 82s</div>
+        <div id="stepHeaderBadge">STEP 1: RECLAIM RAM</div>
+      </div>
+      <div class="mg-body">
+        <div id="visualCard">
+          <div class="visual-icon-wrap" id="visualIcon">🛑</div>
+          <div class="visual-title" id="visualTitle">Stop Blaming Your Graphics Card!</div>
+          <div class="visual-pill" id="visualPill">GPU Stutter Detected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPTIONS -->
+    <div id="captions"></div>
+
+    <!-- CHARACTERS (ONLY ONE ON SCREEN WHILE SPEAKING) -->
+    <div class="char-layer">
+      <img id="stewieImg" src="assets/stewie.png" alt="Stewie Griffin">
+      <img id="peterImg" src="assets/peter.png" alt="Peter Griffin">
+    </div>
+  </div>
+
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 82.19, "turns": [{"id": 0, "speaker": "stewie", "line": "Stop blaming your graphics card for game stutters! Windows has been secretly holding twelve gigabytes of your RAM hostage.", "on_screen_text": "STOP BLAMING YOUR GPU! \ud83d\uded1\ud83c\udfae", "sfx": "woosh", "start": 0.0, "end": 5.4, "duration": 5.4}, {"id": 1, "speaker": "peter", "line": "Hostage?! Should I call the FBI or sell a kidney for sixty-four gigs of DDR5?!", "on_screen_text": "SHOULD I CALL THE FBI?! \ud83d\udea8\ud83d\udcb8", "sfx": "swish", "start": 5.49, "end": 10.17, "duration": 4.68}, {"id": 2, "speaker": "stewie", "line": "Calm down, you giant potato. You don't need new hardware. Windows just refuses to let go of closed programs.", "on_screen_text": "NO NEW RAM NEEDED \ud83e\udd54\u274c", "sfx": "woosh", "start": 10.26, "end": 15.86, "duration": 5.6}, {"id": 3, "speaker": "peter", "line": "Closed programs? You mean like that game I rage-quit three hours ago?", "on_screen_text": "RAGE-QUIT 3 HOURS AGO? \ud83e\udd2c\ud83d\udd79\ufe0f", "sfx": "swish", "start": 15.95, "end": 19.23, "duration": 3.27}, {"id": 4, "speaker": "stewie", "line": "Precisely. Windows dumps dead apps into a phantom memory pool called the Standby List and locks it away.", "on_screen_text": "THE PHANTOM STANDBY LIST \ud83d\udc7b\ud83d\udd12", "sfx": "woosh", "start": 19.32, "end": 24.22, "duration": 4.9}, {"id": 5, "speaker": "peter", "line": "Can't I just smash End Task in Task Manager?", "on_screen_text": "WHAT ABOUT TASK MANAGER? \ud83d\udcca\u274c", "sfx": "swish", "start": 24.31, "end": 26.53, "duration": 2.22}, {"id": 6, "speaker": "stewie", "line": "Task Manager is completely blind to it. Go to your browser and look up Microsoft RAMMap.", "on_screen_text": "SEARCH: MICROSOFT RAMMAP \ud83d\udd0d\ud83d\udcbb", "sfx": "woosh", "start": 26.62, "end": 30.64, "duration": 4.02}, {"id": 7, "speaker": "peter", "line": "Hold on... is this some sketchy third-party junk that's gonna mine crypto on my PC?", "on_screen_text": "IS THIS A CRYPTO VIRUS?! \u26a0\ufe0f\u26cf\ufe0f", "sfx": "swish", "start": 30.73, "end": 35.51, "duration": 4.79}, {"id": 8, "speaker": "stewie", "line": "It's from Microsoft Sysinternals, you paranoid baboon. Built by Microsoft engineers. Completely safe.", "on_screen_text": "OFFICIAL MICROSOFT TOOL \ud83d\udee1\ufe0f\u2705", "sfx": "woosh", "start": 35.6, "end": 40.99, "duration": 5.39}, {"id": 9, "speaker": "peter", "line": "Alright, downloaded the zip! Do I just click it?", "on_screen_text": "ZIP FILE DOWNLOADED! \ud83d\udce6\ud83d\udcc2", "sfx": "swish", "start": 41.08, "end": 43.77, "duration": 2.69}, {"id": 10, "speaker": "stewie", "line": "Extract it and run RAMMap as administrator so it gets kernel-level permissions to flush memory.", "on_screen_text": "RUN AS ADMINISTRATOR \u26a1\ud83d\udee1\ufe0f", "sfx": "woosh", "start": 43.86, "end": 48.03, "duration": 4.17}, {"id": 11, "speaker": "peter", "line": "Whoa, look at all these colorful bars! Why is half of my memory bar completely purple?", "on_screen_text": "WHY IS MY RAM PURPLE?! \ud83d\udfe3\ud83d\udcca", "sfx": "swish", "start": 48.12, "end": 52.36, "duration": 4.23}, {"id": 12, "speaker": "stewie", "line": "That giant purple chunk is trapped zombie cache. Click the Empty menu at the top.", "on_screen_text": "CLICK EMPTY MENU \ud83d\udd1d\ud83d\udc46", "sfx": "woosh", "start": 52.45, "end": 56.37, "duration": 3.92}, {"id": 13, "speaker": "peter", "line": "Okay, I see five different options. Which one nukes it?", "on_screen_text": "5 OPTIONS... WHICH ONE? \ud83e\udd14\ud83d\udca5", "sfx": "swish", "start": 56.46, "end": 59.66, "duration": 3.2}, {"id": 14, "speaker": "stewie", "line": "Select Empty Standby List first. Now watch your available memory gauge.", "on_screen_text": "SELECT EMPTY STANDBY LIST \ud83e\uddf9\u26a1", "sfx": "woosh", "start": 59.75, "end": 63.26, "duration": 3.51}, {"id": 15, "speaker": "peter", "line": "Holy crap! It just dumped eight point two gigs of junk in half a second!", "on_screen_text": "8.2 GB FREED INSTANTLY! \ud83e\udd2f\ud83d\ude80", "sfx": "swish", "start": 63.35, "end": 66.9, "duration": 3.55}, {"id": 16, "speaker": "stewie", "line": "Now click Empty Working Sets to squeeze the bloat out of idle background processes.", "on_screen_text": "EMPTY WORKING SETS \ud83e\uddfc\ud83d\udcc9", "sfx": "woosh", "start": 66.99, "end": 70.81, "duration": 3.82}, {"id": 17, "speaker": "peter", "line": "My RAM usage just dropped from ninety-two percent down to nineteen percent! Games are locked at smooth frames!", "on_screen_text": "92% DROPPED TO 19%! \ud83c\udfae\ud83d\udd25", "sfx": "swish", "start": 70.91, "end": 77.43, "duration": 6.52}, {"id": 18, "speaker": "stewie", "line": "And you didn't waste two hundred dollars on new RAM. Hit that follow button before Windows bloats your memory again.", "on_screen_text": "SAVED $200! FOLLOW FOR MORE \ud83d\udd14\ud83d\udc99", "sfx": "woosh", "start": 77.52, "end": 82.1, "duration": 4.59}], "chunks": [{"chunk_index": 0, "turn_id": 0, "speaker": "stewie", "start": 0.0, "end": 0.77, "words": [{"text": "Stop", "start": 0.0, "end": 0.26}, {"text": "blaming", "start": 0.26, "end": 0.51}, {"text": "your", "start": 0.51, "end": 0.77}]}, {"chunk_index": 1, "turn_id": 0, "speaker": "stewie", "start": 0.77, "end": 1.54, "words": [{"text": "graphics", "start": 0.77, "end": 1.03}, {"text": "card", "start": 1.03, "end": 1.29}, {"text": "for", "start": 1.29, "end": 1.54}]}, {"chunk_index": 2, "turn_id": 0, "speaker": "stewie", "start": 1.54, "end": 2.31, "words": [{"text": "game", "start": 1.54, "end": 1.8}, {"text": "stutters!", "start": 1.8, "end": 2.06}, {"text": "Windows", "start": 2.06, "end": 2.31}]}, {"chunk_index": 3, "turn_id": 0, "speaker": "stewie", "start": 2.31, "end": 3.09, "words": [{"text": "has", "start": 2.31, "end": 2.57}, {"text": "been", "start": 2.57, "end": 2.83}, {"text": "secretly", "start": 2.83, "end": 3.09}]}, {"chunk_index": 4, "turn_id": 0, "speaker": "stewie", "start": 3.09, "end": 3.86, "words": [{"text": "holding", "start": 3.09, "end": 3.34}, {"text": "twelve", "start": 3.34, "end": 3.6}, {"text": "gigabytes", "start": 3.6, "end": 3.86}]}, {"chunk_index": 5, "turn_id": 0, "speaker": "stewie", "start": 3.86, "end": 4.63, "words": [{"text": "of", "start": 3.86, "end": 4.11}, {"text": "your", "start": 4.11, "end": 4.37}, {"text": "RAM", "start": 4.37, "end": 4.63}]}, {"chunk_index": 6, "turn_id": 0, "speaker": "stewie", "start": 4.63, "end": 5.4, "words": [{"text": "hostage.", "start": 4.63, "end": 5.4}]}, {"chunk_index": 7, "turn_id": 1, "speaker": "peter", "start": 5.49, "end": 6.43, "words": [{"text": "Hostage?!", "start": 5.49, "end": 5.8}, {"text": "Should", "start": 5.8, "end": 6.11}, {"text": "I", "start": 6.11, "end": 6.43}]}, {"chunk_index": 8, "turn_id": 1, "speaker": "peter", "start": 6.43, "end": 7.36, "words": [{"text": "call", "start": 6.43, "end": 6.74}, {"text": "the", "start": 6.74, "end": 7.05}, {"text": "FBI", "start": 7.05, "end": 7.36}]}, {"chunk_index": 9, "turn_id": 1, "speaker": "peter", "start": 7.36, "end": 8.3, "words": [{"text": "or", "start": 7.36, "end": 7.67}, {"text": "sell", "start": 7.67, "end": 7.99}, {"text": "a", "start": 7.99, "end": 8.3}]}, {"chunk_index": 10, "turn_id": 1, "speaker": "peter", "start": 8.3, "end": 9.23, "words": [{"text": "kidney", "start": 8.3, "end": 8.61}, {"text": "for", "start": 8.61, "end": 8.92}, {"text": "sixty-four", "start": 8.92, "end": 9.23}]}, {"chunk_index": 11, "turn_id": 1, "speaker": "peter", "start": 9.23, "end": 10.17, "words": [{"text": "gigs", "start": 9.23, "end": 9.55}, {"text": "of", "start": 9.55, "end": 9.86}, {"text": "DDR5?!", "start": 9.86, "end": 10.17}]}, {"chunk_index": 12, "turn_id": 2, "speaker": "stewie", "start": 10.26, "end": 11.06, "words": [{"text": "Calm", "start": 10.26, "end": 10.53}, {"text": "down,", "start": 10.53, "end": 10.79}, {"text": "you", "start": 10.79, "end": 11.06}]}, {"chunk_index": 13, "turn_id": 2, "speaker": "stewie", "start": 11.06, "end": 11.86, "words": [{"text": "giant", "start": 11.06, "end": 11.33}, {"text": "potato.", "start": 11.33, "end": 11.59}, {"text": "You", "start": 11.59, "end": 11.86}]}, {"chunk_index": 14, "turn_id": 2, "speaker": "stewie", "start": 11.86, "end": 12.66, "words": [{"text": "don't", "start": 11.86, "end": 12.13}, {"text": "need", "start": 12.13, "end": 12.39}, {"text": "new", "start": 12.39, "end": 12.66}]}, {"chunk_index": 15, "turn_id": 2, "speaker": "stewie", "start": 12.66, "end": 13.46, "words": [{"text": "hardware.", "start": 12.66, "end": 12.93}, {"text": "Windows", "start": 12.93, "end": 13.19}, {"text": "just", "start": 13.19, "end": 13.46}]}, {"chunk_index": 16, "turn_id": 2, "speaker": "stewie", "start": 13.46, "end": 14.26, "words": [{"text": "refuses", "start": 13.46, "end": 13.73}, {"text": "to", "start": 13.73, "end": 13.99}, {"text": "let", "start": 13.99, "end": 14.26}]}, {"chunk_index": 17, "turn_id": 2, "speaker": "stewie", "start": 14.26, "end": 15.06, "words": [{"text": "go", "start": 14.26, "end": 14.53}, {"text": "of", "start": 14.53, "end": 14.79}, {"text": "closed", "start": 14.79, "end": 15.06}]}, {"chunk_index": 18, "turn_id": 2, "speaker": "stewie", "start": 15.06, "end": 15.86, "words": [{"text": "programs.", "start": 15.06, "end": 15.86}]}, {"chunk_index": 19, "turn_id": 3, "speaker": "peter", "start": 15.95, "end": 16.77, "words": [{"text": "Closed", "start": 15.95, "end": 16.22}, {"text": "programs?", "start": 16.22, "end": 16.5}, {"text": "You", "start": 16.5, "end": 16.77}]}, {"chunk_index": 20, "turn_id": 3, "speaker": "peter", "start": 16.77, "end": 17.59, "words": [{"text": "mean", "start": 16.77, "end": 17.04}, {"text": "like", "start": 17.04, "end": 17.32}, {"text": "that", "start": 17.32, "end": 17.59}]}, {"chunk_index": 21, "turn_id": 3, "speaker": "peter", "start": 17.59, "end": 18.41, "words": [{"text": "game", "start": 17.59, "end": 17.86}, {"text": "I", "start": 17.86, "end": 18.14}, {"text": "rage-quit", "start": 18.14, "end": 18.41}]}, {"chunk_index": 22, "turn_id": 3, "speaker": "peter", "start": 18.41, "end": 19.23, "words": [{"text": "three", "start": 18.41, "end": 18.68}, {"text": "hours", "start": 18.68, "end": 18.96}, {"text": "ago?", "start": 18.96, "end": 19.23}]}, {"chunk_index": 23, "turn_id": 4, "speaker": "stewie", "start": 19.32, "end": 20.14, "words": [{"text": "Precisely.", "start": 19.32, "end": 19.59}, {"text": "Windows", "start": 19.59, "end": 19.86}, {"text": "dumps", "start": 19.86, "end": 20.14}]}, {"chunk_index": 24, "turn_id": 4, "speaker": "stewie", "start": 20.14, "end": 20.95, "words": [{"text": "dead", "start": 20.14, "end": 20.41}, {"text": "apps", "start": 20.41, "end": 20.68}, {"text": "into", "start": 20.68, "end": 20.95}]}, {"chunk_index": 25, "turn_id": 4, "speaker": "stewie", "start": 20.95, "end": 21.77, "words": [{"text": "a", "start": 20.95, "end": 21.23}, {"text": "phantom", "start": 21.23, "end": 21.5}, {"text": "memory", "start": 21.5, "end": 21.77}]}, {"chunk_index": 26, "turn_id": 4, "speaker": "stewie", "start": 21.77, "end": 22.59, "words": [{"text": "pool", "start": 21.77, "end": 22.04}, {"text": "called", "start": 22.04, "end": 22.31}, {"text": "the", "start": 22.31, "end": 22.59}]}, {"chunk_index": 27, "turn_id": 4, "speaker": "stewie", "start": 22.59, "end": 23.4, "words": [{"text": "Standby", "start": 22.59, "end": 22.86}, {"text": "List", "start": 22.86, "end": 23.13}, {"text": "and", "start": 23.13, "end": 23.4}]}, {"chunk_index": 28, "turn_id": 4, "speaker": "stewie", "start": 23.4, "end": 24.22, "words": [{"text": "locks", "start": 23.4, "end": 23.68}, {"text": "it", "start": 23.68, "end": 23.95}, {"text": "away.", "start": 23.95, "end": 24.22}]}, {"chunk_index": 29, "turn_id": 5, "speaker": "peter", "start": 24.31, "end": 25.05, "words": [{"text": "Can't", "start": 24.31, "end": 24.56}, {"text": "I", "start": 24.56, "end": 24.8}, {"text": "just", "start": 24.8, "end": 25.05}]}, {"chunk_index": 30, "turn_id": 5, "speaker": "peter", "start": 25.05, "end": 25.79, "words": [{"text": "smash", "start": 25.05, "end": 25.3}, {"text": "End", "start": 25.3, "end": 25.54}, {"text": "Task", "start": 25.54, "end": 25.79}]}, {"chunk_index": 31, "turn_id": 5, "speaker": "peter", "start": 25.79, "end": 26.53, "words": [{"text": "in", "start": 25.79, "end": 26.04}, {"text": "Task", "start": 26.04, "end": 26.28}, {"text": "Manager?", "start": 26.28, "end": 26.53}]}, {"chunk_index": 32, "turn_id": 6, "speaker": "stewie", "start": 26.62, "end": 27.29, "words": [{"text": "Task", "start": 26.62, "end": 26.84}, {"text": "Manager", "start": 26.84, "end": 27.07}, {"text": "is", "start": 27.07, "end": 27.29}]}, {"chunk_index": 33, "turn_id": 6, "speaker": "stewie", "start": 27.29, "end": 27.96, "words": [{"text": "completely", "start": 27.29, "end": 27.51}, {"text": "blind", "start": 27.51, "end": 27.74}, {"text": "to", "start": 27.74, "end": 27.96}]}, {"chunk_index": 34, "turn_id": 6, "speaker": "stewie", "start": 27.96, "end": 28.63, "words": [{"text": "it.", "start": 27.96, "end": 28.18}, {"text": "Go", "start": 28.18, "end": 28.41}, {"text": "to", "start": 28.41, "end": 28.63}]}, {"chunk_index": 35, "turn_id": 6, "speaker": "stewie", "start": 28.63, "end": 29.3, "words": [{"text": "your", "start": 28.63, "end": 28.85}, {"text": "browser", "start": 28.85, "end": 29.08}, {"text": "and", "start": 29.08, "end": 29.3}]}, {"chunk_index": 36, "turn_id": 6, "speaker": "stewie", "start": 29.3, "end": 29.97, "words": [{"text": "look", "start": 29.3, "end": 29.52}, {"text": "up", "start": 29.52, "end": 29.75}, {"text": "Microsoft", "start": 29.75, "end": 29.97}]}, {"chunk_index": 37, "turn_id": 6, "speaker": "stewie", "start": 29.97, "end": 30.64, "words": [{"text": "RAMMap.", "start": 29.97, "end": 30.64}]}, {"chunk_index": 38, "turn_id": 7, "speaker": "peter", "start": 30.73, "end": 31.69, "words": [{"text": "Hold", "start": 30.73, "end": 31.05}, {"text": "on...", "start": 31.05, "end": 31.37}, {"text": "is", "start": 31.37, "end": 31.69}]}, {"chunk_index": 39, "turn_id": 7, "speaker": "peter", "start": 31.69, "end": 32.64, "words": [{"text": "this", "start": 31.69, "end": 32.0}, {"text": "some", "start": 32.0, "end": 32.32}, {"text": "sketchy", "start": 32.32, "end": 32.64}]}, {"chunk_index": 40, "turn_id": 7, "speaker": "peter", "start": 32.64, "end": 33.6, "words": [{"text": "third-party", "start": 32.64, "end": 32.96}, {"text": "junk", "start": 32.96, "end": 33.28}, {"text": "that's", "start": 33.28, "end": 33.6}]}, {"chunk_index": 41, "turn_id": 7, "speaker": "peter", "start": 33.6, "end": 34.55, "words": [{"text": "gonna", "start": 33.6, "end": 33.92}, {"text": "mine", "start": 33.92, "end": 34.24}, {"text": "crypto", "start": 34.24, "end": 34.55}]}, {"chunk_index": 42, "turn_id": 7, "speaker": "peter", "start": 34.55, "end": 35.51, "words": [{"text": "on", "start": 34.55, "end": 34.87}, {"text": "my", "start": 34.87, "end": 35.19}, {"text": "PC?", "start": 35.19, "end": 35.51}]}, {"chunk_index": 43, "turn_id": 8, "speaker": "stewie", "start": 35.6, "end": 36.68, "words": [{"text": "It's", "start": 35.6, "end": 35.96}, {"text": "from", "start": 35.96, "end": 36.32}, {"text": "Microsoft", "start": 36.32, "end": 36.68}]}, {"chunk_index": 44, "turn_id": 8, "speaker": "stewie", "start": 36.68, "end": 37.76, "words": [{"text": "Sysinternals,", "start": 36.68, "end": 37.04}, {"text": "you", "start": 37.04, "end": 37.4}, {"text": "paranoid", "start": 37.4, "end": 37.76}]}, {"chunk_index": 45, "turn_id": 8, "speaker": "stewie", "start": 37.76, "end": 38.83, "words": [{"text": "baboon.", "start": 37.76, "end": 38.12}, {"text": "Built", "start": 38.12, "end": 38.47}, {"text": "by", "start": 38.47, "end": 38.83}]}, {"chunk_index": 46, "turn_id": 8, "speaker": "stewie", "start": 38.83, "end": 39.91, "words": [{"text": "Microsoft", "start": 38.83, "end": 39.19}, {"text": "engineers.", "start": 39.19, "end": 39.55}, {"text": "Completely", "start": 39.55, "end": 39.91}]}, {"chunk_index": 47, "turn_id": 8, "speaker": "stewie", "start": 39.91, "end": 40.99, "words": [{"text": "safe.", "start": 39.91, "end": 40.99}]}, {"chunk_index": 48, "turn_id": 9, "speaker": "peter", "start": 41.08, "end": 41.98, "words": [{"text": "Alright,", "start": 41.08, "end": 41.38}, {"text": "downloaded", "start": 41.38, "end": 41.68}, {"text": "the", "start": 41.68, "end": 41.98}]}, {"chunk_index": 49, "turn_id": 9, "speaker": "peter", "start": 41.98, "end": 42.87, "words": [{"text": "zip!", "start": 41.98, "end": 42.28}, {"text": "Do", "start": 42.28, "end": 42.57}, {"text": "I", "start": 42.57, "end": 42.87}]}, {"chunk_index": 50, "turn_id": 9, "speaker": "peter", "start": 42.87, "end": 43.77, "words": [{"text": "just", "start": 42.87, "end": 43.17}, {"text": "click", "start": 43.17, "end": 43.47}, {"text": "it?", "start": 43.47, "end": 43.77}]}, {"chunk_index": 51, "turn_id": 10, "speaker": "stewie", "start": 43.86, "end": 44.69, "words": [{"text": "Extract", "start": 43.86, "end": 44.14}, {"text": "it", "start": 44.14, "end": 44.42}, {"text": "and", "start": 44.42, "end": 44.69}]}, {"chunk_index": 52, "turn_id": 10, "speaker": "stewie", "start": 44.69, "end": 45.53, "words": [{"text": "run", "start": 44.69, "end": 44.97}, {"text": "RAMMap", "start": 44.97, "end": 45.25}, {"text": "as", "start": 45.25, "end": 45.53}]}, {"chunk_index": 53, "turn_id": 10, "speaker": "stewie", "start": 45.53, "end": 46.36, "words": [{"text": "administrator", "start": 45.53, "end": 45.81}, {"text": "so", "start": 45.81, "end": 46.08}, {"text": "it", "start": 46.08, "end": 46.36}]}, {"chunk_index": 54, "turn_id": 10, "speaker": "stewie", "start": 46.36, "end": 47.2, "words": [{"text": "gets", "start": 46.36, "end": 46.64}, {"text": "kernel-level", "start": 46.64, "end": 46.92}, {"text": "permissions", "start": 46.92, "end": 47.2}]}, {"chunk_index": 55, "turn_id": 10, "speaker": "stewie", "start": 47.2, "end": 48.03, "words": [{"text": "to", "start": 47.2, "end": 47.47}, {"text": "flush", "start": 47.47, "end": 47.75}, {"text": "memory.", "start": 47.75, "end": 48.03}]}, {"chunk_index": 56, "turn_id": 11, "speaker": "peter", "start": 48.12, "end": 48.83, "words": [{"text": "Whoa,", "start": 48.12, "end": 48.36}, {"text": "look", "start": 48.36, "end": 48.59}, {"text": "at", "start": 48.59, "end": 48.83}]}, {"chunk_index": 57, "turn_id": 11, "speaker": "peter", "start": 48.83, "end": 49.53, "words": [{"text": "all", "start": 48.83, "end": 49.06}, {"text": "these", "start": 49.06, "end": 49.3}, {"text": "colorful", "start": 49.3, "end": 49.53}]}, {"chunk_index": 58, "turn_id": 11, "speaker": "peter", "start": 49.53, "end": 50.24, "words": [{"text": "bars!", "start": 49.53, "end": 49.77}, {"text": "Why", "start": 49.77, "end": 50.0}, {"text": "is", "start": 50.0, "end": 50.24}]}, {"chunk_index": 59, "turn_id": 11, "speaker": "peter", "start": 50.24, "end": 50.95, "words": [{"text": "half", "start": 50.24, "end": 50.48}, {"text": "of", "start": 50.48, "end": 50.71}, {"text": "my", "start": 50.71, "end": 50.95}]}, {"chunk_index": 60, "turn_id": 11, "speaker": "peter", "start": 50.95, "end": 51.65, "words": [{"text": "memory", "start": 50.95, "end": 51.18}, {"text": "bar", "start": 51.18, "end": 51.42}, {"text": "completely", "start": 51.42, "end": 51.65}]}, {"chunk_index": 61, "turn_id": 11, "speaker": "peter", "start": 51.65, "end": 52.36, "words": [{"text": "purple?", "start": 51.65, "end": 52.36}]}, {"chunk_index": 62, "turn_id": 12, "speaker": "stewie", "start": 52.45, "end": 53.23, "words": [{"text": "That", "start": 52.45, "end": 52.71}, {"text": "giant", "start": 52.71, "end": 52.97}, {"text": "purple", "start": 52.97, "end": 53.23}]}, {"chunk_index": 63, "turn_id": 12, "speaker": "stewie", "start": 53.23, "end": 54.02, "words": [{"text": "chunk", "start": 53.23, "end": 53.5}, {"text": "is", "start": 53.5, "end": 53.76}, {"text": "trapped", "start": 53.76, "end": 54.02}]}, {"chunk_index": 64, "turn_id": 12, "speaker": "stewie", "start": 54.02, "end": 54.8, "words": [{"text": "zombie", "start": 54.02, "end": 54.28}, {"text": "cache.", "start": 54.28, "end": 54.54}, {"text": "Click", "start": 54.54, "end": 54.8}]}, {"chunk_index": 65, "turn_id": 12, "speaker": "stewie", "start": 54.8, "end": 55.59, "words": [{"text": "the", "start": 54.8, "end": 55.06}, {"text": "Empty", "start": 55.06, "end": 55.32}, {"text": "menu", "start": 55.32, "end": 55.59}]}, {"chunk_index": 66, "turn_id": 12, "speaker": "stewie", "start": 55.59, "end": 56.37, "words": [{"text": "at", "start": 55.59, "end": 55.85}, {"text": "the", "start": 55.85, "end": 56.11}, {"text": "top.", "start": 56.11, "end": 56.37}]}, {"chunk_index": 67, "turn_id": 13, "speaker": "peter", "start": 56.46, "end": 57.26, "words": [{"text": "Okay,", "start": 56.46, "end": 56.73}, {"text": "I", "start": 56.73, "end": 56.99}, {"text": "see", "start": 56.99, "end": 57.26}]}, {"chunk_index": 68, "turn_id": 13, "speaker": "peter", "start": 57.26, "end": 58.06, "words": [{"text": "five", "start": 57.26, "end": 57.53}, {"text": "different", "start": 57.53, "end": 57.79}, {"text": "options.", "start": 57.79, "end": 58.06}]}, {"chunk_index": 69, "turn_id": 13, "speaker": "peter", "start": 58.06, "end": 58.86, "words": [{"text": "Which", "start": 58.06, "end": 58.33}, {"text": "one", "start": 58.33, "end": 58.59}, {"text": "nukes", "start": 58.59, "end": 58.86}]}, {"chunk_index": 70, "turn_id": 13, "speaker": "peter", "start": 58.86, "end": 59.66, "words": [{"text": "it?", "start": 58.86, "end": 59.66}]}, {"chunk_index": 71, "turn_id": 14, "speaker": "stewie", "start": 59.75, "end": 60.63, "words": [{"text": "Select", "start": 59.75, "end": 60.04}, {"text": "Empty", "start": 60.04, "end": 60.33}, {"text": "Standby", "start": 60.34, "end": 60.63}]}, {"chunk_index": 72, "turn_id": 14, "speaker": "stewie", "start": 60.63, "end": 61.5, "words": [{"text": "List", "start": 60.63, "end": 60.92}, {"text": "first.", "start": 60.92, "end": 61.21}, {"text": "Now", "start": 61.21, "end": 61.5}]}, {"chunk_index": 73, "turn_id": 14, "speaker": "stewie", "start": 61.5, "end": 62.38, "words": [{"text": "watch", "start": 61.5, "end": 61.8}, {"text": "your", "start": 61.8, "end": 62.09}, {"text": "available", "start": 62.09, "end": 62.38}]}, {"chunk_index": 74, "turn_id": 14, "speaker": "stewie", "start": 62.38, "end": 63.26, "words": [{"text": "memory", "start": 62.38, "end": 62.82}, {"text": "gauge.", "start": 62.82, "end": 63.26}]}, {"chunk_index": 75, "turn_id": 15, "speaker": "peter", "start": 63.35, "end": 64.06, "words": [{"text": "Holy", "start": 63.35, "end": 63.59}, {"text": "crap!", "start": 63.59, "end": 63.82}, {"text": "It", "start": 63.82, "end": 64.06}]}, {"chunk_index": 76, "turn_id": 15, "speaker": "peter", "start": 64.06, "end": 64.77, "words": [{"text": "just", "start": 64.06, "end": 64.3}, {"text": "dumped", "start": 64.3, "end": 64.53}, {"text": "eight", "start": 64.53, "end": 64.77}]}, {"chunk_index": 77, "turn_id": 15, "speaker": "peter", "start": 64.77, "end": 65.48, "words": [{"text": "point", "start": 64.77, "end": 65.01}, {"text": "two", "start": 65.01, "end": 65.24}, {"text": "gigs", "start": 65.24, "end": 65.48}]}, {"chunk_index": 78, "turn_id": 15, "speaker": "peter", "start": 65.48, "end": 66.19, "words": [{"text": "of", "start": 65.48, "end": 65.72}, {"text": "junk", "start": 65.72, "end": 65.95}, {"text": "in", "start": 65.95, "end": 66.19}]}, {"chunk_index": 79, "turn_id": 15, "speaker": "peter", "start": 66.19, "end": 66.9, "words": [{"text": "half", "start": 66.19, "end": 66.43}, {"text": "a", "start": 66.43, "end": 66.66}, {"text": "second!", "start": 66.66, "end": 66.9}]}, {"chunk_index": 80, "turn_id": 16, "speaker": "stewie", "start": 66.99, "end": 67.75, "words": [{"text": "Now", "start": 66.99, "end": 67.24}, {"text": "click", "start": 67.24, "end": 67.5}, {"text": "Empty", "start": 67.5, "end": 67.75}]}, {"chunk_index": 81, "turn_id": 16, "speaker": "stewie", "start": 67.75, "end": 68.52, "words": [{"text": "Working", "start": 67.75, "end": 68.01}, {"text": "Sets", "start": 68.01, "end": 68.26}, {"text": "to", "start": 68.26, "end": 68.52}]}, {"chunk_index": 82, "turn_id": 16, "speaker": "stewie", "start": 68.52, "end": 69.28, "words": [{"text": "squeeze", "start": 68.52, "end": 68.77}, {"text": "the", "start": 68.77, "end": 69.03}, {"text": "bloat", "start": 69.03, "end": 69.28}]}, {"chunk_index": 83, "turn_id": 16, "speaker": "stewie", "start": 69.28, "end": 70.05, "words": [{"text": "out", "start": 69.28, "end": 69.54}, {"text": "of", "start": 69.54, "end": 69.79}, {"text": "idle", "start": 69.79, "end": 70.05}]}, {"chunk_index": 84, "turn_id": 16, "speaker": "stewie", "start": 70.05, "end": 70.81, "words": [{"text": "background", "start": 70.05, "end": 70.43}, {"text": "processes.", "start": 70.43, "end": 70.81}]}, {"chunk_index": 85, "turn_id": 17, "speaker": "peter", "start": 70.91, "end": 72.0, "words": [{"text": "My", "start": 70.91, "end": 71.27}, {"text": "RAM", "start": 71.27, "end": 71.63}, {"text": "usage", "start": 71.63, "end": 72.0}]}, {"chunk_index": 86, "turn_id": 17, "speaker": "peter", "start": 72.0, "end": 73.08, "words": [{"text": "just", "start": 72.0, "end": 72.36}, {"text": "dropped", "start": 72.36, "end": 72.72}, {"text": "from", "start": 72.72, "end": 73.08}]}, {"chunk_index": 87, "turn_id": 17, "speaker": "peter", "start": 73.08, "end": 74.17, "words": [{"text": "ninety-two", "start": 73.08, "end": 73.45}, {"text": "percent", "start": 73.45, "end": 73.81}, {"text": "down", "start": 73.81, "end": 74.17}]}, {"chunk_index": 88, "turn_id": 17, "speaker": "peter", "start": 74.17, "end": 75.26, "words": [{"text": "to", "start": 74.17, "end": 74.53}, {"text": "nineteen", "start": 74.53, "end": 74.89}, {"text": "percent!", "start": 74.89, "end": 75.26}]}, {"chunk_index": 89, "turn_id": 17, "speaker": "peter", "start": 75.26, "end": 76.34, "words": [{"text": "Games", "start": 75.26, "end": 75.62}, {"text": "are", "start": 75.62, "end": 75.98}, {"text": "locked", "start": 75.98, "end": 76.34}]}, {"chunk_index": 90, "turn_id": 17, "speaker": "peter", "start": 76.34, "end": 77.43, "words": [{"text": "at", "start": 76.34, "end": 76.71}, {"text": "smooth", "start": 76.71, "end": 77.07}, {"text": "frames!", "start": 77.07, "end": 77.43}]}, {"chunk_index": 91, "turn_id": 18, "speaker": "stewie", "start": 77.52, "end": 78.17, "words": [{"text": "And", "start": 77.52, "end": 77.74}, {"text": "you", "start": 77.74, "end": 77.96}, {"text": "didn't", "start": 77.96, "end": 78.17}]}, {"chunk_index": 92, "turn_id": 18, "speaker": "stewie", "start": 78.17, "end": 78.83, "words": [{"text": "waste", "start": 78.17, "end": 78.39}, {"text": "two", "start": 78.39, "end": 78.61}, {"text": "hundred", "start": 78.61, "end": 78.83}]}, {"chunk_index": 93, "turn_id": 18, "speaker": "stewie", "start": 78.83, "end": 79.48, "words": [{"text": "dollars", "start": 78.83, "end": 79.05}, {"text": "on", "start": 79.05, "end": 79.26}, {"text": "new", "start": 79.26, "end": 79.48}]}, {"chunk_index": 94, "turn_id": 18, "speaker": "stewie", "start": 79.48, "end": 80.14, "words": [{"text": "RAM.", "start": 79.48, "end": 79.7}, {"text": "Hit", "start": 79.7, "end": 79.92}, {"text": "that", "start": 79.92, "end": 80.14}]}, {"chunk_index": 95, "turn_id": 18, "speaker": "stewie", "start": 80.14, "end": 80.79, "words": [{"text": "follow", "start": 80.14, "end": 80.36}, {"text": "button", "start": 80.36, "end": 80.57}, {"text": "before", "start": 80.57, "end": 80.79}]}, {"chunk_index": 96, "turn_id": 18, "speaker": "stewie", "start": 80.79, "end": 81.45, "words": [{"text": "Windows", "start": 80.79, "end": 81.01}, {"text": "bloats", "start": 81.01, "end": 81.23}, {"text": "your", "start": 81.23, "end": 81.45}]}, {"chunk_index": 97, "turn_id": 18, "speaker": "stewie", "start": 81.45, "end": 82.1, "words": [{"text": "memory", "start": 81.45, "end": 81.77}, {"text": "again.", "start": 81.77, "end": 82.1}]}]};
+    const VISUALS_DATA = [{"second": 0, "speaker": "Stewie", "line": "Stop blaming your graphics card for game stutters!", "visual": "Glitching GPU icon with FPS drop spike", "animation": "Glitch shake + zoom-in"}, {"second": 1, "speaker": "Stewie", "line": "Stop blaming your graphics card for game stutters!", "visual": "16GB RAM stick locked behind steel chains", "animation": "Steel chains slide & lock"}, {"second": 2, "speaker": "Stewie", "line": "Windows has been secretly holding twelve gigabytes of your RAM hostage.", "visual": "Windows 11 logo with dark bandit mask", "animation": "Pop-up badge with pulse"}, {"second": 3, "speaker": "Stewie", "line": "Windows has been secretly holding twelve gigabytes of your RAM hostage.", "visual": "Digital gauge pinned at 12GB Hostage RAM", "animation": "Gauge needle slamming into red"}, {"second": 4, "speaker": "Peter", "line": "Hostage?! Should I call the FBI...", "visual": "Flashing red and blue FBI siren badges", "animation": "Rapid strobe shake"}, {"second": 5, "speaker": "Peter", "line": "Should I call the FBI or sell a kidney...", "visual": "Cartoon medical kidney with a price tag", "animation": "Bounce pop with question mark"}, {"second": 6, "speaker": "Peter", "line": "...for sixty-four gigs of DDR5?!", "visual": "Gold DDR5 RAM stick with glowing aura", "animation": "Golden glow zoom-out"}, {"second": 7, "speaker": "Peter", "line": "...for sixty-four gigs of DDR5?!", "visual": "Panic meter exploding past 100%", "animation": "Needle break + spark burst"}, {"second": 8, "speaker": "Stewie", "line": "Calm down, you giant potato.", "visual": "Derpy potato wearing Peter Griffin glasses", "animation": "Squash and stretch bounce"}, {"second": 9, "speaker": "Stewie", "line": "You don't need new hardware.", "visual": "Screwdriver and hardware upgrade crossed out", "animation": "Red neon X-mark wipe"}, {"second": 10, "speaker": "Stewie", "line": "Windows just refuses to let go of closed programs.", "visual": "Closed app windows glued to desktop surface", "animation": "Sticky pull animation"}, {"second": 11, "speaker": "Stewie", "line": "Windows just refuses to let go of closed programs.", "visual": "Phantom ghost apps clinging to memory bars", "animation": "Parallax ghost drift"}, {"second": 12, "speaker": "Peter", "line": "Closed programs? You mean like that game...", "visual": "Split screen of Steam & Epic Games library", "animation": "Horizontal slide wipe"}, {"second": 13, "speaker": "Peter", "line": "...that game I rage-quit three hours ago?", "visual": "Cracked monitor screen with 'DEFEAT' banner", "animation": "Screen crack impact shake"}, {"second": 14, "speaker": "Peter", "line": "...rage-quit three hours ago?", "visual": "Clock spinning backward three hours in fast-forward", "animation": "Clockwise dial rotation"}, {"second": 15, "speaker": "Peter", "line": "...rage-quit three hours ago?", "visual": "Game process lingering secretly in memory", "animation": "Creepy ghost fade-in"}, {"second": 16, "speaker": "Stewie", "line": "Precisely. Windows dumps dead apps...", "visual": "Tombstone labeled 'Dead Process' with zombie arm", "animation": "Pop up from ground"}, {"second": 17, "speaker": "Stewie", "line": "...into a phantom memory pool called the Standby List...", "visual": "Purple glowing pool labeled 'STANDBY CACHE'", "animation": "Liquid ripple expansion"}, {"second": 18, "speaker": "Stewie", "line": "...called the Standby List and locks it away.", "visual": "High-tech safe door slamming shut", "animation": "Safe door heavy thud"}, {"second": 19, "speaker": "Stewie", "line": "...and locks it away.", "visual": "Padlock clicking shut over free RAM bar", "animation": "Lock click animation"}, {"second": 20, "speaker": "Stewie", "line": "...and locks it away.", "visual": "Memory pie chart showing 75% trapped cache", "animation": "Pie slice highlight pop"}, {"second": 21, "speaker": "Peter", "line": "Can't I just smash End Task in Task Manager?", "visual": "Task Manager Processes window appearing", "animation": "Window zoom-in"}, {"second": 22, "speaker": "Peter", "line": "Can't I just smash End Task in Task Manager?", "visual": "Massive comic hammer smashing 'End Task' button", "animation": "Hammer slam shake"}, {"second": 23, "speaker": "Peter", "line": "Can't I just smash End Task in Task Manager?", "visual": "Zero effect - memory bar stays completely red", "animation": "Dull grey buzz with vibration"}, {"second": 24, "speaker": "Stewie", "line": "Task Manager is completely blind to it.", "visual": "Task Manager wearing blackout sunglasses", "animation": "Sunglasses drop meme pop"}, {"second": 25, "speaker": "Stewie", "line": "Go to your browser...", "visual": "Clean Edge/Chrome browser window opening", "animation": "Smooth upward slide"}, {"second": 26, "speaker": "Stewie", "line": "...and look up Microsoft RAMMap.", "visual": "Search bar typing: 'Microsoft RAMMap'", "animation": "Keyboard typing stroke effect"}, {"second": 27, "speaker": "Stewie", "line": "...look up Microsoft RAMMap.", "visual": "Google search results with #1 official result", "animation": "Green highlight border expand"}, {"second": 28, "speaker": "Stewie", "line": "...look up Microsoft RAMMap.", "visual": "Official Microsoft Learn logo appearing", "animation": "Soft pastel fade-in"}, {"second": 29, "speaker": "Peter", "line": "Hold on... is this some sketchy third-party junk...", "visual": "Sketchy pirate website with spinning banners", "animation": "Glitch flicker"}, {"second": 30, "speaker": "Peter", "line": "...that's gonna mine crypto on my PC?", "visual": "Pickaxe mining Bitcoin block with toxic smoke", "animation": "Pixelated bounce"}, {"second": 31, "speaker": "Peter", "line": "...mine crypto on my PC?", "visual": "CPU temperature thermometer catching fire", "animation": "Flames rising animation"}, {"second": 32, "speaker": "Peter", "line": "...mine crypto on my PC?", "visual": "Peter squinting suspiciously with magnifying glass", "animation": "Zoom-in punch"}, {"second": 33, "speaker": "Stewie", "line": "It's from Microsoft Sysinternals...", "visual": "Sysinternals holographic cube logo", "animation": "3D rotation pop"}, {"second": 34, "speaker": "Stewie", "line": "...you paranoid baboon.", "visual": "Cartoon baboon scratching head in confusion", "animation": "Silly wobble animation"}, {"second": 35, "speaker": "Stewie", "line": "Built by Microsoft engineers.", "visual": "Microsoft official verified blue badge", "animation": "Badge drop with ripple"}, {"second": 36, "speaker": "Stewie", "line": "Built by Microsoft engineers.", "visual": "Clean code bracket terminal with 0 threats", "animation": "Clean scan beam pass"}, {"second": 37, "speaker": "Stewie", "line": "Completely safe.", "visual": "Giant green shield with gold certified seal", "animation": "Certified pulse"}, {"second": 38, "speaker": "Peter", "line": "Alright, downloaded the zip!", "visual": "RAMMap.zip file landing on clean desktop", "animation": "Gravity drop bounce"}, {"second": 39, "speaker": "Peter", "line": "Do I just click it?", "visual": "Cursor hovering over zip file with yellow click ring", "animation": "Hover scale-up"}, {"second": 40, "speaker": "Peter", "line": "Do I just click it?", "visual": "Windows extraction progress bar filling 100%", "animation": "Fast progress fill"}, {"second": 41, "speaker": "Stewie", "line": "Extract it and run RAMMap as administrator...", "visual": "Extracted folder with RAMMap.exe icon glowing", "animation": "Folder unfold animation"}, {"second": 42, "speaker": "Stewie", "line": "...run RAMMap as administrator...", "visual": "Right click context menu showing 'Run as Administrator'", "animation": "Menu expand slide"}, {"second": 43, "speaker": "Stewie", "line": "...so it gets kernel-level permissions...", "visual": "Windows UAC golden shield click animation", "animation": "Shield flash impact"}, {"second": 44, "speaker": "Stewie", "line": "...kernel-level permissions to flush memory.", "visual": "Kernel core memory bridge connecting", "animation": "Electric arc pulse"}, {"second": 45, "speaker": "Stewie", "line": "...to flush memory.", "visual": "Direct memory bus access icon", "animation": "Circuit board trace glow"}, {"second": 46, "speaker": "Peter", "line": "Whoa, look at all these colorful bars!", "visual": "RAMMap app window opening with full UI", "animation": "Modern window pop-in"}, {"second": 47, "speaker": "Peter", "line": "Whoa, look at all these colorful bars!", "visual": "Multi-colored memory map: Green, Blue, Purple, Orange", "animation": "Color spectrum stagger reveal"}, {"second": 48, "speaker": "Peter", "line": "Why is half of my memory bar completely purple?", "visual": "Purple bar labeled 'Standby' flashing at 88%", "animation": "Purple neon flash"}, {"second": 49, "speaker": "Peter", "line": "Why is half of my memory bar completely purple?", "visual": "Magnifying glass zooming onto the giant purple section", "animation": "Smooth zoom crop"}, {"second": 50, "speaker": "Peter", "line": "Why is half of my memory bar completely purple?", "visual": "Stat label: '14,200 MB Standby Cache'", "animation": "Text shake with exclamation"}, {"second": 51, "speaker": "Stewie", "line": "That giant purple chunk is trapped zombie cache.", "visual": "Zombie byte mascot waving from inside RAM stick", "animation": "Cute zombie peek bounce"}, {"second": 52, "speaker": "Stewie", "line": "That giant purple chunk is trapped zombie cache.", "visual": "Expired memory tags peeling off", "animation": "Peeling paper animation"}, {"second": 53, "speaker": "Stewie", "line": "Click the Empty menu at the top.", "visual": "Top menu bar highlighting 'Empty' in electric blue", "animation": "Highlighter pill slide"}, {"second": 54, "speaker": "Stewie", "line": "Click the Empty menu at the top.", "visual": "Finger click indicator pressing 'Empty'", "animation": "Tap ripple pulse"}, {"second": 55, "speaker": "Stewie", "line": "Click the Empty menu at the top.", "visual": "Dropdown menu unfolding smoothly with 5 options", "animation": "Dropdown cascade slide"}, {"second": 56, "speaker": "Peter", "line": "Okay, I see five different options.", "visual": "Numbered badges 1, 2, 3, 4, 5 popping on menu rows", "animation": "Numbered badge pop"}, {"second": 57, "speaker": "Peter", "line": "Which one nukes it?", "visual": "Tiny nuclear explosion icon over memory bloat", "animation": "Comic mushroom cloud pop"}, {"second": 58, "speaker": "Peter", "line": "Which one nukes it?", "visual": "Peter scratching his chin with question marks", "animation": "Wobble question marks"}, {"second": 59, "speaker": "Stewie", "line": "Select Empty Standby List first.", "visual": "Menu row 'Empty Standby List' highlighted in bright cyan", "animation": "Row highlight glow"}, {"second": 60, "speaker": "Stewie", "line": "Select Empty Standby List first.", "visual": "Click spark landing on Empty Standby List", "animation": "Laser click spark"}, {"second": 61, "speaker": "Stewie", "line": "Now watch your available memory gauge.", "visual": "Circular RAM gauge zooming into center", "animation": "Gauge zoom-in"}, {"second": 62, "speaker": "Stewie", "line": "Now watch your available memory gauge.", "visual": "Purple bar disintegrating into sparkling dust", "animation": "Particle wipe dissolve"}, {"second": 63, "speaker": "Stewie", "line": "Now watch your available memory gauge.", "visual": "Memory gauge needle swinging from 90% down to 35%", "animation": "Needle rapid sweep"}, {"second": 64, "speaker": "Peter", "line": "Holy crap! It just dumped eight point two gigs...", "visual": "Peter's jaw dropping in comic disbelief", "animation": "Jaw drop stretch"}, {"second": 65, "speaker": "Peter", "line": "...dumped eight point two gigs of junk in half a second!", "visual": "Giant '8.2 GB FREED' green text banner", "animation": "Slam-down stamp impact"}, {"second": 66, "speaker": "Peter", "line": "...in half a second!", "visual": "Stopwatch showing 0.5s with speed lines", "animation": "Speed line zoom"}, {"second": 67, "speaker": "Peter", "line": "...in half a second!", "visual": "Trash can flushing away memory garbage", "animation": "Clean flush swirl"}, {"second": 68, "speaker": "Stewie", "line": "Now click Empty Working Sets...", "visual": "Menu reopening with cursor on 'Empty Working Sets'", "animation": "Menu slide in"}, {"second": 69, "speaker": "Stewie", "line": "Now click Empty Working Sets...", "visual": "Selection click on 'Empty Working Sets'", "animation": "Green click flash"}, {"second": 70, "speaker": "Stewie", "line": "...to squeeze the bloat out of idle background processes.", "visual": "Squeegee sponge cleaning dirty process icons", "animation": "Squeegee wipe animation"}, {"second": 71, "speaker": "Stewie", "line": "...squeeze the bloat out of idle background processes.", "visual": "Chrome, Discord, and Spotify memory shrinking 60%", "animation": "Shrink scale-down"}, {"second": 72, "speaker": "Stewie", "line": "...idle background processes.", "visual": "All background processes relaxed and green", "animation": "Green halo pulse"}, {"second": 73, "speaker": "Peter", "line": "My RAM usage just dropped from ninety-two percent...", "visual": "Red 92% badge cracking and breaking apart", "animation": "Badge fracture shatter"}, {"second": 74, "speaker": "Peter", "line": "...down to nineteen percent!", "visual": "Ice cold blue 19% badge locking in place", "animation": "Lock-in snap pop"}, {"second": 75, "speaker": "Peter", "line": "Games are locked at smooth frames!", "visual": "Game HUD showing locked 144 FPS in bright neon green", "animation": "144 FPS glow pulse"}, {"second": 76, "speaker": "Peter", "line": "Games are locked at smooth frames!", "visual": "Ultra-smooth buttery FPS curve graphic", "animation": "Smooth wave glide"}, {"second": 77, "speaker": "Peter", "line": "Games are locked at smooth frames!", "visual": "Peter dancing happily in front of glowing monitor", "animation": "Dance wiggle loop"}, {"second": 78, "speaker": "Stewie", "line": "And you didn't waste two hundred dollars on new RAM.", "visual": "$200 dollar bills flying safely back into wallet", "animation": "Money fly-in animation"}, {"second": 79, "speaker": "Stewie", "line": "And you didn't waste two hundred dollars on new RAM.", "visual": "Thumbs up next to perfectly tuned PC tower", "animation": "Thumbs up bounce"}, {"second": 80, "speaker": "Stewie", "line": "Hit that follow button...", "visual": "Vibrant animated Follow & Subscribe bell button", "animation": "Bell ring tilt shake"}, {"second": 81, "speaker": "Stewie", "line": "...before Windows bloats your memory again.", "visual": "Windows logo smiling cheekily with sneaky wink", "animation": "Wink sparkle pop"}, {"second": 82, "speaker": "Stewie", "line": "...before Windows bloats your memory again.", "visual": "Final branded creator card with watermark and follow arrow", "animation": "End screen pulse glow"}];
+    const TOTAL_DURATION = 82.19;
+    const TOTAL_SECS = 83;
+
+    const progBar = document.getElementById("progressBar");
+    progBar.innerHTML = "";
+    for (let i = 0; i < TOTAL_SECS; i++) {
+      const seg = document.createElement("div");
+      seg.className = "prog-seg";
+      seg.innerHTML = `<div class="prog-fill" id="pfill_${i}"></div>`;
+      progBar.appendChild(seg);
+    }
+
+    const sceneTitle = document.getElementById("sceneTitle");
+    const secondCounter = document.getElementById("secondCounter");
+    const visualIcon = document.getElementById("visualIcon");
+    const visualTitle = document.getElementById("visualTitle");
+    const visualPill = document.getElementById("visualPill");
+    const captionsElem = document.getElementById("captions");
+    const peterImg = document.getElementById("peterImg");
+    const stewieImg = document.getElementById("stewieImg");
+
+    // Icons mapping for all 83 seconds
+    const EMOJI_ICONS = [
+      "🛑", "⛓️", "🎭", "📈", "🚨", "🫘", "💎", "💥",
+      "🥔", "🛠️", "🔒", "👻", "🎮", "💔", "⏰", "🧟",
+      "🪦", "🟣", "🚪", "🔐", "📊", "💻", "🔨", "⚠️",
+      "🕶️", "🌐", "⌨️", "⭐", "🏢", "🏴‍☠️", "⛏️", "🔥",
+      "🧐", "🧊", "🐒", "🛡️", "📜", "✅", "📦", "👆",
+      "⚡", "📂", "📋", "🛡️", "⚡", "🔌", "🖥️", "🌈",
+      "🟣", "🔍", "📊", "🧟", "🏷️", "🔝", "👆", "📜",
+      "🔢", "💣", "🤔", "🧹", "✨", "📉", "💨", "🎯",
+      "🤯", "🚀", "⏱️", "🗑️", "📋", "👆", "🧼", "📉",
+      "🌿", "💥", "🧊", "🎯", "📈", "🕺", "💵", "👍",
+      "🔔", "😉", "🌟"
+    ];
+
+    let currentChunkIdx = -1;
+    let lastSecond = -1;
+
+    function renderAt(t) {
+      const clampedT = Math.max(0, Math.min(t, TOTAL_DURATION));
+      const currentSec = Math.min(TOTAL_SECS - 1, Math.floor(clampedT));
+
+      // 1. Progress Bar
+      for (let i = 0; i < TOTAL_SECS; i++) {
+        const fill = document.getElementById(`pfill_${i}`);
+        if (fill) {
+          if (i < currentSec) fill.style.width = "100%";
+          else if (i === currentSec) {
+            const frac = clampedT - currentSec;
+            fill.style.width = (frac * 100) + "%";
+          } else fill.style.width = "0%";
+        }
+      }
+
+      // 2. 1-Second Visual Change (Guaranteed change every 1 second)
+      if (currentSec !== lastSecond) {
+        lastSecond = currentSec;
+        const v = VISUALS_DATA[currentSec];
+        if (v) {
+          secondCounter.innerText = `${String(currentSec).padStart(2, '0')}s / ${TOTAL_SECS - 1}s`;
+          visualIcon.innerText = EMOJI_ICONS[currentSec % EMOJI_ICONS.length];
+          visualTitle.innerText = v.visual;
+          visualPill.innerText = v.animation;
+          
+          // Animate visual card pop
+          visualIcon.style.transform = "scale(1.15) rotate(-3deg)";
+          setTimeout(() => {
+            visualIcon.style.transform = "scale(1.0) rotate(0deg)";
+          }, 120);
+        }
+      }
+
+      // 3. Characters: ONLY ONE on screen at a time, strictly while speaking!
+      const turns = CAPTIONS_DATA.turns;
+      let activeTurn = null;
+      for (let i = 0; i < turns.length; i++) {
+        if (clampedT >= turns[i].start && clampedT <= turns[i].end) {
+          activeTurn = turns[i];
+          break;
+        }
+      }
+
+      if (activeTurn) {
+        sceneTitle.innerText = activeTurn.on_screen_text;
+        
+        // Character speech bobbing
+        const speechOsc = Math.sin(clampedT * 18) * 6;
+        const mouthOsc = Math.abs(Math.sin(clampedT * 22)) * 0.04;
+
+        if (activeTurn.speaker === "stewie") {
+          // Stewie ON SCREEN (left), Peter OFF SCREEN
+          stewieImg.style.transform = `translateX(0px) translateY(${speechOsc}px) scale(${1 + mouthOsc})`;
+          peterImg.style.transform = `translateX(1400px)`;
+        } else {
+          // Peter ON SCREEN (right), Stewie OFF SCREEN
+          peterImg.style.transform = `translateX(0px) translateY(${speechOsc}px) scale(${1 + mouthOsc})`;
+          stewieImg.style.transform = `translateX(-1400px)`;
+        }
+      } else {
+        // Neither speaking in brief gap -> both off screen
+        stewieImg.style.transform = `translateX(-1400px)`;
+        peterImg.style.transform = `translateX(1400px)`;
+      }
+
+      // 4. Captions: word-by-word highlight
+      const chunks = CAPTIONS_DATA.chunks;
+      let activeChunk = chunks.find(c => clampedT >= c.start && clampedT < c.end);
+
+      if (!activeChunk) {
+        currentChunkIdx = -1;
+        captionsElem.innerHTML = "";
+        return;
+      }
+
+      if (currentChunkIdx !== activeChunk.chunk_index) {
+        currentChunkIdx = activeChunk.chunk_index;
+        captionsElem.innerHTML = activeChunk.words.map((w, idx) => 
+          `<span class="caption-word" id="w_${idx}">${w.text}</span>`
+        ).join("");
+      }
+
+      activeChunk.words.forEach((w, idx) => {
+        const wordEl = document.getElementById(`w_${idx}`);
+        if (wordEl) {
+          if (clampedT >= w.start && clampedT <= w.end) {
+            wordEl.className = "caption-word word-active";
+          } else {
+            wordEl.className = "caption-word";
+          }
+        }
+      });
+    }
+
+    window.renderAt = renderAt;
+    // Initial frame
+    renderAt(0);
+  </script>
+</body>
+</html>

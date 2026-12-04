@@ -1,0 +1,202 @@
+{
+  "output_dir": "E:/Ez_peter/final_output",
+  "videos": [
+    {
+      "slug": "05_new_pc_4_free_apps",
+      "title": "New Windows PC? Install These 4 Free Apps First - Ez_peter",
+      "pill_tag": "FREE PC APPS BY EZ_PETER",
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "New Windows PC? Install these four free apps first!",
+          "step_label": "NEW PC SETUP",
+          "scene_title": "4 Must-Have Free Apps",
+          "breadcrumbs": ["New PC", "100% Free", "4 Safe Apps"],
+          "motion": "💻 4 FREE MUST-HAVE APPS",
+          "mode": "mock",
+          "hook_icon": "💻⚡",
+          "hook_headline": "NEW WINDOWS PC?!",
+          "hook_sub": "INSTALL THESE 4 FREE APPS FIRST"
+        },
+        {
+          "speaker": "stewie",
+          "line": "App one: PowerToys, made by Microsoft itself. It adds over twenty power tools Windows should have had, like Windows plus Control plus T to pin any window on top.",
+          "step_label": "APP 01 · MICROSOFT",
+          "scene_title": "PowerToys (Microsoft)",
+          "breadcrumbs": ["Microsoft", "20+ Tools", "Win + Ctrl + T"],
+          "motion": "🛠️ PIN ANY WINDOW ON TOP",
+          "mode": "mock",
+          "parallel_keys": ["⊞ WIN", "CTRL", "T"],
+          "key_words": ["windows", "control", "t"],
+          "bullets": [
+            "Official Microsoft open-source suite",
+            "Win + Ctrl + T pins any window on top",
+            "FancyZones, Color Picker & Text Extractor"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "App two: V L C media player. It plays practically every video or audio file on earth, even broken codecs that default Windows Media Player refuses to open.",
+          "step_label": "APP 02 · MEDIA",
+          "scene_title": "VLC Media Player",
+          "breadcrumbs": ["VLC", "Zero Codecs Needed", "Plays Everything"],
+          "motion": "🎬 PLAYS EVERY FORMAT",
+          "mode": "mock",
+          "bullets": [
+            "Plays MKV, MP4, AVI, FLAC & broken streams",
+            "Zero ads, zero bloatware, 100% free",
+            "Built-in subtitle sync & video converter"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "Okay, but how do I send photos from my phone without a cable?",
+          "step_label": "APP 03 · TRANSFER",
+          "scene_title": "Phone to PC Without Cables?",
+          "breadcrumbs": ["No Cable", "No Cloud", "Local Wi-Fi"],
+          "motion": "📱 WIRELESS FILE DROP",
+          "mode": "mock",
+          "bullets": [
+            "Works between Android, iPhone & Windows",
+            "Full-quality photos with zero compression",
+            "Fast local Wi-Fi transfer"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "App three: LocalSend. Drop photos, videos, and huge files between your phone and PC over your own Wi-Fi. No cables, no cloud limits, instant AirDrop for Windows.",
+          "step_label": "APP 03 · LOCALSEND",
+          "scene_title": "LocalSend (AirDrop for PC)",
+          "breadcrumbs": ["LocalSend", "Same Wi-Fi", "Instant Drop"],
+          "motion": "📡 AIRDROP FOR WINDOWS",
+          "mode": "mock",
+          "bullets": [
+            "Cross-platform: Windows, iOS, Android, Mac",
+            "Private local Wi-Fi — nothing hits the cloud",
+            "Free & open source"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "And app four: OrbitDrop. Drag any file, tap Shift, and convert, compress, or turn it into a P D F right on your PC in seconds.",
+          "step_label": "APP 04 · CONVERT",
+          "scene_title": "OrbitDrop (Tap Shift)",
+          "breadcrumbs": ["Drag File", "Tap Shift", "Convert / PDF"],
+          "motion": "⚡ TAP SHIFT TO CONVERT",
+          "mode": "mock",
+          "parallel_keys": ["⇧ SHIFT"],
+          "key_words": ["tap", "shift"],
+          "bullets": [
+            "Drag any image, video, or document",
+            "Tap Shift to compress or convert to PDF",
+            "Runs locally on your PC"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "All four are free and safe! Save this video and follow for more Windows tips.",
+          "step_label": "ALL 4 READY",
+          "scene_title": "4 Free Apps Locked In!",
+          "breadcrumbs": ["PowerToys", "VLC", "LocalSend", "OrbitDrop"],
+          "motion": "✅ SAVE & FOLLOW",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "PowerToys — 20+ Microsoft tools",
+            "VLC — Plays every video file",
+            "LocalSend — Wi-Fi AirDrop for PC",
+            "OrbitDrop — Shift to convert & compress"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "06_calibrate_monitor_dccw",
+      "title": "Calibrate Your Monitor Free With DCCW - Ez_peter",
+      "pill_tag": "DISPLAY HACK BY EZ_PETER",
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "Stewie, my five hundred dollar gaming monitor looks terrible!",
+          "step_label": "DISPLAY ISSUE",
+          "scene_title": "$500 Monitor Looks Washed Out?!",
+          "breadcrumbs": ["$500 Monitor", "Bad Colors", "Free Fix"],
+          "motion": "🖥️ MONITOR LOOKS WASHED OUT",
+          "mode": "mock",
+          "hook_icon": "🖥️💸",
+          "hook_headline": "$500 MONITOR LOOKS BAD?!",
+          "hook_sub": "DO THIS FREE WINDOWS FIX"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Because you left the factory settings looking like a potato, you donut! Windows has a free built-in calibration tool.",
+          "step_label": "BUILT-IN TOOL",
+          "scene_title": "Hidden Windows Color Tool",
+          "breadcrumbs": ["Factory Defaults", "Hidden Tool", "Zero Cost"],
+          "motion": "🎨 FREE BUILT-IN CALIBRATION",
+          "mode": "mock",
+          "bullets": [
+            "Factory presets often crush blacks & wash out colors",
+            "No $200 hardware calibrator needed",
+            "Built right into every Windows PC"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "Wait, it's free? Show me right now!",
+          "step_label": "STEP 01 · OPEN",
+          "scene_title": "Ready in 5 Seconds",
+          "breadcrumbs": ["Win + R", "dccw", "Enter"],
+          "motion": "⚡ 5-SECOND LAUNCH",
+          "mode": "mock",
+          "bullets": [
+            "Works on Windows 10 & Windows 11",
+            "Takes less than 60 seconds",
+            "Instant before-and-after difference"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Press Windows plus R, type D C C W, and hit Enter to launch Display Color Calibration.",
+          "step_label": "STEP 02 · RUN DCCW",
+          "scene_title": "Win + R → Type dccw",
+          "breadcrumbs": ["Win + R", "dccw", "Hit Enter"],
+          "motion": "⌨️ PRESS WIN + R → DCCW",
+          "mode": "mock",
+          "terminal_cmd": "dccw",
+          "parallel_keys": ["⊞ WIN", "R"],
+          "key_words": ["windows", "plus", "r", "dccw"]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Now dial in gamma, brightness, contrast, and RGB color balance step by step using the visual guides.",
+          "step_label": "STEP 03 · TUNE",
+          "scene_title": "Gamma · Contrast · Colors",
+          "breadcrumbs": ["Gamma", "Brightness", "Contrast", "Color Balance"],
+          "motion": "🎚️ DIAL IN GAMMA & RGB",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "Adjust Gamma until dots disappear",
+            "Set Brightness & Contrast for deep blacks",
+            "Balance Red, Green & Blue sliders"
+          ]
+        },
+        {
+          "speaker": "peter",
+          "line": "Holy crap, my games look so much sharper! Save this and follow for more tech tricks.",
+          "step_label": "CALIBRATED",
+          "scene_title": "Pro Colors Unlocked!",
+          "breadcrumbs": ["Deep Blacks", "Crisp Colors", "Save & Follow"],
+          "motion": "✅ PRO COLORS · FOLLOW",
+          "mode": "mock",
+          "bullets": [
+            "Richer contrast in games & movies",
+            "Accurate skin tones & whites",
+            "Zero extra software installed"
+          ]
+        }
+      ]
+    }
+  ]
+}

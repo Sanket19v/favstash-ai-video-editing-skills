@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>4 Easy Ways to Free Up RAM - Ez_peter</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #0d0d0d;
+      --accent: #1a6cf0;
+      --accent-hover: #1557c0;
+      --red: #ef4444;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, system-ui, sans-serif;
+      overflow: hidden;
+    }
+    
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    #minecraftBg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* TOP AREA */
+    #topArea {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 20;
+    }
+    #progressBar {
+      width: 100%;
+      height: 9px;
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+    .prog-seg {
+      flex: 1;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      width: 0%;
+      height: 100%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+    #pillTag {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 5px 22px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    #stepLabel {
+      color: #38bdf8;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      height: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+    #sceneTitle {
+      font-size: 48px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      height: 56px;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+      letter-spacing: -0.5px;
+    }
+    #breadcrumb {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f1f5f9;
+      text-align: center;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 2px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .path-token {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .path-arrow {
+      color: #38bdf8;
+      font-size: 17px;
+    }
+    .path-action {
+      background: #1a6cf0;
+      color: #ffffff;
+      padding: 2px 12px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(26, 108, 240, 0.6);
+    }
+
+    /* HUGE CENTER SHOWCASE CONTAINER (1000px x 720px) */
+    #showcaseContainer {
+      position: absolute;
+      top: 232px;
+      left: 40px;
+      width: 1000px;
+      height: 720px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    /* PREMIUM ANIMATED CARD STYLES */
+    .showcase-card {
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(28px);
+      border-radius: 28px;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(56, 189, 248, 0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+    }
+
+    .card-header {
+      height: 54px;
+      background: rgba(255, 255, 255, 0.07);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .card-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .card-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .card-title-text {
+      color: #cbd5e1;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .card-badge {
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 30px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* MOTION GRAPHIC BADGE */
+    #motionBadge {
+      position: absolute;
+      top: 968px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 26px;
+      border-radius: 32px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    /* CAPTIONS */
+    #captions {
+      position: absolute;
+      top: 1024px;
+      left: 40px;
+      width: 1000px;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      text-align: center;
+      z-index: 30;
+    }
+    .caption-word {
+      font-size: 64px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      padding: 6px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      background: rgba(10, 10, 10, 0.78);
+      backdrop-filter: blur(10px);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.08s ease;
+    }
+    .caption-word.word-active {
+      background: #1a6cf0 !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 14px rgba(26, 108, 240, 0.7) !important;
+      transform: scale(1.1);
+      border: 1.5px solid #60a5fa !important;
+      box-shadow: 0 10px 32px rgba(26, 108, 240, 0.65);
+    }
+
+    /* CHARACTERS */
+    .char-layer {
+      position: absolute;
+      bottom: -150px;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 15;
+      will-change: transform;
+    }
+    #peterImg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: contain;
+      transform: translateX(-1200px);
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.45)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+      image-rendering: -webkit-optimize-contrast;
+      transform-origin: bottom center;
+    }
+    #stewieImg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: contain;
+      transform: translateX(1200px);
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.45)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+      image-rendering: -webkit-optimize-contrast;
+      transform-origin: bottom center;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- NATIVE 60 FPS MINECRAFT GAMEPLAY FRAME -->
+    <img id="minecraftBg" src="assets/bg_frames/frame_00001.jpg" alt="Minecraft Background">
+
+    <div id="topArea">
+      <div id="progressBar"></div>
+      <div id="pillTag">PC TIPS BY EZ_PETER</div>
+      <div id="stepLabel">RAM OPTIMIZATION</div>
+      <div id="sceneTitle">4 Easy Ways to Free Up RAM</div>
+      <div id="breadcrumb"></div>
+    </div>
+
+    <!-- HUGE SHOWCASE CARD -->
+    <div id="showcaseContainer">
+      <div id="screen" style="width:100%; height:100%;"></div>
+    </div>
+
+    <!-- MOTION GRAPHIC BADGE TIED TO CAPTION WORDS -->
+    <div id="motionBadge"></div>
+
+    <!-- CAPTIONS -->
+    <div id="captions"></div>
+
+    <!-- CHARACTERS -->
+    <div class="char-layer">
+      <img id="peterImg" src="assets/peter.png" alt="Peter Griffin">
+      <img id="stewieImg" src="assets/stewie.png" alt="Stewie Griffin">
+    </div>
+  </div>
+
+  <script>
+    const CAPTIONS_DATA = {"total_duration": 71.44, "turn_ranges": [{"line_index": 0, "speaker": "peter", "start": 0.0, "speech_end": 4.8, "end": 4.8}, {"line_index": 1, "speaker": "stewie", "start": 4.8, "speech_end": 8.88, "end": 8.88}, {"line_index": 2, "speaker": "peter", "start": 8.88, "speech_end": 10.08, "end": 10.08}, {"line_index": 3, "speaker": "stewie", "start": 10.08, "speech_end": 19.04, "end": 19.04}, {"line_index": 4, "speaker": "peter", "start": 19.04, "speech_end": 20.88, "end": 20.88}, {"line_index": 5, "speaker": "stewie", "start": 20.88, "speech_end": 28.96, "end": 28.96}, {"line_index": 6, "speaker": "peter", "start": 28.96, "speech_end": 32.0, "end": 32.0}, {"line_index": 7, "speaker": "stewie", "start": 32.0, "speech_end": 37.76, "end": 37.76}, {"line_index": 8, "speaker": "peter", "start": 37.76, "speech_end": 40.0, "end": 40.0}, {"line_index": 9, "speaker": "stewie", "start": 40.0, "speech_end": 46.08, "end": 46.08}, {"line_index": 10, "speaker": "peter", "start": 46.08, "speech_end": 47.2, "end": 47.2}, {"line_index": 11, "speaker": "stewie", "start": 47.2, "speech_end": 53.2, "end": 53.2}, {"line_index": 12, "speaker": "peter", "start": 53.2, "speech_end": 54.08, "end": 54.08}, {"line_index": 13, "speaker": "stewie", "start": 54.08, "speech_end": 60.0, "end": 60.0}, {"line_index": 14, "speaker": "peter", "start": 60.0, "speech_end": 63.6, "end": 63.6}, {"line_index": 15, "speaker": "stewie", "start": 63.6, "speech_end": 68.08, "end": 68.08}, {"line_index": 16, "speaker": "peter", "start": 68.08, "speech_end": 71.44, "end": 71.44}], "chunks": [{"chunk_index": 0, "turn_index": 0, "speaker": "peter", "start": 0.0, "end": 1.04, "words": [{"text": "STOP", "local_start": 0.0, "local_end": 0.4, "global_start": 0.0, "global_end": 0.4}, {"text": "SCROLLING!", "local_start": 0.4, "local_end": 1.04, "global_start": 0.4, "global_end": 1.04}], "display_end": 1.44}, {"chunk_index": 1, "turn_index": 0, "speaker": "peter", "start": 1.44, "end": 2.0, "words": [{"text": "Is", "local_start": 1.44, "local_end": 1.54, "global_start": 1.44, "global_end": 1.54}, {"text": "your", "local_start": 1.52, "local_end": 1.62, "global_start": 1.52, "global_end": 1.62}, {"text": "PC", "local_start": 1.6, "local_end": 2.0, "global_start": 1.6, "global_end": 2.0}], "display_end": 2.0}, {"chunk_index": 2, "turn_index": 0, "speaker": "peter", "start": 2.0, "end": 2.58, "words": [{"text": "using", "local_start": 2.0, "local_end": 2.32, "global_start": 2.0, "global_end": 2.32}, {"text": "way", "local_start": 2.32, "local_end": 2.48, "global_start": 2.32, "global_end": 2.48}, {"text": "too", "local_start": 2.48, "local_end": 2.58, "global_start": 2.48, "global_end": 2.58}], "display_end": 2.56}, {"chunk_index": 3, "turn_index": 0, "speaker": "peter", "start": 2.56, "end": 3.2, "words": [{"text": "much", "local_start": 2.56, "local_end": 2.8, "global_start": 2.56, "global_end": 2.8}, {"text": "RAM?", "local_start": 2.8, "local_end": 3.2, "global_start": 2.8, "global_end": 3.2}], "display_end": 3.6}, {"chunk_index": 4, "turn_index": 0, "speaker": "peter", "start": 3.6, "end": 4.34, "words": [{"text": "Don't", "local_start": 3.6, "local_end": 3.76, "global_start": 3.6, "global_end": 3.76}, {"text": "restart", "local_start": 3.76, "local_end": 4.24, "global_start": 3.76, "global_end": 4.24}, {"text": "it", "local_start": 4.24, "local_end": 4.34, "global_start": 4.24, "global_end": 4.34}], "display_end": 4.32}, {"chunk_index": 5, "turn_index": 0, "speaker": "peter", "start": 4.32, "end": 4.72, "words": [{"text": "just", "local_start": 4.32, "local_end": 4.48, "global_start": 4.32, "global_end": 4.48}, {"text": "yet.", "local_start": 4.48, "local_end": 4.72, "global_start": 4.48, "global_end": 4.72}], "display_end": 4.8}, {"chunk_index": 6, "turn_index": 1, "speaker": "stewie", "start": 4.8, "end": 5.52, "words": [{"text": "There", "local_start": 0.0, "local_end": 0.24, "global_start": 4.8, "global_end": 5.04}, {"text": "are", "local_start": 0.24, "local_end": 0.34, "global_start": 5.04, "global_end": 5.14}, {"text": "four", "local_start": 0.32, "local_end": 0.72, "global_start": 5.12, "global_end": 5.52}], "display_end": 5.52}, {"chunk_index": 7, "turn_index": 1, "speaker": "stewie", "start": 5.52, "end": 6.26, "words": [{"text": "easy", "local_start": 0.72, "local_end": 1.04, "global_start": 5.52, "global_end": 5.84}, {"text": "ways", "local_start": 1.04, "local_end": 1.36, "global_start": 5.84, "global_end": 6.16}, {"text": "to", "local_start": 1.36, "local_end": 1.46, "global_start": 6.16, "global_end": 6.26}], "display_end": 6.24}, {"chunk_index": 8, "turn_index": 1, "speaker": "stewie", "start": 6.24, "end": 7.04, "words": [{"text": "free", "local_start": 1.44, "local_end": 1.68, "global_start": 6.24, "global_end": 6.48}, {"text": "up", "local_start": 1.68, "local_end": 1.84, "global_start": 6.48, "global_end": 6.64}, {"text": "RAM", "local_start": 1.84, "local_end": 2.24, "global_start": 6.64, "global_end": 7.04}], "display_end": 7.2}, {"chunk_index": 9, "turn_index": 1, "speaker": "stewie", "start": 7.2, "end": 7.62, "words": [{"text": "and", "local_start": 2.4, "local_end": 2.5, "global_start": 7.2, "global_end": 7.3}, {"text": "make", "local_start": 2.48, "local_end": 2.72, "global_start": 7.28, "global_end": 7.52}, {"text": "your", "local_start": 2.72, "local_end": 2.82, "global_start": 7.52, "global_end": 7.62}], "display_end": 7.6}, {"chunk_index": 10, "turn_index": 1, "speaker": "stewie", "start": 7.6, "end": 8.8, "words": [{"text": "PC", "local_start": 2.8, "local_end": 3.2, "global_start": 7.6, "global_end": 8.0}, {"text": "feel", "local_start": 3.2, "local_end": 3.44, "global_start": 8.0, "global_end": 8.24}, {"text": "faster.", "local_start": 3.44, "local_end": 4.0, "global_start": 8.24, "global_end": 8.8}], "display_end": 8.88}, {"chunk_index": 11, "turn_index": 2, "speaker": "peter", "start": 8.88, "end": 9.46, "words": [{"text": "Okay,", "local_start": 0.0, "local_end": 0.24, "global_start": 8.88, "global_end": 9.12}, {"text": "what's", "local_start": 0.24, "local_end": 0.48, "global_start": 9.12, "global_end": 9.36}, {"text": "the", "local_start": 0.48, "local_end": 0.58, "global_start": 9.36, "global_end": 9.46}], "display_end": 9.44}, {"chunk_index": 12, "turn_index": 2, "speaker": "peter", "start": 9.44, "end": 10.0, "words": [{"text": "first", "local_start": 0.56, "local_end": 0.88, "global_start": 9.44, "global_end": 9.76}, {"text": "one?", "local_start": 0.88, "local_end": 1.12, "global_start": 9.76, "global_end": 10.0}], "display_end": 10.08}, {"chunk_index": 13, "turn_index": 3, "speaker": "stewie", "start": 10.08, "end": 10.8, "words": [{"text": "Method", "local_start": 0.0, "local_end": 0.32, "global_start": 10.08, "global_end": 10.4}, {"text": "one:", "local_start": 0.32, "local_end": 0.72, "global_start": 10.4, "global_end": 10.8}], "display_end": 10.96}, {"chunk_index": 14, "turn_index": 3, "speaker": "stewie", "start": 10.96, "end": 12.64, "words": [{"text": "close", "local_start": 0.88, "local_end": 1.2, "global_start": 10.96, "global_end": 11.28}, {"text": "unnecessary", "local_start": 1.2, "local_end": 1.92, "global_start": 11.28, "global_end": 12.0}, {"text": "programs.", "local_start": 1.92, "local_end": 2.56, "global_start": 12.0, "global_end": 12.64}], "display_end": 12.88}, {"chunk_index": 15, "turn_index": 3, "speaker": "stewie", "start": 12.88, "end": 14.08, "words": [{"text": "Open", "local_start": 2.8, "local_end": 3.12, "global_start": 12.88, "global_end": 13.2}, {"text": "Task", "local_start": 3.12, "local_end": 3.52, "global_start": 13.2, "global_end": 13.6}, {"text": "Manager,", "local_start": 3.52, "local_end": 4.0, "global_start": 13.6, "global_end": 14.08}], "display_end": 14.32}, {"chunk_index": 16, "turn_index": 3, "speaker": "stewie", "start": 14.32, "end": 14.66, "words": [{"text": "go", "local_start": 4.24, "local_end": 4.4, "global_start": 14.32, "global_end": 14.48}, {"text": "to", "local_start": 4.4, "local_end": 4.5, "global_start": 14.48, "global_end": 14.58}, {"text": "the", "local_start": 4.48, "local_end": 4.58, "global_start": 14.56, "global_end": 14.66}], "display_end": 14.64}, {"chunk_index": 17, "turn_index": 3, "speaker": "stewie", "start": 14.64, "end": 15.52, "words": [{"text": "Processes", "local_start": 4.56, "local_end": 5.12, "global_start": 14.64, "global_end": 15.2}, {"text": "tab,", "local_start": 5.12, "local_end": 5.44, "global_start": 15.2, "global_end": 15.52}], "display_end": 15.52}, {"chunk_index": 18, "turn_index": 3, "speaker": "stewie", "start": 15.52, "end": 16.46, "words": [{"text": "right-click", "local_start": 5.44, "local_end": 5.56, "global_start": 15.52, "global_end": 15.64}, {"text": "the", "local_start": 6.16, "local_end": 6.26, "global_start": 16.24, "global_end": 16.34}, {"text": "resource-consuming", "local_start": 6.26, "local_end": 6.38, "global_start": 16.34, "global_end": 16.46}], "display_end": 17.12}, {"chunk_index": 19, "turn_index": 3, "speaker": "stewie", "start": 17.12, "end": 18.16, "words": [{"text": "process,", "local_start": 7.04, "local_end": 7.6, "global_start": 17.12, "global_end": 17.68}, {"text": "and", "local_start": 7.68, "local_end": 7.84, "global_start": 17.76, "global_end": 17.92}, {"text": "choose", "local_start": 7.84, "local_end": 8.08, "global_start": 17.92, "global_end": 18.16}], "display_end": 18.24}, {"chunk_index": 20, "turn_index": 3, "speaker": "stewie", "start": 18.24, "end": 18.96, "words": [{"text": "End", "local_start": 8.16, "local_end": 8.4, "global_start": 18.24, "global_end": 18.48}, {"text": "Task.", "local_start": 8.4, "local_end": 8.88, "global_start": 18.48, "global_end": 18.96}], "display_end": 19.04}, {"chunk_index": 21, "turn_index": 4, "speaker": "peter", "start": 19.04, "end": 19.68, "words": [{"text": "Easy", "local_start": 0.0, "local_end": 0.32, "global_start": 19.04, "global_end": 19.36}, {"text": "enough.", "local_start": 0.32, "local_end": 0.64, "global_start": 19.36, "global_end": 19.68}], "display_end": 20.16}, {"chunk_index": 22, "turn_index": 4, "speaker": "peter", "start": 20.16, "end": 20.8, "words": [{"text": "What's", "local_start": 1.12, "local_end": 1.44, "global_start": 20.16, "global_end": 20.48}, {"text": "next?", "local_start": 1.44, "local_end": 1.76, "global_start": 20.48, "global_end": 20.8}], "display_end": 20.88}, {"chunk_index": 23, "turn_index": 5, "speaker": "stewie", "start": 20.96, "end": 21.68, "words": [{"text": "Method", "local_start": 0.08, "local_end": 0.48, "global_start": 20.96, "global_end": 21.36}, {"text": "two:", "local_start": 0.48, "local_end": 0.8, "global_start": 21.36, "global_end": 21.68}], "display_end": 22.0}, {"chunk_index": 24, "turn_index": 5, "speaker": "stewie", "start": 22.0, "end": 23.68, "words": [{"text": "disable", "local_start": 1.12, "local_end": 1.6, "global_start": 22.0, "global_end": 22.48}, {"text": "startup", "local_start": 1.6, "local_end": 2.16, "global_start": 22.48, "global_end": 23.04}, {"text": "programs.", "local_start": 2.16, "local_end": 2.8, "global_start": 23.04, "global_end": 23.68}], "display_end": 24.0}, {"chunk_index": 25, "turn_index": 5, "speaker": "stewie", "start": 24.0, "end": 24.4, "words": [{"text": "Go", "local_start": 3.12, "local_end": 3.28, "global_start": 24.0, "global_end": 24.16}, {"text": "to", "local_start": 3.28, "local_end": 3.38, "global_start": 24.16, "global_end": 24.26}, {"text": "the", "local_start": 3.36, "local_end": 3.52, "global_start": 24.24, "global_end": 24.4}], "display_end": 24.4}, {"chunk_index": 26, "turn_index": 5, "speaker": "stewie", "start": 24.4, "end": 25.52, "words": [{"text": "Startup", "local_start": 3.52, "local_end": 3.92, "global_start": 24.4, "global_end": 24.8}, {"text": "Apps", "local_start": 4.0, "local_end": 4.32, "global_start": 24.88, "global_end": 25.2}, {"text": "tab,", "local_start": 4.32, "local_end": 4.64, "global_start": 25.2, "global_end": 25.52}], "display_end": 25.52}, {"chunk_index": 27, "turn_index": 5, "speaker": "stewie", "start": 25.52, "end": 27.6, "words": [{"text": "right-click", "local_start": 4.64, "local_end": 4.76, "global_start": 25.52, "global_end": 25.64}, {"text": "unnecessary", "local_start": 5.44, "local_end": 6.08, "global_start": 26.32, "global_end": 26.96}, {"text": "programs,", "local_start": 6.08, "local_end": 6.72, "global_start": 26.96, "global_end": 27.6}], "display_end": 27.76}, {"chunk_index": 28, "turn_index": 5, "speaker": "stewie", "start": 27.76, "end": 28.88, "words": [{"text": "and", "local_start": 6.88, "local_end": 7.04, "global_start": 27.76, "global_end": 27.92}, {"text": "choose", "local_start": 7.04, "local_end": 7.36, "global_start": 27.92, "global_end": 28.24}, {"text": "Disable.", "local_start": 7.36, "local_end": 8.0, "global_start": 28.24, "global_end": 28.88}], "display_end": 28.96}, {"chunk_index": 29, "turn_index": 6, "speaker": "peter", "start": 28.96, "end": 29.6, "words": [{"text": "So", "local_start": 0.0, "local_end": 0.1, "global_start": 28.96, "global_end": 29.06}, {"text": "those", "local_start": 0.08, "local_end": 0.32, "global_start": 29.04, "global_end": 29.28}, {"text": "apps", "local_start": 0.32, "local_end": 0.64, "global_start": 29.28, "global_end": 29.6}], "display_end": 29.6}, {"chunk_index": 30, "turn_index": 6, "speaker": "peter", "start": 29.6, "end": 30.48, "words": [{"text": "stop", "local_start": 0.64, "local_end": 0.96, "global_start": 29.6, "global_end": 29.92}, {"text": "running", "local_start": 0.96, "local_end": 1.28, "global_start": 29.92, "global_end": 30.24}, {"text": "every", "local_start": 1.28, "local_end": 1.52, "global_start": 30.24, "global_end": 30.48}], "display_end": 30.48}, {"chunk_index": 31, "turn_index": 6, "speaker": "peter", "start": 30.48, "end": 31.04, "words": [{"text": "time", "local_start": 1.52, "local_end": 1.76, "global_start": 30.48, "global_end": 30.72}, {"text": "I", "local_start": 1.76, "local_end": 1.86, "global_start": 30.72, "global_end": 30.82}, {"text": "turn", "local_start": 1.84, "local_end": 2.08, "global_start": 30.8, "global_end": 31.04}], "display_end": 31.04}, {"chunk_index": 32, "turn_index": 6, "speaker": "peter", "start": 31.04, "end": 31.92, "words": [{"text": "on", "local_start": 2.08, "local_end": 2.24, "global_start": 31.04, "global_end": 31.2}, {"text": "my", "local_start": 2.24, "local_end": 2.4, "global_start": 31.2, "global_end": 31.36}, {"text": "PC?", "local_start": 2.4, "local_end": 2.96, "global_start": 31.36, "global_end": 31.92}], "display_end": 32.0}, {"chunk_index": 33, "turn_index": 7, "speaker": "stewie", "start": 32.0, "end": 33.76, "words": [{"text": "Exactly.", "local_start": 0.0, "local_end": 0.64, "global_start": 32.0, "global_end": 32.64}, {"text": "Less", "local_start": 0.88, "local_end": 1.12, "global_start": 32.88, "global_end": 33.12}, {"text": "unnecessary", "local_start": 1.12, "local_end": 1.76, "global_start": 33.12, "global_end": 33.76}], "display_end": 33.76}, {"chunk_index": 34, "turn_index": 7, "speaker": "stewie", "start": 33.76, "end": 34.34, "words": [{"text": "stuff", "local_start": 1.76, "local_end": 2.0, "global_start": 33.76, "global_end": 34.0}, {"text": "running", "local_start": 2.0, "local_end": 2.24, "global_start": 34.0, "global_end": 34.24}, {"text": "in", "local_start": 2.24, "local_end": 2.34, "global_start": 34.24, "global_end": 34.34}], "display_end": 34.32}, {"chunk_index": 35, "turn_index": 7, "speaker": "stewie", "start": 34.32, "end": 35.36, "words": [{"text": "the", "local_start": 2.32, "local_end": 2.42, "global_start": 34.32, "global_end": 34.42}, {"text": "background", "local_start": 2.4, "local_end": 2.96, "global_start": 34.4, "global_end": 34.96}, {"text": "means", "local_start": 3.12, "local_end": 3.36, "global_start": 35.12, "global_end": 35.36}], "display_end": 35.36}, {"chunk_index": 36, "turn_index": 7, "speaker": "stewie", "start": 35.36, "end": 36.24, "words": [{"text": "more", "local_start": 3.36, "local_end": 3.6, "global_start": 35.36, "global_end": 35.6}, {"text": "RAM", "local_start": 3.6, "local_end": 3.84, "global_start": 35.6, "global_end": 35.84}, {"text": "available", "local_start": 3.84, "local_end": 4.24, "global_start": 35.84, "global_end": 36.24}], "display_end": 36.24}, {"chunk_index": 37, "turn_index": 7, "speaker": "stewie", "start": 36.24, "end": 36.64, "words": [{"text": "for", "local_start": 4.24, "local_end": 4.34, "global_start": 36.24, "global_end": 36.34}, {"text": "the", "local_start": 4.32, "local_end": 4.42, "global_start": 36.32, "global_end": 36.42}, {"text": "things", "local_start": 4.4, "local_end": 4.64, "global_start": 36.4, "global_end": 36.64}], "display_end": 36.64}, {"chunk_index": 38, "turn_index": 7, "speaker": "stewie", "start": 36.64, "end": 37.68, "words": [{"text": "you're", "local_start": 4.64, "local_end": 4.8, "global_start": 36.64, "global_end": 36.8}, {"text": "actually", "local_start": 4.8, "local_end": 5.12, "global_start": 36.8, "global_end": 37.12}, {"text": "using.", "local_start": 5.12, "local_end": 5.68, "global_start": 37.12, "global_end": 37.68}], "display_end": 37.76}, {"chunk_index": 39, "turn_index": 8, "speaker": "peter", "start": 37.76, "end": 38.82, "words": [{"text": "Okay,", "local_start": 0.0, "local_end": 0.48, "global_start": 37.76, "global_end": 38.24}, {"text": "give", "local_start": 0.72, "local_end": 0.96, "global_start": 38.48, "global_end": 38.72}, {"text": "me", "local_start": 0.96, "local_end": 1.06, "global_start": 38.72, "global_end": 38.82}], "display_end": 38.8}, {"chunk_index": 40, "turn_index": 8, "speaker": "peter", "start": 38.8, "end": 39.92, "words": [{"text": "the", "local_start": 1.04, "local_end": 1.2, "global_start": 38.8, "global_end": 38.96}, {"text": "third", "local_start": 1.36, "local_end": 1.68, "global_start": 39.12, "global_end": 39.44}, {"text": "method.", "local_start": 1.68, "local_end": 2.16, "global_start": 39.44, "global_end": 39.92}], "display_end": 40.0}, {"chunk_index": 41, "turn_index": 9, "speaker": "stewie", "start": 40.0, "end": 40.8, "words": [{"text": "Tweak", "local_start": 0.0, "local_end": 0.32, "global_start": 40.0, "global_end": 40.32}, {"text": "your", "local_start": 0.32, "local_end": 0.42, "global_start": 40.32, "global_end": 40.42}, {"text": "browser", "local_start": 0.4, "local_end": 0.8, "global_start": 40.4, "global_end": 40.8}], "display_end": 40.8}, {"chunk_index": 42, "turn_index": 9, "speaker": "stewie", "start": 40.8, "end": 42.0, "words": [{"text": "settings.", "local_start": 0.8, "local_end": 1.28, "global_start": 40.8, "global_end": 41.28}, {"text": "In", "local_start": 1.52, "local_end": 1.68, "global_start": 41.52, "global_end": 41.68}, {"text": "Google", "local_start": 1.68, "local_end": 2.0, "global_start": 41.68, "global_end": 42.0}], "display_end": 42.0}, {"chunk_index": 43, "turn_index": 9, "speaker": "stewie", "start": 42.0, "end": 42.96, "words": [{"text": "Chrome,", "local_start": 2.0, "local_end": 2.4, "global_start": 42.0, "global_end": 42.4}, {"text": "go", "local_start": 2.64, "local_end": 2.8, "global_start": 42.64, "global_end": 42.8}, {"text": "to", "local_start": 2.8, "local_end": 2.96, "global_start": 42.8, "global_end": 42.96}], "display_end": 42.96}, {"chunk_index": 44, "turn_index": 9, "speaker": "stewie", "start": 42.96, "end": 44.48, "words": [{"text": "Settings,", "local_start": 2.96, "local_end": 3.52, "global_start": 42.96, "global_end": 43.52}, {"text": "then", "local_start": 3.68, "local_end": 3.92, "global_start": 43.68, "global_end": 43.92}, {"text": "Performance,", "local_start": 3.92, "local_end": 4.48, "global_start": 43.92, "global_end": 44.48}], "display_end": 44.72}, {"chunk_index": 45, "turn_index": 9, "speaker": "stewie", "start": 44.72, "end": 45.28, "words": [{"text": "and", "local_start": 4.72, "local_end": 4.82, "global_start": 44.72, "global_end": 44.82}, {"text": "turn", "local_start": 4.8, "local_end": 5.04, "global_start": 44.8, "global_end": 45.04}, {"text": "on", "local_start": 5.04, "local_end": 5.28, "global_start": 45.04, "global_end": 45.28}], "display_end": 45.28}, {"chunk_index": 46, "turn_index": 9, "speaker": "stewie", "start": 45.28, "end": 46.0, "words": [{"text": "Memory", "local_start": 5.28, "local_end": 5.6, "global_start": 45.28, "global_end": 45.6}, {"text": "Saver.", "local_start": 5.6, "local_end": 6.0, "global_start": 45.6, "global_end": 46.0}], "display_end": 46.08}, {"chunk_index": 47, "turn_index": 10, "speaker": "peter", "start": 46.08, "end": 46.72, "words": [{"text": "Anything", "local_start": 0.0, "local_end": 0.32, "global_start": 46.08, "global_end": 46.4}, {"text": "else", "local_start": 0.32, "local_end": 0.48, "global_start": 46.4, "global_end": 46.56}, {"text": "in", "local_start": 0.48, "local_end": 0.64, "global_start": 46.56, "global_end": 46.72}], "display_end": 46.72}, {"chunk_index": 48, "turn_index": 10, "speaker": "peter", "start": 46.72, "end": 47.12, "words": [{"text": "Chrome?", "local_start": 0.64, "local_end": 1.04, "global_start": 46.72, "global_end": 47.12}], "display_end": 47.2}, {"chunk_index": 49, "turn_index": 11, "speaker": "stewie", "start": 47.2, "end": 48.26, "words": [{"text": "Yes.", "local_start": 0.0, "local_end": 0.48, "global_start": 47.2, "global_end": 47.68}, {"text": "Go", "local_start": 0.8, "local_end": 0.96, "global_start": 48.0, "global_end": 48.16}, {"text": "to", "local_start": 0.96, "local_end": 1.06, "global_start": 48.16, "global_end": 48.26}], "display_end": 48.24}, {"chunk_index": 50, "turn_index": 11, "speaker": "stewie", "start": 48.24, "end": 49.04, "words": [{"text": "the", "local_start": 1.04, "local_end": 1.14, "global_start": 48.24, "global_end": 48.34}, {"text": "System", "local_start": 1.12, "local_end": 1.52, "global_start": 48.32, "global_end": 48.72}, {"text": "tab", "local_start": 1.52, "local_end": 1.84, "global_start": 48.72, "global_end": 49.04}], "display_end": 49.2}, {"chunk_index": 51, "turn_index": 11, "speaker": "stewie", "start": 49.2, "end": 49.84, "words": [{"text": "and", "local_start": 2.0, "local_end": 2.1, "global_start": 49.2, "global_end": 49.3}, {"text": "disable", "local_start": 2.08, "local_end": 2.48, "global_start": 49.28, "global_end": 49.68}, {"text": "the", "local_start": 2.48, "local_end": 2.64, "global_start": 49.68, "global_end": 49.84}], "display_end": 49.84}, {"chunk_index": 52, "turn_index": 11, "speaker": "stewie", "start": 49.84, "end": 50.64, "words": [{"text": "option", "local_start": 2.64, "local_end": 2.96, "global_start": 49.84, "global_end": 50.16}, {"text": "to", "local_start": 2.96, "local_end": 3.06, "global_start": 50.16, "global_end": 50.26}, {"text": "continue", "local_start": 3.04, "local_end": 3.44, "global_start": 50.24, "global_end": 50.64}], "display_end": 50.64}, {"chunk_index": 53, "turn_index": 11, "speaker": "stewie", "start": 50.64, "end": 51.6, "words": [{"text": "running", "local_start": 3.44, "local_end": 3.68, "global_start": 50.64, "global_end": 50.88}, {"text": "background", "local_start": 3.68, "local_end": 4.16, "global_start": 50.88, "global_end": 51.36}, {"text": "apps", "local_start": 4.16, "local_end": 4.4, "global_start": 51.36, "global_end": 51.6}], "display_end": 51.76}, {"chunk_index": 54, "turn_index": 11, "speaker": "stewie", "start": 51.76, "end": 52.48, "words": [{"text": "when", "local_start": 4.56, "local_end": 4.72, "global_start": 51.76, "global_end": 51.92}, {"text": "Google", "local_start": 4.72, "local_end": 4.96, "global_start": 51.92, "global_end": 52.16}, {"text": "Chrome", "local_start": 4.96, "local_end": 5.28, "global_start": 52.16, "global_end": 52.48}], "display_end": 52.48}, {"chunk_index": 55, "turn_index": 11, "speaker": "stewie", "start": 52.48, "end": 53.12, "words": [{"text": "is", "local_start": 5.28, "local_end": 5.44, "global_start": 52.48, "global_end": 52.64}, {"text": "closed.", "local_start": 5.44, "local_end": 5.92, "global_start": 52.64, "global_end": 53.12}], "display_end": 53.2}, {"chunk_index": 56, "turn_index": 12, "speaker": "peter", "start": 53.2, "end": 53.68, "words": [{"text": "And", "local_start": 0.0, "local_end": 0.1, "global_start": 53.2, "global_end": 53.3}, {"text": "the", "local_start": 0.08, "local_end": 0.18, "global_start": 53.28, "global_end": 53.38}, {"text": "last", "local_start": 0.16, "local_end": 0.48, "global_start": 53.36, "global_end": 53.68}], "display_end": 53.68}, {"chunk_index": 57, "turn_index": 12, "speaker": "peter", "start": 53.68, "end": 54.0, "words": [{"text": "one?", "local_start": 0.48, "local_end": 0.8, "global_start": 53.68, "global_end": 54.0}], "display_end": 54.08}, {"chunk_index": 58, "turn_index": 13, "speaker": "stewie", "start": 54.08, "end": 54.88, "words": [{"text": "Method", "local_start": 0.0, "local_end": 0.32, "global_start": 54.08, "global_end": 54.4}, {"text": "four:", "local_start": 0.4, "local_end": 0.8, "global_start": 54.48, "global_end": 54.88}], "display_end": 55.12}, {"chunk_index": 59, "turn_index": 13, "speaker": "stewie", "start": 55.12, "end": 56.16, "words": [{"text": "simply", "local_start": 1.04, "local_end": 1.44, "global_start": 55.12, "global_end": 55.52}, {"text": "restart", "local_start": 1.44, "local_end": 1.92, "global_start": 55.52, "global_end": 56.0}, {"text": "your", "local_start": 1.92, "local_end": 2.08, "global_start": 56.0, "global_end": 56.16}], "display_end": 56.16}, {"chunk_index": 60, "turn_index": 13, "speaker": "stewie", "start": 56.16, "end": 57.36, "words": [{"text": "PC.", "local_start": 2.08, "local_end": 2.64, "global_start": 56.16, "global_end": 56.72}, {"text": "This", "local_start": 2.64, "local_end": 2.74, "global_start": 56.72, "global_end": 56.82}, {"text": "can", "local_start": 3.12, "local_end": 3.28, "global_start": 57.2, "global_end": 57.36}], "display_end": 57.36}, {"chunk_index": 61, "turn_index": 13, "speaker": "stewie", "start": 57.36, "end": 58.0, "words": [{"text": "clear", "local_start": 3.28, "local_end": 3.52, "global_start": 57.36, "global_end": 57.6}, {"text": "the", "local_start": 3.52, "local_end": 3.62, "global_start": 57.6, "global_end": 57.7}, {"text": "RAM", "local_start": 3.6, "local_end": 3.92, "global_start": 57.68, "global_end": 58.0}], "display_end": 58.0}, {"chunk_index": 62, "turn_index": 13, "speaker": "stewie", "start": 58.0, "end": 58.66, "words": [{"text": "cache", "local_start": 3.92, "local_end": 4.24, "global_start": 58.0, "global_end": 58.32}, {"text": "and", "local_start": 4.32, "local_end": 4.48, "global_start": 58.4, "global_end": 58.56}, {"text": "give", "local_start": 4.48, "local_end": 4.58, "global_start": 58.56, "global_end": 58.66}], "display_end": 58.64}, {"chunk_index": 63, "turn_index": 13, "speaker": "stewie", "start": 58.64, "end": 59.22, "words": [{"text": "your", "local_start": 4.56, "local_end": 4.72, "global_start": 58.64, "global_end": 58.8}, {"text": "system", "local_start": 4.72, "local_end": 5.04, "global_start": 58.8, "global_end": 59.12}, {"text": "a", "local_start": 5.04, "local_end": 5.14, "global_start": 59.12, "global_end": 59.22}], "display_end": 59.2}, {"chunk_index": 64, "turn_index": 13, "speaker": "stewie", "start": 59.2, "end": 59.92, "words": [{"text": "fresh", "local_start": 5.12, "local_end": 5.44, "global_start": 59.2, "global_end": 59.52}, {"text": "start.", "local_start": 5.44, "local_end": 5.84, "global_start": 59.52, "global_end": 59.92}], "display_end": 60.0}, {"chunk_index": 65, "turn_index": 14, "speaker": "peter", "start": 60.0, "end": 60.32, "words": [{"text": "That's", "local_start": 0.0, "local_end": 0.1, "global_start": 60.0, "global_end": 60.1}, {"text": "it?", "local_start": 0.16, "local_end": 0.32, "global_start": 60.16, "global_end": 60.32}], "display_end": 60.64}, {"chunk_index": 66, "turn_index": 14, "speaker": "peter", "start": 60.64, "end": 61.46, "words": [{"text": "Four", "local_start": 0.64, "local_end": 1.04, "global_start": 60.64, "global_end": 61.04}, {"text": "ways", "local_start": 1.04, "local_end": 1.36, "global_start": 61.04, "global_end": 61.36}, {"text": "to", "local_start": 1.36, "local_end": 1.46, "global_start": 61.36, "global_end": 61.46}], "display_end": 61.44}, {"chunk_index": 67, "turn_index": 14, "speaker": "peter", "start": 61.44, "end": 62.16, "words": [{"text": "free", "local_start": 1.44, "local_end": 1.68, "global_start": 61.44, "global_end": 61.68}, {"text": "up", "local_start": 1.68, "local_end": 1.84, "global_start": 61.68, "global_end": 61.84}, {"text": "RAM", "local_start": 1.84, "local_end": 2.16, "global_start": 61.84, "global_end": 62.16}], "display_end": 62.16}, {"chunk_index": 68, "turn_index": 14, "speaker": "peter", "start": 62.16, "end": 62.88, "words": [{"text": "without", "local_start": 2.16, "local_end": 2.4, "global_start": 62.16, "global_end": 62.4}, {"text": "doing", "local_start": 2.4, "local_end": 2.64, "global_start": 62.4, "global_end": 62.64}, {"text": "anything", "local_start": 2.64, "local_end": 2.88, "global_start": 62.64, "global_end": 62.88}], "display_end": 62.88}, {"chunk_index": 69, "turn_index": 14, "speaker": "peter", "start": 62.88, "end": 63.52, "words": [{"text": "complicated?", "local_start": 2.88, "local_end": 3.52, "global_start": 62.88, "global_end": 63.52}], "display_end": 63.6}, {"chunk_index": 70, "turn_index": 15, "speaker": "stewie", "start": 63.6, "end": 65.04, "words": [{"text": "Exactly.", "local_start": 0.0, "local_end": 0.64, "global_start": 63.6, "global_end": 64.24}, {"text": "Try", "local_start": 0.88, "local_end": 1.12, "global_start": 64.48, "global_end": 64.72}, {"text": "these", "local_start": 1.12, "local_end": 1.44, "global_start": 64.72, "global_end": 65.04}], "display_end": 65.04}, {"chunk_index": 71, "turn_index": 15, "speaker": "stewie", "start": 65.04, "end": 65.52, "words": [{"text": "the", "local_start": 1.44, "local_end": 1.54, "global_start": 65.04, "global_end": 65.14}, {"text": "next", "local_start": 1.44, "local_end": 1.76, "global_start": 65.04, "global_end": 65.36}, {"text": "time", "local_start": 1.76, "local_end": 1.92, "global_start": 65.36, "global_end": 65.52}], "display_end": 65.52}, {"chunk_index": 72, "turn_index": 15, "speaker": "stewie", "start": 65.52, "end": 66.32, "words": [{"text": "your", "local_start": 1.92, "local_end": 2.08, "global_start": 65.52, "global_end": 65.68}, {"text": "PC", "local_start": 2.08, "local_end": 2.4, "global_start": 65.68, "global_end": 66.0}, {"text": "feels", "local_start": 2.4, "local_end": 2.72, "global_start": 66.0, "global_end": 66.32}], "display_end": 66.32}, {"chunk_index": 73, "turn_index": 15, "speaker": "stewie", "start": 66.32, "end": 66.98, "words": [{"text": "slow", "local_start": 2.72, "local_end": 3.04, "global_start": 66.32, "global_end": 66.64}, {"text": "because", "local_start": 3.04, "local_end": 3.28, "global_start": 66.64, "global_end": 66.88}, {"text": "of", "local_start": 3.28, "local_end": 3.38, "global_start": 66.88, "global_end": 66.98}], "display_end": 66.96}, {"chunk_index": 74, "turn_index": 15, "speaker": "stewie", "start": 66.96, "end": 68.0, "words": [{"text": "high", "local_start": 3.36, "local_end": 3.52, "global_start": 66.96, "global_end": 67.12}, {"text": "memory", "local_start": 3.52, "local_end": 3.84, "global_start": 67.12, "global_end": 67.44}, {"text": "usage.", "local_start": 3.84, "local_end": 4.4, "global_start": 67.44, "global_end": 68.0}], "display_end": 68.08}, {"chunk_index": 75, "turn_index": 16, "speaker": "peter", "start": 68.08, "end": 68.64, "words": [{"text": "Like", "local_start": 0.0, "local_end": 0.24, "global_start": 68.08, "global_end": 68.32}, {"text": "this?", "local_start": 0.24, "local_end": 0.56, "global_start": 68.32, "global_end": 68.64}], "display_end": 69.12}, {"chunk_index": 76, "turn_index": 16, "speaker": "peter", "start": 69.12, "end": 70.1, "words": [{"text": "Then", "local_start": 1.04, "local_end": 1.28, "global_start": 69.12, "global_end": 69.36}, {"text": "subscribe", "local_start": 1.28, "local_end": 1.92, "global_start": 69.36, "global_end": 70.0}, {"text": "for", "local_start": 1.92, "local_end": 2.02, "global_start": 70.0, "global_end": 70.1}], "display_end": 70.08}, {"chunk_index": 77, "turn_index": 16, "speaker": "peter", "start": 70.08, "end": 71.04, "words": [{"text": "more", "local_start": 2.0, "local_end": 2.24, "global_start": 70.08, "global_end": 70.32}, {"text": "easy", "local_start": 2.32, "local_end": 2.64, "global_start": 70.4, "global_end": 70.72}, {"text": "tech", "local_start": 2.64, "local_end": 2.96, "global_start": 70.72, "global_end": 71.04}], "display_end": 71.04}, {"chunk_index": 78, "turn_index": 16, "speaker": "peter", "start": 71.04, "end": 71.36, "words": [{"text": "tips.", "local_start": 2.96, "local_end": 3.28, "global_start": 71.04, "global_end": 71.36}], "display_end": 71.44}]};
+    const TOTAL_DURATION = 71.44;
+    const TOTAL_SECS = 71;
+
+    const screenElem = document.getElementById("screen");
+    const stepLabel = document.getElementById("stepLabel");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const breadcrumb = document.getElementById("breadcrumb");
+    const captionsElem = document.getElementById("captions");
+    const motionBadge = document.getElementById("motionBadge");
+    const peterImg = document.getElementById("peterImg");
+    const stewieImg = document.getElementById("stewieImg");
+    const mcBg = document.getElementById("minecraftBg");
+    const showcaseContainer = document.getElementById("showcaseContainer");
+
+    // Initialize progress bar
+    const progBar = document.getElementById("progressBar");
+    progBar.innerHTML = "";
+    for (let i = 0; i < TOTAL_SECS; i++) {
+      const seg = document.createElement("div");
+      seg.className = "prog-seg";
+      seg.innerHTML = '<div class="prog-fill"></div>';
+      progBar.appendChild(seg);
+    }
+    const progFills = document.querySelectorAll(".prog-fill");
+
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOutQuad(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+
+    const SECTIONS = [
+      { start: 0.00, end: 4.80, step: "RAM BOTTLENECK", title: "Is Your RAM Redlining?", path: ["Task Manager", "Memory: 94%", "ALERT"] },
+      { start: 4.80, end: 10.08, step: "WINDOWS OPTIMIZATION", title: "4 Ways To Free Up RAM", path: ["4 Proven Steps", "Instant Speed Boost"] },
+      { start: 10.08, end: 20.88, step: "METHOD 1 · CLOSE APPS", title: "Task Manager: End Task", path: ["Win + X", "Task Manager", "Processes", "End Task"] },
+      { start: 20.88, end: 28.96, step: "METHOD 2 · STARTUP APPS", title: "Disable Startup Hoggers", path: ["Task Manager", "Startup Apps", "Right-Click", "Disable"] },
+      { start: 28.96, end: 37.76, step: "METHOD 2 · BACKGROUND", title: "Save Background RAM", path: ["Startup Impact: High", "Disabled", "+1.8 GB RAM Saved"] },
+      { start: 37.76, end: 46.08, step: "METHOD 3 · CHROME", title: "Turn On Memory Saver", path: ["Google Chrome", "Settings", "Performance", "Memory Saver: ON"] },
+      { start: 46.08, end: 53.20, step: "METHOD 3 · SYSTEM", title: "Stop Background Chrome", path: ["Google Chrome", "Settings", "System", "Background Apps: OFF"] },
+      { start: 53.20, end: 60.00, step: "METHOD 4 · RESTART PC", title: "Clear The RAM Cache", path: ["Start", "Power", "Restart", "Flush Cache"] },
+      { start: 60.00, end: 63.60, step: "METHOD 4 · FRESH START", title: "RAM Restored & Fast", path: ["Memory Drops 94% ➔ 21%", "Clean State"] },
+      { start: 63.60, end: 68.08, step: "RECAP & SUMMARY", title: "4 Easy Ways Complete", path: ["Keep Your PC Running Fast", "Zero Cost"] },
+      { start: 68.08, end: 72.00, step: "SUBSCRIBE", title: "Follow @Ez_peter", path: ["Subscribe", "Daily Windows & PC Tips"] }
+    ];
+
+    function renderBreadcrumb(pathList) {
+      return pathList.map((item, idx) => {
+        const isLast = idx === pathList.length - 1;
+        const cls = isLast ? "path-action" : "path-token";
+        const arrow = isLast ? "" : '<span class="path-arrow">➔</span>';
+        return `<span class="${cls}">${item}</span>${arrow}`;
+      }).join("");
+    }
+
+    // 25 BEATS WITH GIANT SHOWCASE CARDS & DYNAMIC MOTION GRAPHICS
+    function renderShowcase(t) {
+      // BEAT 1 (0.00 - 2.50s): Redline Alert
+      if (t < 2.50) {
+        const pct = Math.min(95.4, 88 + t * 2.8).toFixed(1);
+        const pulse = 1.0 + Math.sin(t * 12) * 0.03;
+        return {
+          badge: { text: "🚨 CRITICAL: RAM AT 95%", bg: "rgba(220, 38, 38, 0.95)", border: "#ef4444", color: "#fff" },
+          scaleMod: pulse,
+          html: `
+            <div class="showcase-card" style="border-color: #ef4444; box-shadow: 0 0 60px rgba(239, 68, 68, 0.35);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#ef4444; box-shadow:0 0 8px #ef4444;"></div><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">SYSTEM HARDWARE MONITOR</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">REDLINE PEAK</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:30px; font-weight:900; color:#f87171; letter-spacing:1px; margin-bottom:10px;">⚠️ MEMORY OVERLOAD DETECTED</div>
+                <div style="font-size:120px; font-weight:900; color:#ef4444; line-height:1; margin:16px 0; text-shadow:0 0 35px rgba(239, 68, 68, 0.6);">${pct}%</div>
+                <div style="font-size:26px; color:#cbd5e1; font-weight:800; margin-bottom:28px;">15.2 GB of 16 GB Consumed By Dead Cache</div>
+                <div style="width:90%; height:26px; background:rgba(255,255,255,0.12); border-radius:14px; overflow:hidden; border:2px solid rgba(255,255,255,0.2);">
+                  <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #f59e0b, #ef4444); border-radius:14px; box-shadow:0 0 25px #ef4444;"></div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 2 (2.50 - 4.80s): RGB RAM Stick Graphic
+      if (t < 4.80) {
+        return {
+          badge: { text: "💾 16GB SYSTEM MEMORY LOCKED", bg: "rgba(245, 158, 11, 0.95)", border: "#f59e0b", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color: #f59e0b; box-shadow: 0 0 50px rgba(245, 158, 11, 0.25);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div></div>
+                <div class="card-title-text">HARDWARE DIAGNOSTIC</div>
+                <div class="card-badge" style="background:#fef3c7; color:#b45309;">DDR4 / DDR5 DUAL CHANNEL</div>
+              </div>
+              <div class="card-body">
+                <div style="display:flex; align-items:center; gap:50px; width:100%; justify-content:center;">
+                  <div style="width:260px; height:320px; background:linear-gradient(145deg, #1e293b, #0f172a); border-radius:24px; border:3px solid #f59e0b; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 0 40px rgba(245, 158, 11, 0.3);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-size:15px; font-weight:900; color:#f59e0b;">CORSAIR RGB</span>
+                      <span style="font-size:13px; background:#f59e0b; color:#000; padding:3px 8px; border-radius:6px; font-weight:900;">16 GB</span>
+                    </div>
+                    <div style="height:16px; background:linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6, #10b981); border-radius:8px; box-shadow:0 0 20px #3b82f6;"></div>
+                    <div style="font-size:16px; color:#94a3b8; font-weight:800; text-align:center;">3600 MHz CL16</div>
+                    <div style="display:flex; gap:6px; justify-content:center;">
+                      <div style="width:8px; height:24px; background:#eab308; border-radius:3px;"></div>
+                      <div style="width:8px; height:24px; background:#eab308; border-radius:3px;"></div>
+                      <div style="width:8px; height:24px; background:#eab308; border-radius:3px;"></div>
+                      <div style="width:8px; height:24px; background:#eab308; border-radius:3px;"></div>
+                      <div style="width:8px; height:24px; background:#eab308; border-radius:3px;"></div>
+                    </div>
+                  </div>
+                  <div style="max-width:520px;">
+                    <div style="font-size:42px; font-weight:900; color:#ffffff; margin-bottom:12px; line-height:1.15;">Don't Restart Just Yet!</div>
+                    <div style="font-size:22px; color:#cbd5e1; font-weight:600; line-height:1.45; margin-bottom:22px;">Windows locks closed programs in a zombie standby pool. Here is how to reclaim 6+ GB in seconds.</div>
+                    <div style="display:inline-block; background:rgba(56, 189, 248, 0.18); border:2px solid #38bdf8; color:#38bdf8; font-size:20px; font-weight:900; padding:10px 24px; border-radius:14px; box-shadow:0 4px 15px rgba(56,189,248,0.3);">⚡ INSTANT RECLAIM FIX</div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 3 (4.80 - 7.50s): 4-Step Blueprint
+      if (t < 7.50) {
+        return {
+          badge: { text: "⚡ 4 PRO WAYS TO SPEED UP PC", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div></div>
+                <div class="card-title-text">OPTIMIZATION BLUEPRINT</div>
+                <div class="card-badge" style="background:#e0f2fe; color:#0369a1;">ALL WINDOWS VERSIONS</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:34px; font-weight:900; color:#fff; margin-bottom:24px; text-align:center;">The 4-Step Memory Reclaim Protocol</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; width:100%; max-width:900px;">
+                  <div style="background:rgba(30, 41, 59, 0.85); border:2.5px solid #38bdf8; border-radius:18px; padding:20px 24px; display:flex; align-items:center; gap:18px; box-shadow:0 0 25px rgba(56,189,248,0.25);">
+                    <div style="width:54px; height:54px; background:#1a6cf0; color:#fff; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:26px;">1</div>
+                    <div><div style="font-weight:900; font-size:22px; color:#f8fafc;">Close Heavy Tasks</div><div style="font-size:16px; color:#94a3b8; font-weight:700;">Task Manager ➔ End Task</div></div>
+                  </div>
+                  <div style="background:rgba(30, 41, 59, 0.85); border:1.5px solid rgba(255,255,255,0.15); border-radius:18px; padding:20px 24px; display:flex; align-items:center; gap:18px;">
+                    <div style="width:54px; height:54px; background:#475569; color:#fff; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:26px;">2</div>
+                    <div><div style="font-weight:900; font-size:22px; color:#cbd5e1;">Disable Startup Apps</div><div style="font-size:16px; color:#64748b; font-weight:700;">Startup Apps ➔ Disable</div></div>
+                  </div>
+                  <div style="background:rgba(30, 41, 59, 0.85); border:1.5px solid rgba(255,255,255,0.15); border-radius:18px; padding:20px 24px; display:flex; align-items:center; gap:18px;">
+                    <div style="width:54px; height:54px; background:#475569; color:#fff; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:26px;">3</div>
+                    <div><div style="font-weight:900; font-size:22px; color:#cbd5e1;">Chrome Memory Saver</div><div style="font-size:16px; color:#64748b; font-weight:700;">Chrome ➔ Performance</div></div>
+                  </div>
+                  <div style="background:rgba(30, 41, 59, 0.85); border:1.5px solid rgba(255,255,255,0.15); border-radius:18px; padding:20px 24px; display:flex; align-items:center; gap:18px;">
+                    <div style="width:54px; height:54px; background:#475569; color:#fff; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:26px;">4</div>
+                    <div><div style="font-weight:900; font-size:22px; color:#cbd5e1;">Restart & Clear Cache</div><div style="font-size:16px; color:#64748b; font-weight:700;">Power ➔ Fresh Reboot</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 4 (7.50 - 10.08s): Speedometer Card
+      if (t < 10.08) {
+        return {
+          badge: { text: "🚀 +45% PC SPEED & FPS BOOST", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color: #10b981; box-shadow: 0 0 50px rgba(16, 185, 129, 0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">PERFORMANCE TELEMETRY</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">SMOOTH 60+ FPS</div>
+              </div>
+              <div class="card-body">
+                <div style="display:flex; align-items:center; gap:60px;">
+                  <div style="text-align:center;">
+                    <div style="font-size:110px; font-weight:900; color:#10b981; line-height:1; text-shadow:0 0 40px rgba(16, 185, 129, 0.6);">165</div>
+                    <div style="font-size:26px; font-weight:900; color:#cbd5e1; letter-spacing:3px;">FPS TARGET</div>
+                  </div>
+                  <div style="border-left:3px solid rgba(255,255,255,0.18); padding-left:45px; max-width:480px;">
+                    <div style="font-size:36px; font-weight:900; color:#fff; margin-bottom:12px;">Zero Micro-Stutters</div>
+                    <div style="font-size:21px; color:#94a3b8; font-weight:600; line-height:1.45; margin-bottom:18px;">When Windows doesn't have to swap RAM to disk, games stay silky smooth.</div>
+                    <div style="color:#f59e0b; font-size:20px; font-weight:900;">⚡ Ready for Step 1? Let's dive in.</div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 5 (10.08 - 12.80s): Method 1 Shortcut
+      if (t < 12.80) {
+        return {
+          badge: { text: "🛠 METHOD 1: TASK MANAGER", bg: "rgba(26, 108, 240, 0.95)", border: "#1a6cf0", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div></div>
+                <div class="card-title-text">STEP 1 OF 4</div>
+                <div class="card-badge" style="background:#dbeafe; color:#1e40af;">CLOSE UNNECESSARY APPS</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:28px; font-weight:900; color:#94a3b8; margin-bottom:16px;">QUICK LAUNCH SHORTCUT</div>
+                <div style="display:flex; gap:18px; margin-bottom:32px;">
+                  <div style="background:#1e293b; border:3px solid #38bdf8; color:#fff; font-size:42px; font-weight:900; padding:18px 30px; border-radius:18px; box-shadow:0 10px 25px rgba(56, 189, 248, 0.35);">Ctrl</div>
+                  <div style="font-size:40px; font-weight:900; color:#64748b; align-self:center;">+</div>
+                  <div style="background:#1e293b; border:3px solid #38bdf8; color:#fff; font-size:42px; font-weight:900; padding:18px 30px; border-radius:18px; box-shadow:0 10px 25px rgba(56, 189, 248, 0.35);">Shift</div>
+                  <div style="font-size:40px; font-weight:900; color:#64748b; align-self:center;">+</div>
+                  <div style="background:#1e293b; border:3px solid #38bdf8; color:#fff; font-size:42px; font-weight:900; padding:18px 30px; border-radius:18px; box-shadow:0 10px 25px rgba(56, 189, 248, 0.35);">Esc</div>
+                </div>
+                <div style="font-size:28px; font-weight:900; color:#f8fafc;">Instantly Opens Windows Task Manager</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 6 (12.80 - 15.50s): Task Manager Processes UI
+      if (t < 15.50) {
+        return {
+          badge: { text: "📊 PROCESSES TAB (88% RAM)", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">TASK MANAGER · PROCESSES</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">88% MEMORY USED</div>
+              </div>
+              <div class="card-body" style="padding:24px 32px; justify-content:flex-start;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.85); border-radius:16px; border:1.5px solid rgba(255,255,255,0.12); overflow:hidden;">
+                  <div style="display:flex; justify-content:space-between; padding:14px 24px; border-bottom:1.5px solid rgba(255,255,255,0.12); color:#94a3b8; font-size:17px; font-weight:800;">
+                    <span>Application Name</span><span>Memory Usage</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:18px 24px; background:rgba(239, 68, 68, 0.2); border-left:6px solid #ef4444; color:#fff; font-size:20px; font-weight:900;">
+                    <span>🌐 Google Chrome (24 tabs)</span><span style="color:#f87171;">2,450 MB (Extreme)</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:16px 24px; border-bottom:1px solid rgba(255,255,255,0.06); color:#cbd5e1; font-size:18px; font-weight:700;">
+                    <span>💬 Discord</span><span>780 MB</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:16px 24px; color:#cbd5e1; font-size:18px; font-weight:700;">
+                    <span>🎵 Spotify</span><span>490 MB</span>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 7 (15.50 - 18.00s): Target & Right-Click Context Menu
+      if (t < 18.00) {
+        return {
+          badge: { text: "🎯 TARGET: GOOGLE CHROME (2.4 GB)", bg: "rgba(239, 68, 68, 0.95)", border: "#ef4444", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#ef4444; box-shadow:0 0 50px rgba(239,68,68,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#ef4444;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">RIGHT-CLICK CONTEXT MENU</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">RESOURCE HOGGER</div>
+              </div>
+              <div class="card-body">
+                <div style="background:#1e293b; border-radius:20px; border:3px solid #ef4444; width:440px; box-shadow:0 20px 50px rgba(0,0,0,0.7); overflow:hidden;">
+                  <div style="padding:18px 24px; color:#f8fafc; font-size:20px; font-weight:900; border-bottom:1.5px solid rgba(255,255,255,0.12);">Google Chrome</div>
+                  <div style="padding:18px 24px; background:#ef4444; color:#fff; font-size:22px; font-weight:900; display:flex; justify-content:space-between; align-items:center;">
+                    <span>❌ End Task</span><span style="font-size:15px; background:rgba(0,0,0,0.35); padding:3px 10px; border-radius:6px;">Del</span>
+                  </div>
+                  <div style="padding:14px 24px; color:#94a3b8; font-size:17px; font-weight:700;">Resource values</div>
+                  <div style="padding:14px 24px; color:#94a3b8; font-size:17px; font-weight:700;">Open file location</div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 8 (18.00 - 20.88s): End Task RAM Freed Payoff
+      if (t < 20.88) {
+        return {
+          badge: { text: "💥 END TASK: INSTANT -2.4 GB", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#10b981; box-shadow:0 0 60px rgba(16, 185, 129, 0.35);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">PAYOFF: MEMORY FREED</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">SUCCESSFUL CLEANUP</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:32px; font-weight:900; color:#6ee7b7; margin-bottom:10px;">INSTANT MEMORY DROP</div>
+                <div style="display:flex; align-items:baseline; gap:20px;">
+                  <span style="font-size:100px; font-weight:900; color:#10b981; text-shadow:0 0 30px rgba(16,185,129,0.5);">-2.45 GB</span>
+                  <span style="font-size:28px; font-weight:900; color:#cbd5e1;">RELEASED</span>
+                </div>
+                <div style="font-size:26px; color:#f8fafc; font-weight:800; margin:18px 0;">RAM Usage dropped from 88% ➔ 54%</div>
+                <div style="background:rgba(16, 185, 129, 0.2); border:2px solid #10b981; color:#a7f3d0; padding:8px 22px; border-radius:24px; font-weight:900; font-size:18px;">✓ Easy enough! Let's do Method 2.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 9 (20.88 - 24.00s): Method 2 Startup Rocket
+      if (t < 24.00) {
+        return {
+          badge: { text: "🚀 METHOD 2: STARTUP APPS", bg: "rgba(245, 158, 11, 0.95)", border: "#f59e0b", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div></div>
+                <div class="card-title-text">STEP 2 OF 4</div>
+                <div class="card-badge" style="background:#fef3c7; color:#92400e;">DISABLE STARTUP HOGGERS</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:80px; margin-bottom:14px;">🚀</div>
+                <div style="font-size:42px; font-weight:900; color:#fff; margin-bottom:14px;">Stop Slow Startup Times</div>
+                <div style="font-size:22px; color:#94a3b8; font-weight:600; text-align:center; max-width:600px; line-height:1.45;">Don't let apps secretly open the moment you turn on your PC. Keep boot times blazing fast.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 10 (24.00 - 26.50s): Startup Apps UI List
+      if (t < 26.50) {
+        return {
+          badge: { text: "📑 STARTUP TAB: 4 HOGGERS", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">TASK MANAGER · STARTUP APPS</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">HIGH IMPACT DETECTED</div>
+              </div>
+              <div class="card-body" style="padding:24px 32px;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.85); border-radius:16px; border:1.5px solid rgba(255,255,255,0.12); overflow:hidden;">
+                  <div style="display:flex; justify-content:space-between; padding:16px 24px; border-bottom:1px solid rgba(255,255,255,0.08); color:#fff; font-size:18px; font-weight:800;">
+                    <span>🎮 Steam Client Bootstrapper</span><span style="color:#ef4444; font-weight:900;">High Impact</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:16px 24px; border-bottom:1px solid rgba(255,255,255,0.08); color:#fff; font-size:18px; font-weight:800;">
+                    <span>💬 Discord Auto-Start</span><span style="color:#ef4444; font-weight:900;">High Impact</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:16px 24px; color:#fff; font-size:18px; font-weight:800;">
+                    <span>🎵 Spotify Web Helper</span><span style="color:#f59e0b; font-weight:900;">Medium Impact</span>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 11 (26.50 - 28.96s): Disable Toggle Switch
+      if (t < 28.96) {
+        return {
+          badge: { text: "🚫 TOGGLE: DISABLED", bg: "rgba(239, 68, 68, 0.95)", border: "#ef4444", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#ef4444; box-shadow:0 0 50px rgba(239,68,68,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#ef4444;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">RIGHT-CLICK ACTION</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">ACTION REQUIRED</div>
+              </div>
+              <div class="card-body">
+                <div style="background:#1e293b; border-radius:20px; border:3px solid #ef4444; width:440px; box-shadow:0 20px 50px rgba(0,0,0,0.7); overflow:hidden;">
+                  <div style="padding:18px 24px; color:#f8fafc; font-size:20px; font-weight:900; border-bottom:1.5px solid rgba(255,255,255,0.12);">Discord / Steam</div>
+                  <div style="padding:18px 24px; background:#ef4444; color:#fff; font-size:22px; font-weight:900; display:flex; justify-content:space-between; align-items:center;">
+                    <span>🚫 Disable</span><span style="font-size:15px; background:rgba(0,0,0,0.35); padding:3px 10px; border-radius:6px;">OFF</span>
+                  </div>
+                  <div style="padding:14px 24px; color:#94a3b8; font-size:17px; font-weight:700;">Open file location</div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 12 (28.96 - 32.00s): Shield / Boot Protected
+      if (t < 32.00) {
+        return {
+          badge: { text: "🛡 0 APPS ON WINDOWS BOOT", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#10b981; box-shadow:0 0 50px rgba(16,185,129,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">BOOT TIME BENEFIT</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">CLEAN STARTUP</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:80px; margin-bottom:12px;">🛡️</div>
+                <div style="font-size:38px; font-weight:900; color:#fff; margin-bottom:12px;">Protected from Auto-Start Bloat</div>
+                <div style="font-size:22px; color:#94a3b8; font-weight:600; text-align:center; max-width:560px; line-height:1.45;">Those apps won't eat your RAM in the background until you choose to open them.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 13 (32.00 - 34.50s): Purge Background Ghosts
+      if (t < 34.50) {
+        return {
+          badge: { text: "🧹 STOP BACKGROUND GHOST APPS", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div></div>
+                <div class="card-title-text">BACKGROUND DRAIN STOPPED</div>
+                <div class="card-badge" style="background:#e0f2fe; color:#0369a1;">+1.8 GB FREED</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:36px; font-weight:900; color:#fff; margin-bottom:16px;">Less Background Junk Running</div>
+                <div style="width:85%; height:26px; background:rgba(255,255,255,0.12); border-radius:14px; overflow:hidden; margin:20px 0;">
+                  <div style="width:38%; height:100%; background:#10b981; border-radius:14px; box-shadow:0 0 20px #10b981;"></div>
+                </div>
+                <div style="font-size:24px; color:#a7f3d0; font-weight:900;">RAM Usage Down to 38%</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 14 (34.50 - 37.76s): Max Gaming RAM Allocation
+      if (t < 37.76) {
+        return {
+          badge: { text: "🎮 MAXIMUM GAMING RAM", bg: "rgba(245, 158, 11, 0.95)", border: "#f59e0b", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#f59e0b;">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div></div>
+                <div class="card-title-text">WORKLOAD ALLOCATION</div>
+                <div class="card-badge" style="background:#fef3c7; color:#92400e;">GAMES & CREATIVE APPS</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:34px; font-weight:900; color:#fff; margin-bottom:18px;">More Memory For Things You Actually Use</div>
+                <div style="display:flex; gap:28px; margin-top:12px;">
+                  <div style="background:#1e293b; padding:22px 34px; border-radius:16px; border:2px solid #38bdf8; text-align:center;">
+                    <div style="font-size:48px; font-weight:900; color:#38bdf8;">11.8 GB</div>
+                    <div style="font-size:16px; font-weight:800; color:#94a3b8;">AVAILABLE RAM</div>
+                  </div>
+                  <div style="background:#1e293b; padding:22px 34px; border-radius:16px; border:2px solid #10b981; text-align:center;">
+                    <div style="font-size:48px; font-weight:900; color:#10b981;">0%</div>
+                    <div style="font-size:16px; font-weight:800; color:#94a3b8;">DISK SWAPPING</div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 15 (37.76 - 40.00s): Method 3 Chrome Logo
+      if (t < 40.00) {
+        return {
+          badge: { text: "🌐 METHOD 3: CHROME TWEAKS", bg: "rgba(26, 108, 240, 0.95)", border: "#1a6cf0", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div></div>
+                <div class="card-title-text">STEP 3 OF 4</div>
+                <div class="card-badge" style="background:#dbeafe; color:#1e40af;">BROWSER OPTIMIZATION</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:80px; margin-bottom:12px;">🌐</div>
+                <div style="font-size:42px; font-weight:900; color:#fff; margin-bottom:12px;">Tame Google Chrome</div>
+                <div style="font-size:22px; color:#94a3b8; font-weight:600; text-align:center; max-width:560px; line-height:1.45;">Two built-in Chrome settings can cut its memory hunger in half.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 16 (40.00 - 42.80s): Chrome Settings Navigation
+      if (t < 42.80) {
+        return {
+          badge: { text: "⚙ CHROME ➔ PERFORMANCE", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">GOOGLE CHROME · SETTINGS</div>
+                <div class="card-badge" style="background:#e0f2fe; color:#0369a1;">PERFORMANCE TAB</div>
+              </div>
+              <div class="card-body" style="padding:24px 32px;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.85); border-radius:18px; padding:28px; border:2px solid rgba(255,255,255,0.14);">
+                  <div style="font-size:26px; font-weight:800; color:#fff; margin-bottom:16px;">Navigate to:</div>
+                  <div style="font-size:26px; font-weight:900; color:#38bdf8; background:rgba(56, 189, 248, 0.18); padding:14px 24px; border-radius:12px; border:2px solid #38bdf8;">
+                    chrome://settings/performance
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 17 (42.80 - 46.08s): Memory Saver Feature Card
+      if (t < 46.08) {
+        return {
+          badge: { text: "💡 MEMORY SAVER: ACTIVATED", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#10b981; box-shadow:0 0 50px rgba(16,185,129,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">CHROME PERFORMANCE FEATURE</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">ESSENTIAL FEATURE</div>
+              </div>
+              <div class="card-body" style="padding:28px 36px;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.88); border-radius:18px; border:2.5px solid #10b981; padding:26px; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:28px; font-weight:900; color:#fff; margin-bottom:8px;">Memory Saver</div>
+                    <div style="font-size:18px; color:#94a3b8; font-weight:600; max-width:520px; line-height:1.4;">Frees up memory from inactive tabs so active tabs and games run at full speed.</div>
+                  </div>
+                  <div style="width:74px; height:38px; background:#10b981; border-radius:20px; position:relative; box-shadow:0 0 20px #10b981;">
+                    <div style="width:32px; height:32px; background:#fff; border-radius:50%; position:absolute; right:3px; top:3px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 18 (46.08 - 49.00s): Chrome System Settings
+      if (t < 49.00) {
+        return {
+          badge: { text: "💻 SYSTEM TAB SETTINGS", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">GOOGLE CHROME · SYSTEM</div>
+                <div class="card-badge" style="background:#e0f2fe; color:#0369a1;">STEP 3B</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:34px; font-weight:900; color:#fff; margin-bottom:14px;">Next: The System Tab</div>
+                <div style="font-size:22px; color:#94a3b8; font-weight:600; text-align:center; max-width:560px; line-height:1.45;">Chrome often stays running in the background even after you close every window.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 19 (49.00 - 53.20s): Background Apps Kill Switch
+      if (t < 53.20) {
+        return {
+          badge: { text: "🛑 KILL BACKGROUND CHROME TASKS", bg: "rgba(239, 68, 68, 0.95)", border: "#ef4444", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#ef4444; box-shadow:0 0 50px rgba(239,68,68,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#ef4444;"></div><div class="card-dot" style="background:#64748b;"></div><div class="card-dot" style="background:#64748b;"></div></div>
+                <div class="card-title-text">PREVENT BACKGROUND GHOSTS</div>
+                <div class="card-badge" style="background:#fee2e2; color:#b91c1c;">TOGGLE OFF</div>
+              </div>
+              <div class="card-body" style="padding:28px 36px;">
+                <div style="width:100%; background:rgba(30, 41, 59, 0.88); border-radius:18px; border:2.5px solid #ef4444; padding:26px; display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:24px; font-weight:900; color:#fff; margin-bottom:8px;">Continue running background apps when Chrome is closed</div>
+                    <div style="font-size:16px; color:#f87171; font-weight:800;">FLIP THIS SWITCH OFF</div>
+                  </div>
+                  <div style="width:74px; height:38px; background:#475569; border-radius:20px; position:relative;">
+                    <div style="width:32px; height:32px; background:#fff; border-radius:50%; position:absolute; left:3px; top:3px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 20 (53.20 - 56.00s): Method 4 Restart Menu
+      if (t < 56.00) {
+        return {
+          badge: { text: "🔄 METHOD 4: FRESH RESTART", bg: "rgba(26, 108, 240, 0.95)", border: "#1a6cf0", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div><div class="card-dot" style="background:#1a6cf0;"></div></div>
+                <div class="card-title-text">STEP 4 OF 4</div>
+                <div class="card-badge" style="background:#dbeafe; color:#1e40af;">POWER CYCLE</div>
+              </div>
+              <div class="card-body">
+                <div style="background:#1e293b; border-radius:20px; border:3px solid #38bdf8; width:340px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.7);">
+                  <div style="padding:12px 20px; color:#cbd5e1; font-size:18px; font-weight:700;">🌙 Sleep</div>
+                  <div style="padding:12px 20px; color:#cbd5e1; font-size:18px; font-weight:700;">⏻ Shut down</div>
+                  <div style="padding:16px 20px; background:#1a6cf0; color:#fff; font-size:22px; font-weight:900; border-radius:12px; display:flex; align-items:center; gap:12px;">
+                    <span>🔄 Restart</span>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 21 (56.00 - 58.50s): Flush Standby Cache
+      if (t < 58.50) {
+        return {
+          badge: { text: "🧼 FLUSH STANDBY CACHE", bg: "rgba(56, 189, 248, 0.95)", border: "#38bdf8", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div><div class="card-dot" style="background:#38bdf8;"></div></div>
+                <div class="card-title-text">WINDOWS KERNEL CACHE</div>
+                <div class="card-badge" style="background:#e0f2fe; color:#0369a1;">STANDBY LIST PURGE</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:80px; margin-bottom:12px;">🧼</div>
+                <div style="font-size:38px; font-weight:900; color:#fff; margin-bottom:12px;">Flush Out Zombie Caches</div>
+                <div style="font-size:22px; color:#94a3b8; font-weight:600; text-align:center; max-width:560px; line-height:1.45;">A clean Restart flushes trapped memory pools that "Shut Down" leaves behind due to Fast Startup.</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 22 (58.50 - 60.00s): Clean Slate Desktop
+      if (t < 60.00) {
+        return {
+          badge: { text: "🌱 CLEAN SYSTEM SLATE", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#10b981; box-shadow:0 0 50px rgba(16,185,129,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">POST-REBOOT VITALS</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">FRESH BOOT</div>
+              </div>
+              <div class="card-body">
+                <div style="font-size:80px; font-weight:900; color:#10b981; margin-bottom:10px; text-shadow:0 0 30px rgba(16,185,129,0.5);">2.1 GB / 16 GB</div>
+                <div style="font-size:32px; font-weight:900; color:#fff; margin-bottom:10px;">87% Completely Free</div>
+                <div style="font-size:20px; color:#94a3b8; font-weight:700;">Uptime reset · Zero memory leaks</div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 23 (60.00 - 63.60s): 4 Checkmarks Summary
+      if (t < 63.60) {
+        return {
+          badge: { text: "🎉 4 EASY ZERO-COST TWEAKS", bg: "rgba(245, 158, 11, 0.95)", border: "#f59e0b", color: "#000" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div><div class="card-dot" style="background:#f59e0b;"></div></div>
+                <div class="card-title-text">COMPLETE PROTOCOL</div>
+                <div class="card-badge" style="background:#fef3c7; color:#92400e;">4 CHECKS COMPLETED</div>
+              </div>
+              <div class="card-body" style="padding:20px 40px;">
+                <div style="display:flex; flex-direction:column; gap:14px; width:100%; max-width:560px;">
+                  <div style="background:rgba(30, 41, 59, 0.85); padding:14px 22px; border-radius:14px; color:#fff; font-size:20px; font-weight:900; border-left:6px solid #10b981;">✓ 1. Closed Heavy Tasks in Task Manager</div>
+                  <div style="background:rgba(30, 41, 59, 0.85); padding:14px 22px; border-radius:14px; color:#fff; font-size:20px; font-weight:900; border-left:6px solid #10b981;">✓ 2. Disabled Startup App Hoggers</div>
+                  <div style="background:rgba(30, 41, 59, 0.85); padding:14px 22px; border-radius:14px; color:#fff; font-size:20px; font-weight:900; border-left:6px solid #10b981;">✓ 3. Enabled Chrome Memory Saver</div>
+                  <div style="background:rgba(30, 41, 59, 0.85); padding:14px 22px; border-radius:14px; color:#fff; font-size:20px; font-weight:900; border-left:6px solid #10b981;">✓ 4. Clean Restart Cache Flush</div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 24 (63.60 - 68.08s): Before vs After Performance
+      if (t < 68.08) {
+        return {
+          badge: { text: "📈 165 FPS BUTTERY SMOOTH", bg: "rgba(16, 185, 129, 0.95)", border: "#10b981", color: "#fff" },
+          scaleMod: 1.0,
+          html: `
+            <div class="showcase-card" style="border-color:#10b981; box-shadow:0 0 50px rgba(16,185,129,0.3);">
+              <div class="card-header">
+                <div class="card-dots"><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div><div class="card-dot" style="background:#10b981;"></div></div>
+                <div class="card-title-text">RESULTS COMPARISON</div>
+                <div class="card-badge" style="background:#d1fae5; color:#065f46;">BEFORE VS AFTER</div>
+              </div>
+              <div class="card-body">
+                <div style="display:flex; gap:40px;">
+                  <div style="background:rgba(239, 68, 68, 0.18); border:2.5px solid #ef4444; border-radius:20px; padding:24px; width:260px; text-align:center;">
+                    <div style="font-size:20px; font-weight:900; color:#fca5a5;">BEFORE</div>
+                    <div style="font-size:56px; font-weight:900; color:#ef4444; margin:10px 0;">94%</div>
+                    <div style="font-size:18px; color:#cbd5e1; font-weight:700;">45 FPS Stutter</div>
+                  </div>
+                  <div style="background:rgba(16, 185, 129, 0.18); border:2.5px solid #10b981; border-radius:20px; padding:24px; width:260px; text-align:center;">
+                    <div style="font-size:20px; font-weight:900; color:#6ee7b7;">AFTER</div>
+                    <div style="font-size:56px; font-weight:900; color:#10b981; margin:10px 0;">38%</div>
+                    <div style="font-size:18px; color:#cbd5e1; font-weight:700;">165 FPS Smooth</div>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        };
+      }
+
+      // BEAT 25 (68.08 - 72.00s): Subscribe CTA Card
+      return {
+        badge: { text: "❤️ DOUBLE TAP & FOLLOW", bg: "rgba(236, 72, 153, 0.95)", border: "#ec4899", color: "#fff" },
+        scaleMod: 1.0,
+        html: `
+          <div class="showcase-card" style="border-color:#ec4899; box-shadow:0 0 60px rgba(236, 72, 153, 0.4);">
+            <div class="card-header">
+              <div class="card-dots"><div class="card-dot" style="background:#ec4899;"></div><div class="card-dot" style="background:#ec4899;"></div><div class="card-dot" style="background:#ec4899;"></div></div>
+              <div class="card-title-text">DAILY PC TIPS</div>
+              <div class="card-badge" style="background:#fce7f3; color:#be185d;">SUBSCRIBE</div>
+            </div>
+            <div class="card-body">
+              <div style="font-size:80px; margin-bottom:10px;">❤️</div>
+              <div style="font-size:44px; font-weight:900; color:#fff; margin-bottom:8px;">Follow @Ez_peter</div>
+              <div style="font-size:22px; color:#cbd5e1; font-weight:700; margin-bottom:20px;">Daily Windows Shortcuts & Gaming Tweaks</div>
+              <div style="background:#1a6cf0; color:#fff; font-size:22px; font-weight:900; padding:14px 36px; border-radius:32px; box-shadow:0 8px 24px rgba(26, 108, 240, 0.6);">
+                SUBSCRIBE FOR MORE
+              </div>
+            </div>
+          </div>`
+      };
+    }
+
+    let currentChunkIdx = -1;
+
+    window.renderAt = function(t) {
+      const clampedT = clamp(t, 0, TOTAL_DURATION);
+
+      // 0. Update native 60fps Minecraft background frame (1-indexed)
+      const bgFrameIdx = Math.min(4288, Math.max(1, Math.floor(clampedT * 60) + 1));
+      if (mcBg) {
+        mcBg.src = "assets/bg_frames/frame_" + String(bgFrameIdx).padStart(5, '0') + ".jpg";
+      }
+
+      // 1. Render Huge Showcase Card & Motion Badge with Smooth Float Animation
+      const showcase = renderShowcase(clampedT);
+      screenElem.innerHTML = showcase.html;
+      
+      const floatY = Math.sin(clampedT * 2.5) * 5;
+      const scale = showcase.scaleMod || 1.0;
+      showcaseContainer.style.transform = `translateY(${floatY}px) scale(${scale})`;
+
+      motionBadge.innerText = showcase.badge.text;
+      motionBadge.style.background = showcase.badge.bg;
+      motionBadge.style.borderColor = showcase.badge.border;
+      motionBadge.style.color = showcase.badge.color;
+      motionBadge.style.transform = `translateX(-50%) translateY(${floatY * 0.5}px)`;
+
+      // 2. Progress Bar
+      const currentSecIdx = Math.floor(clampedT);
+      const secFraction = clampedT - currentSecIdx;
+      for (let s = 0; s < TOTAL_SECS; s++) {
+        if (s < currentSecIdx) {
+          progFills[s].style.width = "100%";
+        } else if (s === currentSecIdx) {
+          progFills[s].style.width = `${(secFraction * 100).toFixed(1)}%`;
+        } else {
+          progFills[s].style.width = "0%";
+        }
+      }
+
+      // 3. Section Titles & Breadcrumbs
+      const curSection = SECTIONS.find(sec => clampedT >= sec.start && clampedT < sec.end) || SECTIONS[SECTIONS.length - 1];
+      stepLabel.innerText = curSection.step;
+      sceneTitle.innerText = curSection.title;
+      breadcrumb.innerHTML = renderBreadcrumb(curSection.path);
+
+      // 4. Character Animation: Single Active Speaker
+      const activeTurn = CAPTIONS_DATA.turn_ranges.find(tr => clampedT >= tr.start && clampedT < tr.end);
+      if (activeTurn && activeTurn.speaker === "peter") {
+        const turnElapsed = clampedT - activeTurn.start;
+        const turnRemaining = activeTurn.end - clampedT;
+        let peterX = 0;
+        if (turnElapsed < 0.22) {
+          const inFrac = easeOutCubic(clamp(turnElapsed / 0.22, 0, 1));
+          peterX = -1200 * (1 - inFrac);
+        } else if (turnRemaining < 0.22) {
+          const outFrac = easeInOutQuad(clamp((0.22 - turnRemaining) / 0.22, 0, 1));
+          peterX = -1200 * outFrac;
+        }
+        const bobY = Math.sin(clampedT * Math.PI * 4) * 6;
+        const breathScale = 1.0 + 0.012 * Math.sin(clampedT * Math.PI * 2);
+        peterImg.style.transform = `translateX(${peterX}px) translateY(${bobY}px) scale(${breathScale})`;
+        stewieImg.style.transform = "translateX(1200px)";
+      } else if (activeTurn && activeTurn.speaker === "stewie") {
+        const turnElapsed = clampedT - activeTurn.start;
+        const turnRemaining = activeTurn.end - clampedT;
+        let stewieX = 0;
+        if (turnElapsed < 0.22) {
+          const inFrac = easeOutCubic(clamp(turnElapsed / 0.22, 0, 1));
+          stewieX = 1200 * (1 - inFrac);
+        } else if (turnRemaining < 0.22) {
+          const outFrac = easeInOutQuad(clamp((0.22 - turnRemaining) / 0.22, 0, 1));
+          stewieX = 1200 * outFrac;
+        }
+        const bobY = Math.sin(clampedT * Math.PI * 4) * 6;
+        const breathScale = 1.0 + 0.012 * Math.sin(clampedT * Math.PI * 2);
+        stewieImg.style.transform = `translateX(${stewieX}px) translateY(${bobY}px) scale(${breathScale})`;
+        peterImg.style.transform = "translateX(-1200px)";
+      } else {
+        peterImg.style.transform = "translateX(-1200px)";
+        stewieImg.style.transform = "translateX(1200px)";
+      }
+
+      // 5. Captions & Active Word
+      const chunks = CAPTIONS_DATA.chunks;
+      let activeChunk = chunks.find(c => clampedT >= c.start && clampedT < c.display_end);
+
+      if (!activeChunk) {
+        currentChunkIdx = -1;
+        captionsElem.innerHTML = "";
+        return;
+      }
+
+      if (currentChunkIdx !== activeChunk.chunk_index) {
+        currentChunkIdx = activeChunk.chunk_index;
+        captionsElem.innerHTML = activeChunk.words.map((w, idx) => 
+          `<span class="caption-word" id="w_${idx}">${w.text}</span>`
+        ).join("");
+      }
+
+      activeChunk.words.forEach((w, idx) => {
+        const wordEl = document.getElementById(`w_${idx}`);
+        if (wordEl) {
+          if (clampedT >= w.global_start && clampedT <= w.global_end) {
+            wordEl.classList.add("word-active");
+          } else {
+            wordEl.classList.remove("word-active");
+          }
+        }
+      });
+    };
+
+    window.renderAt(0);
+  </script>
+</body>
+</html>

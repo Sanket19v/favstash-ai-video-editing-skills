@@ -1,0 +1,36 @@
+{
+  "output_dir": "E:/Ez_peter/final_output",
+  "videos": [
+    {
+      "slug": "sample_win_r_run",
+      "title": "Quick Run Shortcut - Ez_peter",
+      "pill_tag": "WINDOWS TIPS BY EZ_PETER",
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "PC acting slow? Do this!",
+          "step_label": "PC SLOW?",
+          "scene_title": "PC Acting Slow?!",
+          "breadcrumbs": ["Slow PC", "Quick Fix", "Run Tool"],
+          "motion": "⚡ INSTANT WINDOWS FIX",
+          "mode": "mock",
+          "hook_icon": "⚡",
+          "hook_headline": "PC ACTING SLOW?!",
+          "hook_sub": "RUN THIS IN 3 SECONDS"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Press Windows plus R to open Run, then clear your temp files!",
+          "step_label": "STEP 01 · RUN",
+          "scene_title": "Press Win + R",
+          "breadcrumbs": ["Win + R", "Run Dialog", "Clean Temp"],
+          "motion": "⌨️ PRESS WIN + R",
+          "mode": "mock",
+          "parallel_keys": ["⊞ WIN", "R"],
+          "key_words": ["windows", "plus", "r"],
+          "bullets": ["Press Win + R", "Type %temp%", "Delete old junk files"]
+        }
+      ]
+    }
+  ]
+}

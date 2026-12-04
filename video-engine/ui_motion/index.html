@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>UI Motion Graphics Engine - 1080x1920 @ 60 FPS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    :root {
+      --bg-gradient-top: #FAF9F6;
+      --bg-gradient-bottom: #EDF2F7;
+      --accent: #4F46E5;
+      --accent-light: #818CF8;
+      --accent-glow: rgba(79, 70, 229, 0.25);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --card-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08);
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-accent: #4F46E5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 18%, rgba(99, 102, 241, 0.09) 0%, rgba(250, 249, 246, 0.95) 55%, #EDF2F7 100%);
+      color: var(--text-main);
+      position: relative;
+    }
+
+    /* Ambient background grid */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* Floating ambient light orbs */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      top: 150px;
+      left: 240px;
+      background: rgba(99, 102, 241, 0.15);
+    }
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      bottom: 250px;
+      right: 100px;
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    /* Canvas Frame */
+    #root {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Badges (Safe Zone) */
+    .top-header {
+      position: absolute;
+      top: 110px;
+      width: 920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .badge-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      color: #1E293B;
+      backdrop-filter: blur(12px);
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* Step Header & Title */
+    .step-header {
+      position: absolute;
+      top: 200px;
+      width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 20;
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .step-number-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .step-title-text {
+      font-size: 46px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+    }
+
+    /* Breadcrumb trail */
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      font-size: 22px;
+      font-weight: 600;
+      color: #334155;
+      backdrop-filter: blur(10px);
+    }
+
+    .breadcrumb-item.active {
+      background: #FFFFFF;
+      border-color: #C7D2FE;
+      color: var(--accent);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.15);
+    }
+
+    .breadcrumb-item.active::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .breadcrumb-chevron {
+      font-size: 20px;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+
+    /* Center Stage / Device Frame */
+    .stage-wrapper {
+      position: absolute;
+      top: 410px;
+      width: 940px;
+      height: 940px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .device-chassis {
+      width: 920px;
+      height: 900px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(28px);
+      border-radius: 36px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 30px 70px -15px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    /* Device Top Bar */
+    .device-titlebar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .control-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .dot-close { background: #FF5F56; }
+    .dot-min { background: #FFBD2E; }
+    .dot-max { background: #27C93F; }
+
+    .device-title-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: 0.4px;
+    }
+
+    .device-screen {
+      width: 100%;
+      height: calc(100% - 64px);
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #F8FAFC;
+    }
+
+    /* SCENE 1: Chrome Browser View */
+    .chrome-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .chrome-tab-strip {
+      height: 52px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 16px;
+      gap: 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .chrome-tab {
+      height: 40px;
+      background: #FFFFFF;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1E293B;
+      border: 1px solid #E2E8F0;
+      border-bottom: none;
+    }
+
+    .chrome-tab-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .chrome-toolbar {
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .chrome-url-bar {
+      flex: 1;
+      height: 42px;
+      background: #F1F5F9;
+      border-radius: 21px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 12px;
+      font-size: 16px;
+      color: #334155;
+      border: 1px solid #E2E8F0;
+    }
+
+    .chrome-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .chrome-logo-badge {
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E2E8F0;
+    }
+
+    .chrome-search-card {
+      width: 580px;
+      height: 64px;
+      background: #FFFFFF;
+      border-radius: 32px;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      gap: 16px;
+      font-size: 20px;
+      color: #1E293B;
+    }
+
+    /* SCENE 2: Command Prompt / Terminal */
+    .terminal-view {
+      position: absolute;
+      inset: 0;
+      background: #0B0F19;
+      color: #F8FAFC;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      color: #94A3B8;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #38BDF8;
+      font-weight: 700;
+    }
+
+    .typed-command {
+      color: #F8FAFC;
+    }
+
+    .cursor-caret {
+      display: inline-block;
+      width: 12px;
+      height: 24px;
+      background: #38BDF8;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .terminal-output {
+      color: #CBD5E1;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .highlight-ip-box {
+      border: 2px solid #6366F1;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 10px;
+      padding: 6px 14px;
+      display: inline-block;
+      color: #A5B4FC;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.35);
+      margin-top: 6px;
+    }
+
+    /* SCENE 3: 3D Keycaps (Win + V) */
+    .keycap-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EDF2F7 100%);
+      perspective: 900px;
+    }
+
+    .keycaps-cluster {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      transform: rotateX(15deg);
+      transform-style: preserve-3d;
+    }
+
+    .keycap-3d {
+      width: 160px;
+      height: 160px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 40px;
+      font-weight: 800;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      box-shadow: 
+        0 14px 0 #CBD5E1,
+        0 24px 35px rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .keycap-3d.pressed {
+      transform: translateY(10px) !important;
+      box-shadow: 
+        0 4px 0 #94A3B8,
+        0 10px 20px rgba(79, 70, 229, 0.25) !important;
+      border-color: #818CF8;
+      background: #EEF2FF;
+      color: #4F46E5;
+    }
+
+    .keycap-legend {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #64748B;
+      text-transform: uppercase;
+    }
+
+    .keycap-plus {
+      font-size: 48px;
+      font-weight: 800;
+      color: #94A3B8;
+    }
+
+    /* Floating Clipboard Menu */
+    .clipboard-drawer {
+      width: 680px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      backdrop-filter: blur(16px);
+    }
+
+    .clipboard-item {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1E293B;
+    }
+
+    .clipboard-item.highlighted {
+      background: #EEF2FF;
+      border-color: #C7D2FE;
+      color: var(--accent);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.15);
+    }
+
+    /* SCENE 4: Settings Path & Toggle */
+    .settings-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      background: #FFFFFF;
+    }
+
+    .settings-sidebar {
+      width: 260px;
+      background: #F8FAFC;
+      border-right: 1px solid #E2E8F0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-nav-item {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .settings-nav-item.active {
+      background: #FFFFFF;
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid #E2E8F0;
+      position: relative;
+    }
+
+    .settings-nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+    }
+
+    .settings-main {
+      flex: 1;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: #FFFFFF;
+    }
+
+    .settings-card {
+      padding: 24px 28px;
+      border-radius: 20px;
+      border: 1.5px solid #E2E8F0;
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .settings-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .card-desc {
+      font-size: 16px;
+      color: #64748B;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      width: 68px;
+      height: 38px;
+      border-radius: 19px;
+      background: #CBD5E1;
+      position: relative;
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .toggle-switch.on {
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(79, 70, 229, 0.45);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      top: 4px;
+      left: 4px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(30px);
+    }
+
+    /* SCENE 5: Clean Screenshot Base + Overlay Animations */
+    .screenshot-view {
+      position: absolute;
+      inset: 0;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .screenshot-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+
+    .screenshot-img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .highlight-ring {
+      position: absolute;
+      border: 3.5px solid var(--accent);
+      border-radius: 14px;
+      background: rgba(79, 70, 229, 0.12);
+      box-shadow: 0 0 28px rgba(79, 70, 229, 0.4);
+      pointer-events: none;
+    }
+
+    .pii-blur-box {
+      position: absolute;
+      backdrop-filter: blur(12px);
+      background: rgba(241, 245, 249, 0.65);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .floating-toggle-overlay {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+      border: 1.5px solid #C7D2FE;
+    }
+
+    /* Animated Cursor */
+    .animated-cursor {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 100;
+      transform-origin: top left;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
+
+    .click-ripple {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: rgba(99, 102, 241, 0.2);
+      pointer-events: none;
+      z-index: 99;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+
+    /* Lower-Third Kinetic Captions */
+    .caption-container {
+      position: absolute;
+      bottom: 220px;
+      width: 940px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 50;
+      min-height: 120px;
+    }
+
+    .caption-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 16px;
+      font-size: 50px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+    }
+
+    .caption-word {
+      transition: all 0.15s ease;
+      padding: 4px 8px;
+    }
+
+    .caption-word.highlight {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 6px 24px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div id="root">
+    <!-- Top Safe Zone Badges -->
+    <div class="top-header">
+      <div class="badge-pill">
+        <div class="badge-dot"></div>
+        <span id="badgeCategory">Windows 11</span>
+      </div>
+      <div class="badge-pill" id="badgePart">Part 1</div>
+    </div>
+
+    <!-- Step Header -->
+    <div class="step-header">
+      <div class="step-title-row">
+        <div class="step-number-badge" id="stepNum">01</div>
+        <div class="step-title-text" id="stepTitle">Open Chrome</div>
+      </div>
+      <div class="breadcrumb-trail" id="breadcrumbTrail">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Center Stage Device -->
+    <div class="stage-wrapper">
+      <div class="device-chassis" id="deviceChassis">
+        <div class="device-titlebar">
+          <div class="window-controls">
+            <div class="control-dot dot-close"></div>
+            <div class="control-dot dot-min"></div>
+            <div class="control-dot dot-max"></div>
+          </div>
+          <div class="device-title-text" id="windowTitle">Google Chrome</div>
+          <div style="width: 50px;"></div>
+        </div>
+
+        <div class="device-screen" id="deviceScreen">
+          <!-- Views rendered dynamically -->
+        </div>
+
+        <!-- Mouse Cursor inside stage -->
+        <svg class="animated-cursor" id="cursor" viewBox="0 0 24 24" fill="none">
+          <path d="M5.5 3.2L18.5 14.5L12.5 15.2L16 21.5L13.5 22.8L10 16.5L5.5 20.8V3.2Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+        <div class="click-ripple" id="clickRipple"></div>
+      </div>
+    </div>
+
+    <!-- Lower Third Kinetic Captions -->
+    <div class="caption-container">
+      <div class="caption-line" id="captionText">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Master timeline configuration
+    window.SCENE_CONFIG = {
+      fps: 60,
+      totalDuration: 20.0,
+      scenes: [
+        {
+          id: "open_chrome",
+          step: 1,
+          title: "Open Chrome",
+          breadcrumbs: ["Start Menu", "Search", "Google Chrome"],
+          start: 0.0,
+          end: 4.0,
+          view: "chrome",
+          windowTitle: "Google Chrome",
+          zoom: { scale: 1.0, x: 0, y: 0 },
+          caption: "Open Google Chrome to launch your browser",
+          words: [
+            { text: "Open", start: 0.0, end: 1.0 },
+            { text: "Google", start: 1.0, end: 2.0 },
+            { text: "Chrome", start: 2.0, end: 3.0 },
+            { text: "browser", start: 3.0, end: 4.0 }
+          ]
+        },
+        {
+          id: "open_cmd",
+          step: 2,
+          title: "Open Command Prompt",
+          breadcrumbs: ["Win + S", "cmd", "Run as Administrator"],
+          start: 4.0,
+          end: 8.0,
+          view: "terminal",
+          windowTitle: "Command Prompt (Administrator)",
+          zoom: { scale: 1.05, x: 0, y: 0 },
+          caption: "Open Command Prompt to access system tools",
+          words: [
+            { text: "Open", start: 4.0, end: 5.0 },
+            { text: "Command", start: 5.0, end: 6.0 },
+            { text: "Prompt", start: 6.0, end: 7.0 },
+            { text: "terminal", start: 7.0, end: 8.0 }
+          ]
+        },
+        {
+          id: "type_ipconfig",
+          step: 3,
+          title: "Type ipconfig",
+          breadcrumbs: ["Terminal", "ipconfig", "IPv4 Address"],
+          start: 8.0,
+          end: 12.0,
+          view: "terminal",
+          windowTitle: "Command Prompt - ipconfig",
+          zoom: { scale: 1.14, x: -15, y: -20 },
+          caption: "Type ipconfig to find your local IP address",
+          words: [
+            { text: "Type", start: 8.0, end: 9.0 },
+            { text: "ipconfig", start: 9.0, end: 10.0 },
+            { text: "check", start: 10.0, end: 11.0 },
+            { text: "your IP", start: 11.0, end: 12.0 }
+          ]
+        },
+        {
+          id: "shortcut_win_v",
+          step: 4,
+          title: "Press Win + V",
+          breadcrumbs: ["Keyboard", "Win + V", "Clipboard History"],
+          start: 12.0,
+          end: 16.0,
+          view: "keycaps",
+          windowTitle: "Keyboard Shortcut - Win + V",
+          zoom: { scale: 1.0, x: 0, y: 0 },
+          caption: "Press Windows and V to open clipboard history",
+          words: [
+            { text: "Press", start: 12.0, end: 13.0 },
+            { text: "Windows", start: 13.0, end: 14.0 },
+            { text: "and V", start: 14.0, end: 15.0 },
+            { text: "history", start: 15.0, end: 16.0 }
+          ]
+        },
+        {
+          id: "settings_clipboard",
+          step: 5,
+          title: "Settings > System > Clipboard",
+          breadcrumbs: ["Settings", "System", "Clipboard"],
+          start: 16.0,
+          end: 20.0,
+          view: "settings",
+          windowTitle: "Windows Settings - System",
+          zoom: { scale: 1.08, x: 20, y: -10 },
+          caption: "Go to Settings System and enable Clipboard",
+          words: [
+            { text: "Settings", start: 16.0, end: 17.0 },
+            { text: "System", start: 17.0, end: 18.0 },
+            { text: "enable", start: 18.0, end: 19.0 },
+            { text: "Clipboard", start: 19.0, end: 20.0 }
+          ]
+        }
+      ]
+    };
+
+    // Smooth Bezier interpolation helper
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    // HTML Generator for views
+    function renderChromeView(tRel) {
+      const searchChars = "google.com/search";
+      const typedLen = Math.min(searchChars.length, Math.floor(Math.max(0, (tRel - 0.8) * 14)));
+      const typedQuery = searchChars.substring(0, typedLen);
+
+      return `
+        <div class="chrome-view">
+          <div class="chrome-tab-strip">
+            <div class="chrome-tab">
+              <svg class="chrome-tab-icon" viewBox="0 0 24 24" fill="#4285F4"><circle cx="12" cy="12" r="10"/></svg>
+              <span>New Tab</span>
+            </div>
+            <div style="font-size: 20px; color: #94A3B8; padding: 0 10px;">+</div>
+          </div>
+          <div class="chrome-toolbar">
+            <div style="display: flex; gap: 12px; color: #64748B; font-size: 18px;">
+              <span>←</span><span>→</span><span>⟳</span>
+            </div>
+            <div class="chrome-url-bar">
+              <span style="color: #10B981;">🔒</span>
+              <span>${typedQuery}</span><span class="cursor-caret" style="height: 18px;"></span>
+            </div>
+          </div>
+          <div class="chrome-content">
+            <div class="chrome-logo-badge" style="transform: scale(${1 + Math.sin(tRel * 3) * 0.03});">
+              <svg width="68" height="68" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="#4F46E5"/>
+                <circle cx="12" cy="12" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="chrome-search-card">
+              <span style="color: #94A3B8;">🔍</span>
+              <span>Search Google or type a URL</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTerminalView(t, sceneId) {
+      if (sceneId === "open_cmd") {
+        return `
+          <div class="terminal-view">
+            <div class="terminal-header">
+              <span>Command Prompt</span>
+              <span>Windows 11 [Version 10.0.22631]</span>
+            </div>
+            <div class="prompt-line">
+              <span>C:\\Users\\User&gt;</span>
+              <span class="cursor-caret"></span>
+            </div>
+          </div>
+        `;
+      }
+
+      // sceneId === "type_ipconfig"
+      const tRel = t - 8.0;
+      const cmdText = "ipconfig";
+      const charCount = Math.min(cmdText.length, Math.floor(Math.max(0, (tRel - 0.4) * 8)));
+      const isTyped = charCount === cmdText.length;
+      const showOutput = tRel >= 1.6;
+
+      return `
+        <div class="terminal-view">
+          <div class="terminal-header">
+            <span>Command Prompt</span>
+            <span>Windows 11 [Version 10.0.22631]</span>
+          </div>
+          <div class="prompt-line">
+            <span>C:\\Users\\User&gt;</span>
+            <span class="typed-command">${cmdText.substring(0, charCount)}</span>
+            ${!showOutput ? '<span class="cursor-caret"></span>' : ''}
+          </div>
+          ${showOutput ? `
+            <div class="terminal-output">
+              <br>Windows IP Configuration<br><br>
+              Ethernet adapter vEthernet:<br>
+              &nbsp;&nbsp;&nbsp;Connection-specific DNS Suffix&nbsp;&nbsp;. : lan<br>
+              &nbsp;&nbsp;&nbsp;Link-local IPv6 Address . . . . . : fe80::d41a<br>
+              &nbsp;&nbsp;&nbsp;<strong>IPv4 Address. . . . . . . . . . . :</strong> 
+              <span class="highlight-ip-box">192.168.1.145</span><br>
+              &nbsp;&nbsp;&nbsp;Subnet Mask . . . . . . . . . . . : 255.255.255.0<br>
+              &nbsp;&nbsp;&nbsp;Default Gateway . . . . . . . . . : 192.168.1.1<br>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderKeycapsView(tRel) {
+      // Key is pressed around tRel = 1.0 to 1.8
+      const isPressed = tRel >= 0.8 && tRel <= 2.2;
+      const showDrawer = tRel >= 1.8;
+
+      return `
+        <div class="keycap-stage">
+          <div class="keycaps-cluster">
+            <div class="keycap-3d ${isPressed ? 'pressed' : ''}">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="${isPressed ? '#4F46E5' : '#0F172A'}">
+                <path d="M3 5.5L10.5 4.5V11.2H3V5.5ZM3 12.8H10.5V19.5L3 18.5V12.8ZM12 4.3L21 3V11.2H12V4.3ZM12 12.8H21V21L12 19.7V12.8Z"/>
+              </svg>
+              <span class="keycap-legend">Win</span>
+            </div>
+            <div class="keycap-plus">+</div>
+            <div class="keycap-3d ${isPressed ? 'pressed' : ''}">
+              <span>V</span>
+              <span class="keycap-legend">Key</span>
+            </div>
+          </div>
+
+          ${showDrawer ? `
+            <div class="clipboard-drawer" style="animation: popIn 0.3s ease;">
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 12px;">
+                <span style="font-weight: 800; font-size: 20px; color: #0F172A;">Clipboard History</span>
+                <span style="font-size: 15px; color: var(--accent); font-weight: 700;">Clear all</span>
+              </div>
+              <div class="clipboard-item highlighted">
+                <span>192.168.1.145</span>
+                <span style="font-size: 14px; color: #64748B;">Just now</span>
+              </div>
+              <div class="clipboard-item">
+                <span>https://github.com/microsoft</span>
+                <span style="font-size: 14px; color: #64748B;">2m ago</span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderSettingsView(tRel) {
+      // Toggle flips at tRel = 1.4
+      const isToggleOn = tRel >= 1.2;
+
+      return `
+        <div class="settings-view">
+          <div class="settings-sidebar">
+            <div class="settings-nav-item">🏠 Home</div>
+            <div class="settings-nav-item active">💻 System</div>
+            <div class="settings-nav-item">📶 Network</div>
+            <div class="settings-nav-item">🎨 Personalization</div>
+            <div class="settings-nav-item">🔒 Privacy</div>
+          </div>
+          <div class="settings-main">
+            <div style="font-size: 28px; font-weight: 800; color: #0F172A;">Clipboard</div>
+            <div style="font-size: 16px; color: #64748B;">Manage your copied text and images across Windows</div>
+
+            <div class="settings-card" id="clipboardToggleCard" style="border-color: ${isToggleOn ? '#C7D2FE' : '#E2E8F0'}; background: ${isToggleOn ? '#F5F7FF' : '#FAFAFA'};">
+              <div class="settings-card-info">
+                <span class="card-title">Clipboard history</span>
+                <span class="card-desc">Save multiple items to your clipboard to paste anytime</span>
+              </div>
+              <div class="toggle-switch ${isToggleOn ? 'on' : ''}">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-info">
+                <span class="card-title">Sync across devices</span>
+                <span class="card-desc">Paste text on your other logged-in Windows devices</span>
+              </div>
+              <div class="toggle-switch">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreenshotView(scene, tRel) {
+      // Source screenshot is 651x406; container is 872x788
+      const containerW = 872;
+      const containerH = 788;
+      const imgW = scene.screenWidth || 651;
+      const imgH = scene.screenHeight || 406;
+      const renderedH = containerW * (imgH / imgW);
+      const offsetY = (containerH - renderedH) / 2;
+      const scaleFactor = containerW / imgW;
+
+      const target = scene.targetRect; // {x, y, w, h} in source screenshot coords
+      const zoomLevel = scene.screenshotZoom || 1.45; // 1.3x - 1.6x
+      const zoomProg = easeInOutCubic(Math.min(1, Math.max(0, (tRel - 0.3) / 1.0)));
+      const curScale = 1.0 + (zoomLevel - 1.0) * zoomProg;
+
+      let panX = 0, panY = 0;
+      let ringHtml = '';
+      let toggleHtml = '';
+
+      if (target) {
+        const tx = target.x * scaleFactor;
+        const ty = offsetY + target.y * scaleFactor;
+        const tw = target.w * scaleFactor;
+        const th = target.h * scaleFactor;
+        const centerX = tx + tw / 2;
+        const centerY = ty + th / 2;
+
+        // Pan toward target element center during zoom
+        panX = ((containerW / 2) - centerX) * 0.55 * zoomProg;
+        panY = ((containerH / 2) - centerY) * 0.55 * zoomProg;
+
+        const ringOpacity = Math.min(1, Math.max(0, (tRel - 0.6) * 2.5));
+        const ringPulse = 1 + Math.sin(tRel * 6) * 0.03;
+        ringHtml = `
+          <div class="highlight-ring" style="
+            left: ${tx - 8}px;
+            top: ${ty - 8}px;
+            width: ${tw + 16}px;
+            height: ${th + 16}px;
+            opacity: ${ringOpacity};
+            transform: scale(${ringPulse});
+          "></div>
+        `;
+
+        if (scene.hasToggle) {
+          const isOn = tRel >= 1.8;
+          toggleHtml = `
+            <div class="floating-toggle-overlay" style="
+              left: ${Math.min(containerW - 140, tx + tw + 16)}px;
+              top: ${ty - 6}px;
+              opacity: ${ringOpacity};
+            ">
+              <div class="toggle-switch ${isOn ? 'on' : ''}" style="transform: scale(0.85);">
+                <div class="toggle-knob"></div>
+              </div>
+              <span style="font-size: 15px; font-weight: 800; color: ${isOn ? '#4F46E5' : '#64748B'};">
+                ${isOn ? 'ON' : 'OFF'}
+              </span>
+            </div>
+          `;
+        }
+      }
+
+      const blurBoxes = (scene.blurPii && scene.piiRects) ? scene.piiRects.map(r => `
+        <div class="pii-blur-box" style="
+          left: ${r.x * scaleFactor}px;
+          top: ${offsetY + r.y * scaleFactor}px;
+          width: ${r.w * scaleFactor}px;
+          height: ${r.h * scaleFactor}px;
+        "></div>
+      `).join('') : '';
+
+      return `
+        <div class="screenshot-view">
+          <div class="screenshot-canvas" style="transform: translate(${panX}px, ${panY}px) scale(${curScale});">
+            <img class="screenshot-img" src="../../screens/${scene.screenFile}" />
+            ${blurBoxes}
+            ${ringHtml}
+            ${toggleHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // Cursor position and click simulation
+    function updateCursor(t, scene) {
+      const cursor = document.getElementById('cursor');
+      const ripple = document.getElementById('clickRipple');
+      const tRel = t - scene.start;
+
+      let cx = 450, cy = 400;
+      let clicking = false;
+
+      if (scene.view === "screenshot" && scene.targetRect) {
+        const containerW = 872;
+        const containerH = 788;
+        const imgW = scene.screenWidth || 651;
+        const imgH = scene.screenHeight || 406;
+        const renderedH = containerW * (imgH / imgW);
+        const offsetY = (containerH - renderedH) / 2;
+        const scaleFactor = containerW / imgW;
+
+        const targetCenterX = (scene.targetRect.x + scene.targetRect.w / 2) * scaleFactor + 24;
+        const targetCenterY = offsetY + (scene.targetRect.y + scene.targetRect.h / 2) * scaleFactor + 64;
+
+        const moveProg = easeInOutCubic(Math.min(1, Math.max(0, tRel / 1.3)));
+        cx = 160 + (targetCenterX - 160) * moveProg;
+        cy = 520 + (targetCenterY - 520) * moveProg;
+        if (tRel >= 1.4 && tRel <= 1.85) clicking = true;
+      } else if (scene.id === "open_chrome") {
+        cx = 400 + Math.sin(tRel * 2) * 80;
+        cy = 500 + Math.cos(tRel * 2) * 40;
+        if (tRel > 2.0 && tRel < 2.4) clicking = true;
+      } else if (scene.id === "open_cmd") {
+        cx = 250 + tRel * 40;
+        cy = 180 + Math.sin(tRel * 3) * 20;
+      } else if (scene.id === "type_ipconfig") {
+        cx = 320 + Math.min(200, tRel * 60);
+        cy = 220;
+      } else if (scene.id === "shortcut_win_v") {
+        cx = 360;
+        cy = 380;
+        if (tRel > 1.0 && tRel < 1.4) clicking = true;
+      } else if (scene.id === "settings_clipboard") {
+        cx = 720;
+        cy = 240;
+        if (tRel > 1.1 && tRel < 1.5) clicking = true;
+      }
+
+      cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+
+      if (clicking) {
+        ripple.style.left = `${cx}px`;
+        ripple.style.top = `${cy}px`;
+        ripple.style.transform = 'translate(-50%, -50%) scale(1.4)';
+        ripple.style.opacity = '1';
+      } else {
+        ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+        ripple.style.opacity = '0';
+      }
+    }
+
+    // Main frame render function (called by Playwright)
+    window.renderAt = function(timeInSeconds) {
+      const config = window.SCENE_CONFIG;
+      const t = Math.max(0, Math.min(config.totalDuration, timeInSeconds));
+
+      // Find current scene
+      let currentScene = config.scenes[0];
+      for (const sc of config.scenes) {
+        if (t >= sc.start && t < sc.end) {
+          currentScene = sc;
+          break;
+        }
+      }
+      if (t >= config.totalDuration) {
+        currentScene = config.scenes[config.scenes.length - 1];
+      }
+
+      const tRel = t - currentScene.start;
+
+      // 1. Update Header & Badges
+      document.getElementById('stepNum').innerText = String(currentScene.step).padStart(2, '0');
+      document.getElementById('stepTitle').innerText = currentScene.title;
+      document.getElementById('windowTitle').innerText = currentScene.windowTitle;
+
+      // 2. Breadcrumbs
+      const bcContainer = document.getElementById('breadcrumbTrail');
+      const bcHtml = currentScene.breadcrumbs.map((b, idx) => {
+        const isLast = idx === currentScene.breadcrumbs.length - 1;
+        return `
+          <div class="breadcrumb-item ${isLast ? 'active' : ''}">${b}</div>
+          ${!isLast ? '<span class="breadcrumb-chevron">›</span>' : ''}
+        `;
+      }).join('');
+      bcContainer.innerHTML = bcHtml;
+
+      // 3. Stage Zoom & Camera
+      const chassis = document.getElementById('deviceChassis');
+      const zoom = currentScene.zoom;
+      const zoomProg = Math.min(1, tRel * 1.5);
+      const scale = 1 + (zoom.scale - 1) * easeInOutCubic(zoomProg);
+      const tx = zoom.x * easeInOutCubic(zoomProg);
+      const ty = zoom.y * easeInOutCubic(zoomProg);
+      chassis.style.transform = `scale(${scale}) translate(${tx}px, ${ty}px)`;
+
+      // 4. Render Screen View
+      const screen = document.getElementById('deviceScreen');
+      if (currentScene.view === "screenshot") {
+        screen.innerHTML = renderScreenshotView(currentScene, tRel);
+      } else if (currentScene.view === "chrome") {
+        screen.innerHTML = renderChromeView(tRel);
+      } else if (currentScene.view === "terminal") {
+        screen.innerHTML = renderTerminalView(t, currentScene.id);
+      } else if (currentScene.view === "keycaps") {
+        screen.innerHTML = renderKeycapsView(tRel);
+      } else if (currentScene.view === "settings") {
+        screen.innerHTML = renderSettingsView(tRel);
+      }
+
+      // 5. Cursor & Interactions
+      updateCursor(t, currentScene);
+
+      // 6. Kinetic Captions (Word-by-word active highlight)
+      const captionContainer = document.getElementById('captionText');
+      const wordsHtml = currentScene.words.map(w => {
+        const isActive = t >= w.start && t < w.end;
+        return `<span class="caption-word ${isActive ? 'highlight' : ''}">${w.text}</span>`;
+      }).join('');
+      captionContainer.innerHTML = wordsHtml;
+    };
+
+    // Default initialization at frame 0
+    window.renderAt(0.0);
+  </script>
+</body>
+</html>

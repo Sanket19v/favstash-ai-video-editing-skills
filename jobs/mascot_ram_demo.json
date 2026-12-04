@@ -1,0 +1,66 @@
+{
+  "slug": "mascot_ram_desk_demo",
+  "title": "Why 5 Chrome Tabs Freeze Your 16 GB PC",
+  "voice": "narrator",
+  "fps": 30,
+  "hold_tail": 2.0,
+  "output_dir": "E:/Ez_peter/final_output",
+  "beats": [
+    {
+      "vo": "You open one Chrome tab, all good. Five tabs and a video, your laptop freezes.",
+      "keyword": "freezes.",
+      "visual": "LAPTOP_OVERLOAD",
+      "pose": "shock",
+      "mascot_x": -35,
+      "sfx": [{"id": "ui-pop", "offset": 0.1}, {"id": "sub-impact", "offset": 3.0}]
+    },
+    {
+      "vo": "Why? Because your RAM is completely full.",
+      "keyword": "RAM",
+      "visual": "LAPTOP_OVERLOAD",
+      "pose": "hold_ram",
+      "mascot_x": 30,
+      "sfx": [{"id": "clean-ding", "offset": 0.4}]
+    },
+    {
+      "vo": "Think of RAM as your computer's desk. Every open app sits right on top.",
+      "keyword": "desk.",
+      "visual": "DESK_ANALOGY",
+      "pose": "point_up",
+      "mascot_x": -25,
+      "sfx": [{"id": "zoom-swish", "offset": 0.0}, {"id": "ui-pop", "offset": 1.1}]
+    },
+    {
+      "vo": "When the desk fills up, Windows shoves old tabs down into a drawer, your disk.",
+      "keyword": "drawer,",
+      "visual": "DRAWER_SPILL",
+      "pose": "count_two",
+      "mascot_x": 25,
+      "sfx": [{"id": "latch", "offset": 1.2}]
+    },
+    {
+      "vo": "Except your SSD drawer is four hundred fifty times slower than RAM.",
+      "keyword": "slower",
+      "visual": "SPEED_RATIO",
+      "pose": "shock",
+      "mascot_x": 0,
+      "sfx": [{"id": "sub-impact", "offset": 0.8}]
+    },
+    {
+      "vo": "Disable two background startup hogs in Task Manager and free three gigs instantly.",
+      "keyword": "instantly.",
+      "visual": "FIX_UI",
+      "pose": "thumbs_up",
+      "mascot_x": -20,
+      "sfx": [{"id": "ui-click", "offset": 0.4}, {"id": "clean-ding", "offset": 1.2}]
+    },
+    {
+      "vo": "Send this to the friend who keeps forty tabs open.",
+      "keyword": "forty",
+      "visual": "CTA_UI",
+      "pose": "wave",
+      "mascot_x": 0,
+      "sfx": [{"id": "sparkle", "offset": 0.8}]
+    }
+  ]
+}

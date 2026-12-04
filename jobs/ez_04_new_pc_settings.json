@@ -1,0 +1,110 @@
+{
+  "output_dir": "E:/Ez_peter/final_output",
+  "videos": [
+    {
+      "slug": "04_new_pc_4_settings",
+      "title": "New Windows PC? Change These 4 Settings First - Ez_peter",
+      "pill_tag": "NEW PC SETUP BY EZ_PETER",
+      "scenes": [
+        {
+          "speaker": "peter",
+          "line": "Just got a new Windows PC? Stop!",
+          "step_label": "NEW PC ALERT",
+          "scene_title": "Change These 4 Settings!",
+          "breadcrumbs": ["New Windows PC", "Default Traps", "4 Must-Fix Settings"],
+          "motion": "🚨 CHANGE THESE FIRST",
+          "mode": "mock",
+          "hook_icon": "💻🚨",
+          "hook_headline": "NEW WINDOWS PC?!",
+          "hook_sub": "4 DEFAULT SETTINGS TO FIX NOW"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Out of the box, Windows hides file extensions, deletes your copy history, shows ads, and makes frozen apps annoying to close. Fix all four right now.",
+          "step_label": "4 FIXES · 60 SECONDS",
+          "scene_title": "Lock In Your Setup",
+          "breadcrumbs": ["Extensions", "Clipboard", "No Ads", "End Task"],
+          "motion": "⚡ 4 PRO SETTINGS",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "Show File Extensions",
+            "Turn On Clipboard History",
+            "Kill Start Menu Ads",
+            "Enable Taskbar End Task"
+          ]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Setting one: show file extensions. Open File Explorer, click View, then Show, and turn on File name extensions. Now a fake invoice dot P D F dot E X E can never trick you.",
+          "step_label": "SETTING 01 · SECURITY",
+          "scene_title": "Show File Extensions",
+          "breadcrumbs": ["File Explorer", "View", "Show", "File name extensions"],
+          "motion": "🛡️ SPOT FAKE .EXE TRAPS",
+          "mode": "mock",
+          "remotion_ui": "explorer_ext"
+        },
+        {
+          "speaker": "peter",
+          "line": "Wait, I lose stuff I copied all the time!",
+          "step_label": "SETTING 02 · CLIPBOARD",
+          "scene_title": "Never Lose Copied Text",
+          "breadcrumbs": ["Copied Links", "Lost Text", "Win + V Fix"],
+          "motion": "📋 STOP LOSING COPIES",
+          "mode": "mock",
+          "parallel_keys": ["⊞ WIN", "V"],
+          "key_words": ["lose", "copied"],
+          "bullets": ["Save last 25 copied items", "Pin passwords & links", "Paste anything anytime"]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Setting two: press Windows plus V and turn on Clipboard history. Everything you copy, from links to paragraphs, stays saved in one clean popup.",
+          "step_label": "SETTING 02 · WIN + V",
+          "scene_title": "Press Win + V → Turn On",
+          "breadcrumbs": ["Win + V", "Turn On", "Full History"],
+          "motion": "⌨️ WIN + V CLIPBOARD",
+          "mode": "mock",
+          "remotion_ui": "clipboard_win_v",
+          "parallel_keys": ["⊞ WIN", "V"],
+          "key_words": ["windows", "plus", "v"]
+        },
+        {
+          "speaker": "stewie",
+          "line": "Setting three: kill Start menu ads. Open Settings, Personalization, Start, and switch off Show recommendations for tips, shortcuts, new apps, and more. Goodbye sponsored bloat.",
+          "step_label": "SETTING 03 · CLEAN UI",
+          "scene_title": "Turn Off Start Menu Ads",
+          "breadcrumbs": ["Settings", "Personalization", "Start", "Ads OFF"],
+          "motion": "🧹 ZERO START ADS",
+          "mode": "mock",
+          "remotion_ui": "start_ads_toggle"
+        },
+        {
+          "speaker": "stewie",
+          "line": "Setting four: search End task in Settings under System for developers and switch it on. Next time a game or app freezes, right-click it in the taskbar and click End task. No Task Manager needed.",
+          "step_label": "SETTING 04 · INSTANT KILL",
+          "scene_title": "Enable Taskbar End Task",
+          "breadcrumbs": ["Settings", "For Developers", "End Task ON"],
+          "motion": "❌ 1-CLICK APP KILL",
+          "mode": "mock",
+          "remotion_ui": "taskbar_end_task"
+        },
+        {
+          "speaker": "peter",
+          "line": "All four done in under a minute! Follow for part two before Windows breaks something else.",
+          "step_label": "SETUP COMPLETE",
+          "scene_title": "All 4 Settings Locked In!",
+          "breadcrumbs": ["Extensions ON", "Win+V ON", "Ads OFF", "End Task ON"],
+          "motion": "✅ NEW PC READY · FOLLOW",
+          "mode": "mock",
+          "remotion_ui": "setup_checklist",
+          "bullets": [
+            "File Extensions Visible",
+            "Win + V Clipboard Active",
+            "Start Menu Ads Disabled",
+            "Taskbar End Task Enabled"
+          ]
+        }
+      ]
+    }
+  ]
+}
